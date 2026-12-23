@@ -10,7 +10,7 @@
 ## Tus archivos
 `specs/contracts/`, `specs/sistema/`, `tools/`, `odd/`, `src/backend/packages/` y [`ficha.md`](ficha.md).
 
-## Qué entregar ahora (todavía no hay código)
+## Primera entrega: revisar el borrador
 1. Ficha actualizada y preguntas respondidas.
 2. `openapi.yaml`, `schemas/` y `examples/` revisados, con casos de error y datos ficticios.
 3. Modelo de datos en `datos.md`.
@@ -20,8 +20,8 @@
 Empieza por: Recoger los PR y resolver incompatibilidades.
 
 ## Trabajo individual
-- Para la especificación usa **SDD flexible**: rama `contract/<servicio>-<tema>`, cambia tu carpeta, valida y abre un PR. Lo menor y compatible puede ir junto con su código ([tabla](../../../AGENTS.md)).
-- Para programar, después, usa **ODD**: rama `feat/<servicio>-<tema>` y, si es sustancial, `odd/tasks/<servicio>-<tema>.md`.
+- **Fase 1, SDD flexible:** revisa tu especificación, haz las primeras implementaciones y ajusta ambas a la vez.
+- **Fase 2, ODD:** sigue el desarrollo; si el cambio es sustancial, regístralo en `odd/tasks/<servicio>-<tema>.md`.
 - Si usas un agente de IA, haz que lea `AGENTS.md` e indícale tu servicio.
 
 ## Trabajo en equipo

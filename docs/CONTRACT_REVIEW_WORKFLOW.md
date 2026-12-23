@@ -5,18 +5,16 @@
 3. `python tools/validar_contratos.py` sin errores.
 4. Describe el impacto en el PR y anótalo en `CONTRACT_CHANGELOG.md`.
 
-## Cuánta revisión pide
-La exigencia depende del impacto del cambio.
-
-| Cambio | Cómo | Revisa |
+## Dos fases
+| Fase | Cuándo | Cómo se trabaja |
 |---|---|---|
-| Menor y compatible (redacción, ejemplos, campo opcional, detalle interno) | Especificación y código en el mismo PR | El dueño |
-| Afecta a otro servicio (ruta, campo obligatorio, estado, error, evento) | PR de especificación primero; luego el código | Consumidores y Persona 8 |
-| Cambia límites, privacidad o una decisión aprobada | PR de especificación y ADR | Persona 8 |
+| 1. **SDD flexible** | Primeras implementaciones y cambios sobre el borrador base | Se parte de `specs/`, se ajusta lo necesario y se implementa. Sin ceremonia estricta: especificación y código pueden ir en el mismo PR |
+| 2. **ODD** | El desarrollo posterior, ya con la base asentada | La ceremonia crece con el tamaño y el riesgo del cambio |
 
-- Una especificación puede empezar corta y completarse mientras se aprende.
-- Se puede prototipar contra una especificación `DRAFT` o `IN_REVIEW`, sabiendo que puede cambiar.
-- Lo que no vale: que código fusionado y `specs/` digan cosas distintas.
-- Todo cambio de contrato se anota en `docs/CONTRACT_CHANGELOG.md` y pasa `python tools/validar_contratos.py`.
+La fase 1 termina cuando la primera versión de cada servicio cumple su contrato y sus consumidores pueden usarlo. Persona 8 lo anuncia.
 
-La implementación y el refactor siguen ODD ([`odd/README.md`](../odd/README.md)).
+En las dos fases:
+- `specs/` debe decir lo mismo que el código fusionado.
+- Si un cambio afecta a otro servicio, avísale a su dueño en el PR.
+- Cambiar límites entre servicios, privacidad o una decisión aprobada requiere un ADR en `specs/sistema/adr/` y a Persona 8.
+- Los cambios de contrato se anotan en `CONTRACT_CHANGELOG.md` y `python tools/validar_contratos.py` debe pasar.

@@ -7,7 +7,7 @@ Simulación académica de voto electrónico para Ecuador. **No es un sistema ofi
 ## Estructura
 ```
 docs/     Equipo: guía maestra, índice de carpetas, revisión
-specs/    Especificación (SDD flexible)
+specs/    Especificación: contratos y arquitectura
   servicios/<servicio>/   Carpeta de cada integrante: README, ficha, API, schemas, ejemplos
   contracts/              Lo común: convenciones, errores, autenticación
   sistema/                Responsabilidades, estados, dependencias, decisiones
@@ -18,7 +18,18 @@ AGENTS.md Reglas para agentes de IA
 ```
 
 ## Cómo trabajamos
-**SDD flexible** para definir y cambiar comportamiento: la exigencia depende del impacto. **ODD** para implementar y refactorizar.
+| Fase | Cuándo | Cómo se trabaja |
+|---|---|---|
+| 1. **SDD flexible** | Primeras implementaciones y cambios sobre el borrador base | Se parte de `specs/`, se ajusta lo necesario y se implementa. Sin ceremonia estricta: especificación y código pueden ir en el mismo PR |
+| 2. **ODD** | El desarrollo posterior, ya con la base asentada | La ceremonia crece con el tamaño y el riesgo del cambio |
+
+La fase 1 termina cuando la primera versión de cada servicio cumple su contrato y sus consumidores pueden usarlo. Persona 8 lo anuncia.
+
+En las dos fases:
+- `specs/` debe decir lo mismo que el código fusionado.
+- Si un cambio afecta a otro servicio, avísale a su dueño en el PR.
+- Cambiar límites entre servicios, privacidad o una decisión aprobada requiere un ADR en `specs/sistema/adr/` y a Persona 8.
+- Los cambios de contrato se anotan en `docs/CONTRACT_CHANGELOG.md` y `python tools/validar_contratos.py` debe pasar.
 
 Tu carpeta está en [`docs/EQUIPO.md`](docs/EQUIPO.md).
 
@@ -52,19 +63,7 @@ En tu carpeta `specs/servicios/<tu-servicio>/`, en el mismo PR:
 3. Sus ejemplos en `examples/`. Un ejemplo nuevo se anota en `tools/mapa_ejemplos.json`. El bloque `example` del YAML repite ese archivo.
 4. `ficha.md` y una línea en `docs/CONTRACT_CHANGELOG.md`. Si cambias o quitas una ruta, también `tools/trazabilidad.json`.
 
-## Cuánta revisión pide cada cambio
-La exigencia depende del impacto del cambio.
-
-| Cambio | Cómo | Revisa |
-|---|---|---|
-| Menor y compatible (redacción, ejemplos, campo opcional, detalle interno) | Especificación y código en el mismo PR | El dueño |
-| Afecta a otro servicio (ruta, campo obligatorio, estado, error, evento) | PR de especificación primero; luego el código | Consumidores y Persona 8 |
-| Cambia límites, privacidad o una decisión aprobada | PR de especificación y ADR | Persona 8 |
-
-- Una especificación puede empezar corta y completarse mientras se aprende.
-- Se puede prototipar contra una especificación `DRAFT` o `IN_REVIEW`, sabiendo que puede cambiar.
-- Lo que no vale: que código fusionado y `specs/` digan cosas distintas.
-- Todo cambio de contrato se anota en `docs/CONTRACT_CHANGELOG.md` y pasa `python tools/validar_contratos.py`.
+Revisa el dueño de la carpeta; si afecta a otro servicio, también su dueño y Persona 8.
 
 Los schemas que usan varios servicios están en [`docs/PROPIEDAD_ARCHIVOS.md`](docs/PROPIEDAD_ARCHIVOS.md).
 

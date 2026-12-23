@@ -1,6 +1,6 @@
 # ODD (Organic Driven Development)
 
-Se usa para **implementar y refactorizar**. Para definir o cambiar la especificación se usa SDD flexible (`specs/`). Reglas para agentes: [`AGENTS.md`](../AGENTS.md).
+Es la **fase 2**: el desarrollo que sigue a las primeras implementaciones, que se hacen con SDD flexible sobre `specs/`. Reglas para agentes: [`AGENTS.md`](../AGENTS.md).
 
 Referencia: [ODD en Gentle-AI](https://github.com/Gentleman-Programming/gentle-ai/blob/main/docs/usage.md#organic-driven-development-odd). Esa herramienta usa solo ODD; combinarlo con SDD es decisión de este equipo. No es obligatorio instalarla.
 

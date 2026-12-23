@@ -2,14 +2,21 @@
 
 Simulación académica de voto electrónico. Empieza por `specs/CONTEXTO.md`.
 
-## Qué método usar
-| Si vas a... | Método |
-|---|---|
-| Definir o cambiar comportamiento, contratos, arquitectura o documentación | **SDD** |
-| Implementar o refactorizar código | **ODD** |
-| Explicar, investigar o revisar | Solo lectura: no cambies archivos |
+## Dos fases
+| Fase | Cuándo | Cómo se trabaja |
+|---|---|---|
+| 1. **SDD flexible** | Primeras implementaciones y cambios sobre el borrador base | Se parte de `specs/`, se ajusta lo necesario y se implementa. Sin ceremonia estricta: especificación y código pueden ir en el mismo PR |
+| 2. **ODD** | El desarrollo posterior, ya con la base asentada | La ceremonia crece con el tamaño y el riesgo del cambio |
 
-Si al implementar ves que el contrato está mal o incompleto, dilo y ajusta `specs/` según la tabla de SDD. No lo resuelvas solo en el código.
+La fase 1 termina cuando la primera versión de cada servicio cumple su contrato y sus consumidores pueden usarlo. Persona 8 lo anuncia.
+
+En las dos fases:
+- `specs/` debe decir lo mismo que el código fusionado.
+- Si un cambio afecta a otro servicio, avísale a su dueño en el PR.
+- Cambiar límites entre servicios, privacidad o una decisión aprobada requiere un ADR en `specs/sistema/adr/` y a Persona 8.
+- Los cambios de contrato se anotan en `docs/CONTRACT_CHANGELOG.md` y `python tools/validar_contratos.py` debe pasar.
+
+Para explicar, investigar o revisar no cambies archivos. Si no sabes en qué fase está el proyecto, es la 1.
 
 ## Qué leer antes de tocar un servicio
 1. `specs/CONTEXTO.md` y los RF, RNF y CA del servicio en `specs/REQUISITOS.md`
@@ -17,21 +24,11 @@ Si al implementar ves que el contrato está mal o incompleto, dilo y ajusta `spe
 3. `specs/sistema/RESPONSABILIDADES.md`, `ESTADOS.md`, `DEPENDENCY_MATRIX.md`
 4. Lo común en `specs/contracts/` y los ADR en `specs/sistema/adr/`
 
-## SDD flexible: la especificación acompaña, no frena
-La exigencia depende del impacto del cambio.
+## Fase 1: SDD flexible
+1. Lee la especificación del servicio; es un borrador que puedes mejorar.
+2. Implementa. Si falta o sobra algo, ajusta `specs/` en el mismo trabajo y dilo.
 
-| Cambio | Cómo | Revisa |
-|---|---|---|
-| Menor y compatible (redacción, ejemplos, campo opcional, detalle interno) | Especificación y código en el mismo PR | El dueño |
-| Afecta a otro servicio (ruta, campo obligatorio, estado, error, evento) | PR de especificación primero; luego el código | Consumidores y Persona 8 |
-| Cambia límites, privacidad o una decisión aprobada | PR de especificación y ADR | Persona 8 |
-
-- Una especificación puede empezar corta y completarse mientras se aprende.
-- Se puede prototipar contra una especificación `DRAFT` o `IN_REVIEW`, sabiendo que puede cambiar.
-- Lo que no vale: que código fusionado y `specs/` digan cosas distintas.
-- Todo cambio de contrato se anota en `docs/CONTRACT_CHANGELOG.md` y pasa `python tools/validar_contratos.py`.
-
-## ODD: implementación y refactor
+## Fase 2: ODD
 La ceremonia crece con el tamaño y el riesgo real. Detalle en `odd/README.md`.
 1. Confirma que el pedido autoriza cambios.
 2. Explora el código y la especificación en proporción al cambio.

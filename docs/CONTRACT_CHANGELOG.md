@@ -20,3 +20,5 @@ Respecto al borrador anterior:
 ## 2026-12-23 · Organización del repositorio
 - Cada servicio reúne su API, schemas, ejemplos y datos en `specs/servicios/<servicio>/`; cambian las rutas y los `$id`, no los campos.
 - SDD flexible: la revisión depende del impacto del cambio.
+
+- Método corregido: primero SDD flexible (primeras implementaciones y cambios sobre la base) y después ODD.
