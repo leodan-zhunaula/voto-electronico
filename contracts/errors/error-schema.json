@@ -1,0 +1,5 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$ref": "../schemas/error.schema.json",
+  "description": "Alias de la ruta que fija la Guia v1.6. La definicion unica esta en schemas/error.schema.json."
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/jrv-estado.schema.json",
+  "title": "jrv-estado",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "jrv_id",
+    "estado"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "./common.schema.json#/$defs/jrv_id"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "CONFIGURADA",
+        "INSTALADA",
+        "ABIERTA",
+        "SUFRAGIO_CERRADO"
+      ]
+    }
+  }
+}

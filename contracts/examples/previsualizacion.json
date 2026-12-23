@@ -1,0 +1,42 @@
+{
+  "listo_para_publicar": true,
+  "observaciones": [
+    {
+      "campo": "demo-campo",
+      "motivo": "demo-motivo"
+    }
+  ],
+  "mesas": [
+    {
+      "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+      "jrv_id": "JRV-001",
+      "config_version": 1,
+      "territorio": {
+        "provincia": "09",
+        "canton": "0901",
+        "parroquia": "090150",
+        "exterior": false
+      },
+      "papeletas": [
+        {
+          "papeleta_id": "demo_1",
+          "titulo": "demo-titulo",
+          "modalidad": "UNINOMINAL",
+          "reglas_version": "demo-reglas_version",
+          "min_selecciones": 1,
+          "max_selecciones": 1,
+          "admite_blanco": true,
+          "admite_nulo": true,
+          "opciones": [
+            {
+              "opcion_id": "demo_1",
+              "etiqueta": "demo-etiqueta"
+            }
+          ],
+          "dignidad_id": null,
+          "pregunta_id": null
+        }
+      ]
+    }
+  ]
+}

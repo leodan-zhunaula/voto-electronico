@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/eventos-lista.schema.json",
+  "title": "eventos-lista",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items",
+    "ultima_secuencia"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "./evento-jrv-cerrada-definitiva.schema.json"
+      }
+    },
+    "ultima_secuencia": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

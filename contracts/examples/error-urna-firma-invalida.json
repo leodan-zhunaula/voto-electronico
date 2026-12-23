@@ -1,0 +1,8 @@
+{
+  "error": {
+    "codigo": "FIRMA_INVALIDA",
+    "mensaje": "La credencial no es valida",
+    "detalles": [],
+    "request_id": null
+  }
+}

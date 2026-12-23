@@ -1,0 +1,4 @@
+{
+  "access_token": "<jwt-rs256>",
+  "expira_en": 1800
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/evaluacion-ocr.schema.json",
+  "title": "evaluacion-ocr",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "modelo_version",
+    "actas_total",
+    "casos",
+    "exactitud_por_campo_numerico",
+    "documentos_completamente_correctos",
+    "falsas_aprobaciones",
+    "limitaciones"
+  ],
+  "properties": {
+    "modelo_version": {
+      "type": "string"
+    },
+    "actas_total": {
+      "type": "integer",
+      "minimum": 50
+    },
+    "casos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correcto",
+        "inclinado",
+        "desenfocado",
+        "baja_resolucion",
+        "valor_alterado",
+        "pagina_incompleta"
+      ],
+      "properties": {
+        "correcto": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inclinado": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "desenfocado": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "baja_resolucion": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "valor_alterado": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pagina_incompleta": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "exactitud_por_campo_numerico": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "documentos_completamente_correctos": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "falsas_aprobaciones": {
+      "const": 0
+    },
+    "limitaciones": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

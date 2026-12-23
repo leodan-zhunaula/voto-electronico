@@ -1,0 +1,209 @@
+{
+  "items": [
+    {
+      "lectura_id": "lec_002",
+      "acta_id": "ACT-002-PRES-V1",
+      "archivo_id": "arc_002_v1",
+      "archivo_version": 1,
+      "estado": "COMPLETADA",
+      "modelo": {
+        "nombre": "paddleocr",
+        "version": "2.8.1",
+        "parametros": {
+          "dpi": 300,
+          "umbral": 0.85
+        }
+      },
+      "paginas": {
+        "esperadas": 1,
+        "detectadas": 1
+      },
+      "qr": {
+        "valor": "ACT-002-PRES-V1|T1|p1/1",
+        "estado": "LEGIBLE"
+      },
+      "campos": [
+        {
+          "campo": "proceso_id",
+          "valor": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+          "confianza": 0.97,
+          "pagina": 1,
+          "bbox_px": [
+            210,
+            240,
+            400,
+            40
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "jrv_id",
+          "valor": "JRV-002",
+          "confianza": 0.99,
+          "pagina": 1,
+          "bbox_px": [
+            210,
+            340,
+            180,
+            40
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "papeleta_id",
+          "valor": "pap_pres",
+          "confianza": 0.97,
+          "pagina": 1,
+          "bbox_px": [
+            210,
+            440,
+            180,
+            40
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "folio",
+          "valor": "F-0002",
+          "confianza": 0.95,
+          "pagina": 1,
+          "bbox_px": [
+            210,
+            540,
+            180,
+            40
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "version",
+          "valor": 1,
+          "confianza": 0.98,
+          "pagina": 1,
+          "bbox_px": [
+            210,
+            640,
+            60,
+            40
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "sufragantes.numero",
+          "valor": 60,
+          "confianza": 0.96,
+          "pagina": 1,
+          "bbox_px": [
+            1500,
+            700,
+            260,
+            70
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "opciones.opc_lista_a.numero",
+          "valor": 31,
+          "confianza": 0.62,
+          "pagina": 1,
+          "bbox_px": [
+            1500,
+            880,
+            260,
+            70
+          ],
+          "estado": "INCIERTO"
+        },
+        {
+          "campo": "opciones.opc_lista_b.numero",
+          "valor": 20,
+          "confianza": 0.96,
+          "pagina": 1,
+          "bbox_px": [
+            1500,
+            980,
+            260,
+            70
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "blancos.numero",
+          "valor": 7,
+          "confianza": 0.95,
+          "pagina": 1,
+          "bbox_px": [
+            1500,
+            1080,
+            260,
+            70
+          ],
+          "estado": "LEGIBLE"
+        },
+        {
+          "campo": "nulos.numero",
+          "valor": null,
+          "confianza": 0.0,
+          "pagina": 1,
+          "bbox_px": [
+            1500,
+            1180,
+            260,
+            70
+          ],
+          "estado": "AUSENTE"
+        },
+        {
+          "campo": "total.numero",
+          "valor": 60,
+          "confianza": 0.94,
+          "pagina": 1,
+          "bbox_px": [
+            1500,
+            1280,
+            260,
+            70
+          ],
+          "estado": "LEGIBLE"
+        }
+      ],
+      "firmas": [
+        {
+          "miembro_ref": "m-pres",
+          "rol": "PRESIDENTE_JRV",
+          "trazo_detectado": true,
+          "confianza": 0.88,
+          "pagina": 1,
+          "bbox_px": [
+            120,
+            2900,
+            700,
+            180
+          ]
+        }
+      ],
+      "preprocesamiento": {
+        "orientacion_grados": 0,
+        "dpi": 300,
+        "recorte": true,
+        "contraste": true,
+        "paginas_detectadas": 1,
+        "original_conservado": true
+      },
+      "alertas": [
+        {
+          "codigo": "BAJA_CONFIANZA",
+          "detalle": "opciones.opc_lista_a.numero"
+        },
+        {
+          "codigo": "CAMPO_AUSENTE",
+          "detalle": "nulos.numero"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "page": 1,
+  "size": 20,
+  "total": 1
+}

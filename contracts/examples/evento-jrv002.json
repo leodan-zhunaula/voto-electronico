@@ -1,0 +1,76 @@
+{
+  "evento_id": "evt_001_jrv002",
+  "tipo": "JRV_CERRADA_DEFINITIVA",
+  "evento_version": "1.0.0",
+  "productor": "reconciliation-service",
+  "secuencia": 18,
+  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "jrv_id": "JRV-002",
+  "territorio": {
+    "provincia": "09",
+    "canton": "0901",
+    "parroquia": "090150",
+    "exterior": false
+  },
+  "version": 1,
+  "resolucion_extraordinaria_ref": null,
+  "papeletas": [
+    {
+      "papeleta_id": "pap_pres",
+      "modalidad": "UNINOMINAL",
+      "snapshot_id": "snp_002_pres_v1",
+      "dignidad_id": "dig_presidencia",
+      "pregunta_id": null,
+      "snapshot_hash": "sha256:c42f2e5af8f49d2702718538c248e502d58a879ae2623c8719e59a14903faf46",
+      "acta_id": "ACT-002-PRES-V1",
+      "archivo_publico_id": "arc_002_pres_pub",
+      "sufragantes": 60,
+      "opciones": [
+        {
+          "opcion_id": "opc_lista_a",
+          "etiqueta": "Lista A",
+          "votos": 30
+        },
+        {
+          "opcion_id": "opc_lista_b",
+          "etiqueta": "Lista B",
+          "votos": 20
+        }
+      ],
+      "validos": 50,
+      "marcas_validas": 50,
+      "blancos": 7,
+      "nulos": 3,
+      "total": 60
+    },
+    {
+      "papeleta_id": "pap_asamb",
+      "modalidad": "MULTISELECCION",
+      "snapshot_id": "snp_002_asamb_v1",
+      "dignidad_id": "dig_asambleistas",
+      "pregunta_id": null,
+      "snapshot_hash": "sha256:8a71afae056248275c9d2891de335833d8b49160ca6a6541cab293c3f16c347c",
+      "acta_id": "ACT-002-ASAMB-V1",
+      "archivo_publico_id": "arc_002_asamb_pub",
+      "sufragantes": 60,
+      "opciones": [
+        {
+          "opcion_id": "opc_asam_a",
+          "etiqueta": "Lista A",
+          "votos": 60
+        },
+        {
+          "opcion_id": "opc_asam_b",
+          "etiqueta": "Lista B",
+          "votos": 40
+        }
+      ],
+      "validos": 55,
+      "marcas_validas": 100,
+      "blancos": 3,
+      "nulos": 2,
+      "total": 60
+    }
+  ],
+  "emitido_en": "2026-12-18T19:30:00-05:00"
+}

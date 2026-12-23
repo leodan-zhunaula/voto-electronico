@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/cabina-sesion-request.schema.json",
+  "title": "cabina-sesion-request",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "codigo_cabina"
+  ],
+  "properties": {
+    "codigo_cabina": {
+      "type": "string",
+      "pattern": "^[0-9]{6}$"
+    }
+  }
+}

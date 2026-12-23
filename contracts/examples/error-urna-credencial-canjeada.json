@@ -1,0 +1,8 @@
+{
+  "error": {
+    "codigo": "CREDENCIAL_CANJEADA",
+    "mensaje": "La credencial ya fue utilizada",
+    "detalles": [],
+    "request_id": null
+  }
+}

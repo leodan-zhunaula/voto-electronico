@@ -1,0 +1,10 @@
+{
+  "firmas": [
+    {
+      "miembro_ref": "demo-miembro_ref",
+      "verificada": true
+    }
+  ],
+  "paginas_completas": true,
+  "observaciones": null
+}

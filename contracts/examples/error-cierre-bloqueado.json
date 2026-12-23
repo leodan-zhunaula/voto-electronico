@@ -1,0 +1,13 @@
+{
+  "error": {
+    "codigo": "CIERRE_BLOQUEADO",
+    "mensaje": "Existen actas sin conciliar o firmas pendientes",
+    "detalles": [
+      {
+        "campo": "actas",
+        "motivo": "ACT-002-PRES-V1 en revision"
+      }
+    ],
+    "request_id": "7f3c9b2e-1a4d-4f6a-9c8e-0123456789ab"
+  }
+}

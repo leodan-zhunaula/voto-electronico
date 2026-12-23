@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/sufragio-request.schema.json",
+  "title": "sufragio-request",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "credencial",
+    "papeletas"
+  ],
+  "properties": {
+    "credencial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "proceso_id",
+        "jrv_id",
+        "token",
+        "firma"
+      ],
+      "properties": {
+        "proceso_id": {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        "jrv_id": {
+          "$ref": "./common.schema.json#/$defs/jrv_id"
+        },
+        "token": {
+          "type": "string",
+          "description": "base64 de 32 bytes aleatorios"
+        },
+        "firma": {
+          "type": "string"
+        }
+      }
+    },
+    "papeletas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "papeleta_id",
+          "clasificacion",
+          "selecciones"
+        ],
+        "properties": {
+          "papeleta_id": {
+            "$ref": "./common.schema.json#/$defs/id_opaco"
+          },
+          "clasificacion": {
+            "$ref": "./common.schema.json#/$defs/clasificacion"
+          },
+          "selecciones": {
+            "type": "array",
+            "items": {
+              "$ref": "./common.schema.json#/$defs/id_opaco"
+            },
+            "uniqueItems": true
+          }
+        },
+        "if": {
+          "properties": {
+            "clasificacion": {
+              "const": "VALIDO"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "selecciones": {
+              "minItems": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "selecciones": {
+              "maxItems": 0
+            }
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

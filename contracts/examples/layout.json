@@ -1,0 +1,41 @@
+{
+  "acta_id": "ACT-002-PRES-V1",
+  "plantilla_version": 1,
+  "dpi": 300,
+  "paginas": 1,
+  "campos": [
+    {
+      "campo": "jrv_id",
+      "tipo": "TEXTO",
+      "pagina": 1,
+      "bbox_px": [
+        210,
+        340,
+        180,
+        40
+      ]
+    },
+    {
+      "campo": "opciones.opc_lista_a.numero",
+      "tipo": "NUMERO",
+      "pagina": 1,
+      "bbox_px": [
+        1500,
+        880,
+        260,
+        70
+      ]
+    },
+    {
+      "campo": "nulos.numero",
+      "tipo": "NUMERO",
+      "pagina": 1,
+      "bbox_px": [
+        1500,
+        1180,
+        260,
+        70
+      ]
+    }
+  ]
+}

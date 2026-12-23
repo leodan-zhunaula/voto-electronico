@@ -1,0 +1,12 @@
+{
+  "codigo": "demo-codigo",
+  "tipo_proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "nombre": "demo-nombre",
+  "periodo": "demo-periodo",
+  "apertura_programada": "2026-12-18T17:05:00-05:00",
+  "cierre_programado": "2026-12-18T17:05:00-05:00",
+  "zona_horaria": "demo-zona_horaria",
+  "id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "version": 1,
+  "estado": "BORRADOR"
+}

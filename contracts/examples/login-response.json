@@ -1,0 +1,8 @@
+{
+  "access_token": "<jwt-rs256>",
+  "expira_en": 1800,
+  "usuario": {
+    "sub": "usr_7c1e9a",
+    "rol": "PRESIDENTE_JRV"
+  }
+}

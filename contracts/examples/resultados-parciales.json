@@ -1,0 +1,40 @@
+{
+  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "papeleta_id": "pap_pres",
+  "etiqueta": "SIMULACION - RESULTADOS PARCIALES NO OFICIALES",
+  "filtro": {
+    "provincia": "09"
+  },
+  "jrv_publicadas": [
+    "JRV-001"
+  ],
+  "avance": {
+    "jrv_aplicables": 2,
+    "publicadas": 1,
+    "en_revision": 1,
+    "pendientes": 0,
+    "porcentaje": 50.0
+  },
+  "denominador": "VOTOS_VALIDOS",
+  "opciones": [
+    {
+      "opcion_id": "opc_lista_a",
+      "etiqueta": "Lista A",
+      "votos": 45,
+      "porcentaje": 64.29
+    },
+    {
+      "opcion_id": "opc_lista_b",
+      "etiqueta": "Lista B",
+      "votos": 25,
+      "porcentaje": 35.71
+    }
+  ],
+  "validos": 70,
+  "marcas_validas": 70,
+  "blancos": 6,
+  "nulos": 4,
+  "total": 80,
+  "actualizado_en": "2026-12-18T19:31:02-05:00",
+  "retraso": false
+}

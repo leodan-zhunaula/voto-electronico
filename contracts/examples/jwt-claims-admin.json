@@ -1,0 +1,11 @@
+{
+  "iss": "identity-jrv-service",
+  "aud": "dawa-api",
+  "sub": "usr_admin1",
+  "tipo_token": "USUARIO",
+  "rol": "ADMIN_ELECTORAL",
+  "ambito": {},
+  "iat": 1798034400,
+  "exp": 1798036200,
+  "jti": "00000000-0000-4000-8000-000000000001"
+}

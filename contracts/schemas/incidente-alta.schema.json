@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/incidente-alta.schema.json",
+  "title": "incidente-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tipo",
+    "detalle"
+  ],
+  "properties": {
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "ELECTOR_NO_HABILITADO",
+        "EQUIPO_DETENIDO",
+        "SESION_ABANDONADA",
+        "EXPIRACION",
+        "PERDIDA_RESPUESTA",
+        "TOKEN_PERDIDO",
+        "DESCUADRE_PARTICIPACION",
+        "OTRO"
+      ]
+    },
+    "detalle": {
+      "type": "string"
+    }
+  }
+}

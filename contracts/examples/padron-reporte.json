@@ -1,0 +1,10 @@
+{
+  "aceptados": 1,
+  "rechazados": 1,
+  "errores": [
+    {
+      "fila": 1,
+      "motivo": "demo-motivo"
+    }
+  ]
+}

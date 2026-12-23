@@ -1,0 +1,14 @@
+{
+  "items": [
+    {
+      "archivo_id": "demo_1",
+      "acta_id": "demo_1",
+      "version": 1,
+      "copia": "T1",
+      "pagina": 1,
+      "hash_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "mime_real": "application/pdf",
+      "tamano_bytes": 1
+    }
+  ]
+}

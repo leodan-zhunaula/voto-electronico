@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/miembro-cambio.schema.json",
+  "title": "miembro-cambio",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [],
+  "properties": {
+    "asistencia": {
+      "type": "boolean"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "reemplaza_a": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observaciones": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

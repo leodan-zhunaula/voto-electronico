@@ -1,0 +1,7 @@
+{
+  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "jrv_id": "JRV-001",
+  "kid": "ciega-jrv001-v1",
+  "clave_publica_pem": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvAjKcV2OpSP1Lco58Xtd\nBMy+w25YOwC/7RKYz50RDK9s7pCAJ53VYw43nlagsz1SpVGdi47b5M08gSy6ypE+\nflF9fb/IZXvNbRDSHId4C/biBreV6Sfmvo03YM+pKfZAzPMv6+NYkq8OJp/ZMx3B\npmSFg6F431WYfGKfwh1HfDGV/SAlpptjYiUrZU0KxWnESBnsWoSeSb/gQTctRwK1\nkPglXSRgdl1oOckA2yc5CQobuJj55DUQSin4UQCRCEIaGqRZmJA1TWPlzn50e9Ht\nY41bE7Q1nf2zRtgWciT4zaKVwmJFdXhZpS793Vpm/Dj1tf2Afoq8EEuXK0HBSjU3\nOwIDAQAB\n-----END PUBLIC KEY-----\n",
+  "esquema_firma": "RSABSSA-SHA384-PSS-Deterministic"
+}

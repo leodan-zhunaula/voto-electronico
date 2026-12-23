@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/servicio-token-response.schema.json",
+  "title": "servicio-token-response",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "access_token",
+    "expira_en"
+  ],
+  "properties": {
+    "access_token": {
+      "type": "string"
+    },
+    "expira_en": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

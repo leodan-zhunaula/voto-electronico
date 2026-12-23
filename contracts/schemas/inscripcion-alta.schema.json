@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/inscripcion-alta.schema.json",
+  "title": "inscripcion-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dignidad_id",
+    "circunscripcion_id",
+    "organizacion_id",
+    "alianza_id",
+    "numero_lista",
+    "candidatos"
+  ],
+  "properties": {
+    "dignidad_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "circunscripcion_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "organizacion_id": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "alianza_id": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "numero_lista": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "candidatos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "candidato_id",
+          "rol",
+          "orden",
+          "suplente"
+        ],
+        "properties": {
+          "candidato_id": {
+            "$ref": "./common.schema.json#/$defs/uuid"
+          },
+          "rol": {
+            "type": "string"
+          },
+          "orden": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "suplente": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

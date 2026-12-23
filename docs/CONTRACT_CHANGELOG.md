@@ -1,0 +1,18 @@
+# Changelog
+## 1.0.0-draft.2 · 2026-12-23
+Correcciones frente al enunciado oficial:
+- El presidente solicita el cierre definitivo; el revisor corrige y verifica firmas.
+- Estados de mesa de la sección 11, repartidos por servicio.
+- Firman todos los miembros actuantes; verificación humana de firmas.
+- Papeletas con autenticación, entregadas a la cabina por identity; comprobación de urna vacía.
+- Rutas y schemas para RF que no tenían contrato; contratos de la IA de lectura (RF-50..57).
+- Trazabilidad RF/RNF/CA verificada por el validador.
+
+## 1.0.0-draft · 2026-12-23
+Respecto al borrador anterior:
+- Evento de cierre vuelve a los nombres de v1.6 (D1).
+- Sufragio sin `Idempotency-Key`; nuevo cierre de urna (D2, D3).
+- Claves de firma separadas, tokens de servicio, parámetros JWT (D4, D6, D9).
+- OpenAPI, schemas, ejemplos y mocks nuevos.
+- Numeración de ADR alineada con v1.6 (001 secreto, 002 padrón).
+- `PENDING_AND_RISKS.md` pasa a `ANALISIS_INTEGRACION.md`.

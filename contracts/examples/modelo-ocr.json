@@ -1,0 +1,10 @@
+{
+  "nombre": "paddleocr",
+  "version": "2.8.1",
+  "parametros": {
+    "dpi": 300,
+    "umbral": 0.85
+  },
+  "umbral_legible": 0.85,
+  "autoridad": "SOLO_EXTRACCION"
+}

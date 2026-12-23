@@ -1,0 +1,7 @@
+{
+  "codigo": "demo-codigo",
+  "nombre": "demo-nombre",
+  "nivel": "PAIS",
+  "padre_id": null,
+  "exterior": true
+}

@@ -1,0 +1,29 @@
+# Autenticación y autorización
+
+**Estado:** `IN_REVIEW` · Versión 1.0.0-draft · 2026-12-23
+
+## JWT (D9)
+- RS256 obligatorio; rechazar `none` y cualquier otro `alg`.
+- `iss = identity-jrv-service`, `aud = dawa-api`, vigencia 1800 s, tolerancia 30 s, `jti` UUID.
+- Cabecera `kid`. Clave pública montada por volumen; la privada solo en `identity-jrv-service`. Sin JWKS ni revocación en v1 (límite declarado). Sin renovación: al expirar se vuelve a iniciar sesión.
+- Login con límite de intentos (`429`).
+
+## Ámbito por rol (propuesta N3)
+| Rol | `ambito` obligatorio |
+|---|---|
+| ADMIN_ELECTORAL | ninguno `{}` |
+| AUDITOR | opcional `proceso_id` |
+| REVISOR | `proceso_id` |
+| COORDINADOR_RECINTO | `proceso_id`, `recinto_id` |
+| PRESIDENTE_JRV, SECRETARIO_JRV, VOCAL_JRV, DELEGADO | `proceso_id`, `recinto_id`, `jrv_id` |
+
+## Entre servicios (D6)
+`POST /auth/servicio` con nombre y secreto de `.env` entrega un JWT con `sub: svc:<nombre>` y `tipo_token: SERVICIO`, sin rol ni datos de persona. Cada ruta declara `x-roles` y `x-servicios`. El middleware rechaza un token de servicio en rutas de usuario y viceversa. Los roles siguen siendo los ocho de v1.6.
+
+## Claves de firma ciega (D4)
+- Un par RSA por `(proceso_id, jrv_id)`, **distinto** del par de JWT. Reutilizarlo permitiría firmar a ciegas un JWT de administrador.
+- `identity-jrv-service` custodia la privada y firma; `ballot-service` obtiene solo la pública (`GET /jrv/{jrv_id}/clave-publica`).
+- Esquema propuesto: RSABSSA-SHA384-PSS-Deterministic (RFC 9474), RSA 2048, mensaje = token aleatorio de 32 bytes. En el navegador se puede evaluar `@cloudflare/blindrsa-ts`; en Python la firma es la operación RSA privada sobre el mensaje cegado, validando su rango. Persona 3 confirma y prueba con los vectores del RFC.
+
+## Cabina (sin JWT)
+`codigo_cabina` → `POST /cabina/sesiones` (mesa, clave pública y papeletas) → cegar en el navegador → `POST /cabina/firmas` → descegar → `POST /urna/sufragios`. `ballot-service` no recibe `sub`, identidad ni código de cabina.

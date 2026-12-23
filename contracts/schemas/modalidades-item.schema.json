@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/modalidades-item.schema.json",
+  "title": "modalidades-item",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "codigo",
+    "estado",
+    "nombre",
+    "regla_conteo"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "nombre": {
+      "type": "string",
+      "enum": [
+        "CANDIDATURA_INDIVIDUAL",
+        "BINOMIO",
+        "LISTA_CERRADA",
+        "SELECCION_MULTIPLE",
+        "CONSULTA"
+      ]
+    },
+    "regla_conteo": {
+      "type": "string"
+    }
+  }
+}

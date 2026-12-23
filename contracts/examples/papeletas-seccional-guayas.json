@@ -1,0 +1,35 @@
+{
+  "proceso_id": "00000000-0000-4000-8000-000000000031",
+  "jrv_id": "JRV-010",
+  "config_version": 1,
+  "territorio": {
+    "provincia": "09",
+    "canton": "0901",
+    "parroquia": "090150",
+    "exterior": false
+  },
+  "papeletas": [
+    {
+      "papeleta_id": "pap_prefecto_09",
+      "titulo": "Prefectura Guayas (ficticia)",
+      "modalidad": "BINOMIO",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_pref09_a",
+          "etiqueta": "Lista A"
+        },
+        {
+          "opcion_id": "opc_pref09_b",
+          "etiqueta": "Lista B"
+        }
+      ],
+      "dignidad_id": "dig_prefectura",
+      "pregunta_id": null
+    }
+  ]
+}

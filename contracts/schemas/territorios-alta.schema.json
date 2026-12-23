@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/territorios-alta.schema.json",
+  "title": "territorios-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "codigo",
+    "nombre",
+    "nivel",
+    "padre_id",
+    "exterior"
+  ],
+  "properties": {
+    "codigo": {
+      "type": "string"
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "nivel": {
+      "type": "string",
+      "enum": [
+        "PAIS",
+        "PROVINCIA",
+        "CANTON",
+        "PARROQUIA",
+        "ZONA"
+      ]
+    },
+    "padre_id": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exterior": {
+      "type": "boolean"
+    }
+  }
+}

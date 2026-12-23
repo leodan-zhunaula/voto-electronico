@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/acta-solicitud.schema.json",
+  "title": "acta-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "jrv_id",
+    "tipo",
+    "papeleta_id"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "./common.schema.json#/$defs/jrv_id"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "INSTALACION",
+        "ESCRUTINIO"
+      ]
+    },
+    "papeleta_id": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/id_opaco"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "firmas": [
+    {
+      "miembro_ref": "demo-miembro_ref",
+      "rol": "ADMIN_ELECTORAL",
+      "estado": "FIRMA",
+      "observacion": null
+    }
+  ]
+}

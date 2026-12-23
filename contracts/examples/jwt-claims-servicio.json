@@ -1,0 +1,9 @@
+{
+  "iss": "identity-jrv-service",
+  "aud": "dawa-api",
+  "sub": "svc:reconciliation-service",
+  "tipo_token": "SERVICIO",
+  "iat": 1798034400,
+  "exp": 1798036200,
+  "jti": "00000000-0000-4000-8000-000000000002"
+}

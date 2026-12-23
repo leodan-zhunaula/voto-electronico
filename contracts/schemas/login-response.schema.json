@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/login-response.schema.json",
+  "title": "login-response",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "access_token",
+    "expira_en",
+    "usuario"
+  ],
+  "properties": {
+    "access_token": {
+      "type": "string"
+    },
+    "expira_en": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "usuario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sub",
+        "rol"
+      ],
+      "properties": {
+        "sub": {
+          "type": "string"
+        },
+        "rol": {
+          "type": "string",
+          "enum": [
+            "ADMIN_ELECTORAL",
+            "COORDINADOR_RECINTO",
+            "PRESIDENTE_JRV",
+            "SECRETARIO_JRV",
+            "VOCAL_JRV",
+            "DELEGADO",
+            "REVISOR",
+            "AUDITOR"
+          ]
+        }
+      }
+    }
+  }
+}

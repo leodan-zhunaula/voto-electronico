@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/conciliacion.schema.json",
+  "title": "conciliacion",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conciliacion_id",
+    "proceso_id",
+    "jrv_id",
+    "acta_id",
+    "snapshot_id",
+    "lectura_id",
+    "estado",
+    "diferencias",
+    "revision_id",
+    "operador_sub",
+    "verificador_sub",
+    "correcciones"
+  ],
+  "properties": {
+    "conciliacion_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "./common.schema.json#/$defs/jrv_id"
+    },
+    "acta_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "snapshot_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "lectura_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "OBSERVADA",
+        "PENDIENTE_VERIFICACION",
+        "CONCILIADA"
+      ]
+    },
+    "diferencias": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campo",
+          "esperado",
+          "leido",
+          "causa"
+        ],
+        "properties": {
+          "campo": {
+            "type": "string"
+          },
+          "esperado": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "leido": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "causa": {
+            "type": "string",
+            "enum": [
+              "DISCREPANCIA",
+              "BAJA_CONFIANZA",
+              "AUSENTE",
+              "FIRMA_AUSENTE"
+            ]
+          }
+        }
+      }
+    },
+    "revision_id": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "operador_sub": {
+      "type": "string"
+    },
+    "verificador_sub": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "correcciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campo",
+          "valor_ocr",
+          "valor_transcrito",
+          "evidencia_ref",
+          "justificacion"
+        ],
+        "properties": {
+          "campo": {
+            "type": "string"
+          },
+          "valor_ocr": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "valor_transcrito": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "evidencia_ref": {
+            "type": "string"
+          },
+          "justificacion": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

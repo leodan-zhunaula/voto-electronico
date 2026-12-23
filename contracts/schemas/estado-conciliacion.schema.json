@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/estado-conciliacion.schema.json",
+  "title": "estado-conciliacion",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "jrv_id",
+    "estado",
+    "bloqueos"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "./common.schema.json#/$defs/jrv_id"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "SIN_INICIAR",
+        "CONCILIACION",
+        "EN_REVISION",
+        "CERRADA_DEFINITIVA"
+      ]
+    },
+    "bloqueos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

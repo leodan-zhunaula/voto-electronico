@@ -1,0 +1,32 @@
+{
+  "snapshot_id": "snp_001_asamb_v1",
+  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "jrv_id": "JRV-001",
+  "papeleta_id": "pap_asamb",
+  "version": 1,
+  "reglas_version": "R-2026.1",
+  "modalidad": "MULTISELECCION",
+  "dignidad_id": "dig_asambleistas",
+  "pregunta_id": null,
+  "sufragantes": 80,
+  "papeletas_contabilizadas": 80,
+  "opciones": [
+    {
+      "opcion_id": "opc_asam_a",
+      "etiqueta": "Lista A",
+      "votos": 80
+    },
+    {
+      "opcion_id": "opc_asam_b",
+      "etiqueta": "Lista B",
+      "votos": 50
+    }
+  ],
+  "validos": 72,
+  "marcas_validas": 130,
+  "blancos": 5,
+  "nulos": 3,
+  "total": 80,
+  "generado_en": "2026-12-18T17:05:00-05:00",
+  "hash": "sha256:84947fb597844c65b0562468c32416eada3a4b5c8ebdf4f3cb1b737ee1485470"
+}

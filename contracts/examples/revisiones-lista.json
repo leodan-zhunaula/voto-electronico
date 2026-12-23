@@ -1,0 +1,15 @@
+{
+  "items": [
+    {
+      "revision_id": "00000000-0000-4000-8000-000000000021",
+      "conciliacion_id": "00000000-0000-4000-8000-000000000020",
+      "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+      "jrv_id": "JRV-002",
+      "causa": "BAJA_CONFIANZA",
+      "estado": "PENDIENTE"
+    }
+  ],
+  "page": 1,
+  "size": 20,
+  "total": 1
+}

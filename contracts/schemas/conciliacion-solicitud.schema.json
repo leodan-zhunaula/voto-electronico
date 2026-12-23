@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/conciliacion-solicitud.schema.json",
+  "title": "conciliacion-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acta_id",
+    "lectura_id"
+  ],
+  "properties": {
+    "acta_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "lectura_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    }
+  }
+}

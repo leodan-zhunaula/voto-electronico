@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/coordinador-alta.schema.json",
+  "title": "coordinador-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "miembro_ref"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "miembro_ref": {
+      "type": "string"
+    }
+  }
+}

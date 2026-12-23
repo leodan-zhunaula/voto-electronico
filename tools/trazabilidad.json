@@ -1,0 +1,1044 @@
+{
+ "RF-01": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /tipos-organizacion"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-02": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /organizaciones"
+   ],
+   [
+    "electoral-service",
+    "POST /organizaciones/{id}/logotipo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-03": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /alianzas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-04": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /tipos-proceso"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-05": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /territorios"
+   ]
+  ],
+  "nota": "La importación masiva es CSV o seed; sin ruta propia"
+ },
+ "RF-06": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /ambitos"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-07": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /circunscripciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-08": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /tipos-dignidad"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-09": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /dignidades"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-10": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /candidatos"
+   ],
+   [
+    "electoral-service",
+    "POST /candidatos/{id}/fotografia"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-11": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /modalidades"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-12": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /reglas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-13": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /recintos"
+   ],
+   [
+    "electoral-service",
+    "POST /jrv"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-14": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "GET /organizaciones"
+   ],
+   [
+    "electoral-service",
+    "PATCH /organizaciones/{id}"
+   ]
+  ],
+  "nota": "Igual en los 14 catálogos"
+ },
+ "RF-15": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /procesos"
+   ],
+   [
+    "electoral-service",
+    "POST /procesos/{id}/duplicar"
+   ],
+   [
+    "electoral-service",
+    "POST /procesos/{id}/estado"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-16": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "PUT /procesos/{id}/dignidades"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-17": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "PUT /procesos/{id}/participaciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-18": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /procesos/{id}/inscripciones"
+   ],
+   [
+    "electoral-service",
+    "PATCH /procesos/{id}/inscripciones/{inscripcion_id}"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-19": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /procesos/{id}/inscripciones"
+   ],
+   [
+    "electoral-service",
+    "PATCH /procesos/{id}/inscripciones/{inscripcion_id}"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-20": {
+  "dueno": "P1",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /procesos/{id}/preguntas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-21": {
+  "dueno": "P1 (P3 aplica reglas)",
+  "rutas": [
+   [
+    "electoral-service",
+    "GET /procesos/{id}/papeletas"
+   ],
+   [
+    "ballot-service",
+    "POST /urna/sufragios"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-22": {
+  "dueno": "P1 (P3 aplica reglas)",
+  "rutas": [
+   [
+    "electoral-service",
+    "GET /procesos/{id}/papeletas"
+   ],
+   [
+    "ballot-service",
+    "POST /urna/sufragios"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-23": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /procesos/{id}/padron"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-24": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/miembros"
+   ],
+   [
+    "identity-jrv-service",
+    "PATCH /jrv/{jrv_id}/miembros/{miembro_id}"
+   ],
+   [
+    "identity-jrv-service",
+    "POST /recintos/{recinto_id}/coordinadores"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-25": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /plantillas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-26": {
+  "dueno": "P1, P4",
+  "rutas": [
+   [
+    "electoral-service",
+    "GET /procesos/{id}/previsualizacion"
+   ],
+   [
+    "acta-service",
+    "GET /plantillas/{id}/previsualizacion"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-27": {
+  "dueno": "P1, P4",
+  "rutas": [
+   [
+    "electoral-service",
+    "POST /procesos/{id}/publicar"
+   ],
+   [
+    "acta-service",
+    "PUT /plantillas/{id}"
+   ]
+  ],
+  "nota": "409 tras publicar"
+ },
+ "RF-28": {
+  "dueno": "P2, P4",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/instalacion"
+   ],
+   [
+    "ballot-service",
+    "GET /jrv/{jrv_id}/urna-vacia"
+   ],
+   [
+    "acta-service",
+    "POST /actas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-29": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/apertura"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-30": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/habilitaciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-31": {
+  "dueno": "P2, P3",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /cabina/sesiones"
+   ],
+   [
+    "identity-jrv-service",
+    "POST /cabina/firmas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-32": {
+  "dueno": "P2 (cabina)",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /cabina/sesiones"
+   ]
+  ],
+  "nota": "La accesibilidad es de la UI"
+ },
+ "RF-33": {
+  "dueno": "P3",
+  "rutas": [
+   [
+    "ballot-service",
+    "POST /urna/sufragios"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-34": {
+  "dueno": "P3",
+  "rutas": [
+   [
+    "ballot-service",
+    "POST /urna/sufragios"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-35": {
+  "dueno": "P3",
+  "rutas": [
+   [
+    "ballot-service",
+    "POST /urna/sufragios"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-36": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "GET /constancias/{elector_ref}"
+   ]
+  ],
+  "nota": "Limpieza de pantalla y sesión: UI"
+ },
+ "RF-37": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/incidentes"
+   ],
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/incidentes/{incidente_id}/resoluciones"
+   ]
+  ],
+  "nota": "Recuperación de firma: N8"
+ },
+ "RF-38": {
+  "dueno": "P2",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "GET /jrv/{jrv_id}/estadisticas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-39": {
+  "dueno": "P2, P3",
+  "rutas": [
+   [
+    "identity-jrv-service",
+    "POST /jrv/{jrv_id}/cierre-sufragio"
+   ],
+   [
+    "ballot-service",
+    "POST /jrv/{jrv_id}/snapshots"
+   ]
+  ],
+  "nota": "Política en ESTADOS.md"
+ },
+ "RF-40": {
+  "dueno": "P3",
+  "rutas": [
+   [
+    "ballot-service",
+    "POST /jrv/{jrv_id}/snapshots"
+   ],
+   [
+    "ballot-service",
+    "GET /jrv/{jrv_id}/escrutinio/{papeleta_id}"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-41": {
+  "dueno": "P3",
+  "rutas": [
+   [
+    "ballot-service",
+    "POST /jrv/{jrv_id}/snapshots"
+   ],
+   [
+    "ballot-service",
+    "GET /jrv/{jrv_id}/escrutinio/{papeleta_id}"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-42": {
+  "dueno": "P3",
+  "rutas": [
+   [
+    "ballot-service",
+    "POST /jrv/{jrv_id}/snapshots"
+   ],
+   [
+    "ballot-service",
+    "GET /jrv/{jrv_id}/escrutinio/{papeleta_id}"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-43": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /actas"
+   ],
+   [
+    "acta-service",
+    "GET /actas/{id}/pdf"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-44": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /actas"
+   ],
+   [
+    "acta-service",
+    "GET /actas/{id}/pdf"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-45": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /actas/{id}/firmas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-46": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /actas/{id}/archivos"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-47": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /actas/{id}/archivos"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-48": {
+  "dueno": "P4",
+  "rutas": [
+   [
+    "acta-service",
+    "GET /actas/{id}/archivos"
+   ],
+   [
+    "acta-service",
+    "GET /actas/{id}/pdf"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-49": {
+  "dueno": "P4, P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /jrv/{jrv_id}/cierre-definitivo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-50": {
+  "dueno": "P5",
+  "rutas": [
+   [
+    "ocr-service",
+    "POST /lecturas"
+   ],
+   [
+    "ocr-service",
+    "GET /lecturas/{id}"
+   ],
+   [
+    "ocr-service",
+    "GET /modelo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-51": {
+  "dueno": "P5",
+  "rutas": [
+   [
+    "ocr-service",
+    "POST /lecturas"
+   ],
+   [
+    "ocr-service",
+    "GET /lecturas/{id}"
+   ],
+   [
+    "ocr-service",
+    "GET /modelo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-52": {
+  "dueno": "P5",
+  "rutas": [
+   [
+    "ocr-service",
+    "POST /lecturas"
+   ],
+   [
+    "ocr-service",
+    "GET /lecturas/{id}"
+   ],
+   [
+    "ocr-service",
+    "GET /modelo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-53": {
+  "dueno": "P5",
+  "rutas": [
+   [
+    "ocr-service",
+    "POST /lecturas"
+   ],
+   [
+    "ocr-service",
+    "GET /lecturas/{id}"
+   ],
+   [
+    "ocr-service",
+    "GET /modelo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-54": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /conciliaciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-55": {
+  "dueno": "P5, P6",
+  "rutas": [
+   [
+    "ocr-service",
+    "GET /lecturas/{id}"
+   ],
+   [
+    "reconciliation-service",
+    "GET /revisiones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-56": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /conciliaciones/{id}/verificacion-firmas"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-57": {
+  "dueno": "P5",
+  "rutas": [
+   [
+    "ocr-service",
+    "GET /modelo"
+   ],
+   [
+    "ocr-service",
+    "POST /lecturas"
+   ],
+   [
+    "ocr-service",
+    "GET /evaluaciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-58": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /conciliaciones"
+   ],
+   [
+    "reconciliation-service",
+    "GET /revisiones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-59": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /conciliaciones"
+   ],
+   [
+    "reconciliation-service",
+    "GET /revisiones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-60": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /conciliaciones"
+   ],
+   [
+    "reconciliation-service",
+    "GET /revisiones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-61": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "GET /conciliaciones/{id}"
+   ],
+   [
+    "reconciliation-service",
+    "POST /conciliaciones/{id}/correcciones"
+   ]
+  ],
+  "nota": "Vista lado a lado: UI"
+ },
+ "RF-62": {
+  "dueno": "P4, P6",
+  "rutas": [
+   [
+    "acta-service",
+    "POST /actas/{id}/archivos"
+   ],
+   [
+    "reconciliation-service",
+    "POST /revisiones/{id}/resoluciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-63": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /revisiones/{id}/resoluciones"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-64": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /jrv/{jrv_id}/cierre-definitivo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-65": {
+  "dueno": "P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "POST /jrv/{jrv_id}/cierre-definitivo"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-66": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "POST /eventos"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-67": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "POST /eventos"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-68": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "GET /publico/resultados"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-69": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "GET /publico/resultados"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-70": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "GET /publico/resultados"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-71": {
+  "dueno": "P7, P4",
+  "rutas": [
+   [
+    "results-service",
+    "GET /publico/jrv/{jrv_id}"
+   ],
+   [
+    "results-service",
+    "GET /publico/jrv/{jrv_id}/actas/{acta_id}"
+   ]
+  ],
+  "nota": ""
+ },
+ "RF-72": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "GET /publico/resultados"
+   ]
+  ],
+  "nota": "Actualización sin recargar y etiqueta: UI"
+ },
+ "RF-73": {
+  "dueno": "P7",
+  "rutas": [
+   [
+    "results-service",
+    "GET /publico/resultados"
+   ]
+  ],
+  "nota": "Actualización sin recargar y etiqueta: UI"
+ },
+ "RF-74": {
+  "dueno": "P7, P6",
+  "rutas": [
+   [
+    "reconciliation-service",
+    "GET /eventos"
+   ],
+   [
+    "reconciliation-service",
+    "POST /jrv/{jrv_id}/resoluciones-extraordinarias"
+   ]
+  ],
+  "nota": ""
+ },
+ "RNF-01": {
+  "dueno": "P8",
+  "rutas": [],
+  "nota": "AUTH_CONTRACT"
+ },
+ "RNF-02": {
+  "dueno": "P8",
+  "rutas": [],
+  "nota": "API_CONTRACT; TLS en despliegue"
+ },
+ "RNF-03": {
+  "dueno": "P3, P8",
+  "rutas": [],
+  "nota": "ADR-001, AUDIT_CONTRACT"
+ },
+ "RNF-04": {
+  "dueno": "P8",
+  "rutas": [],
+  "nota": "Volúmenes y outbox; requiere docker-compose"
+ },
+ "RNF-05": {
+  "dueno": "todos",
+  "rutas": [],
+  "nota": "AUDIT_CONTRACT, hashes"
+ },
+ "RNF-06": {
+  "dueno": "dueños de UI",
+  "rutas": [],
+  "nota": "Se prueba en la UI"
+ },
+ "RNF-07": {
+  "dueno": "P2",
+  "rutas": [],
+  "nota": "Se prueba en la UI"
+ },
+ "RNF-08": {
+  "dueno": "todos",
+  "rutas": [],
+  "nota": "IDEMPOTENCY_CONTRACT, DEPENDENCY_MATRIX"
+ },
+ "RNF-09": {
+  "dueno": "P8, todos",
+  "rutas": [],
+  "nota": "/health y /metrics"
+ },
+ "RNF-10": {
+  "dueno": "P8",
+  "rutas": [],
+  "nota": "README, validador; faltan compose y seeds"
+ },
+ "CA-01": {
+  "dueno": "P1",
+  "rutas": [],
+  "nota": "Tres procesos sin cambiar código, con multiselección"
+ },
+ "CA-02": {
+  "dueno": "P2",
+  "rutas": [],
+  "nota": "Otra JRV rechazada; sin doble habilitación"
+ },
+ "CA-03": {
+  "dueno": "P3, P8",
+  "rutas": [],
+  "nota": "Sin vínculo en BD, API y logs"
+ },
+ "CA-04": {
+  "dueno": "P3",
+  "rutas": [],
+  "nota": "Repetir no duplica"
+ },
+ "CA-05": {
+  "dueno": "P3",
+  "rutas": [],
+  "nota": "Snapshot recalculado idéntico"
+ },
+ "CA-06": {
+  "dueno": "P4, P5, P6, P7",
+  "rutas": [],
+  "nota": "JRV 001 firmada, cargada, leída, conciliada, publicada"
+ },
+ "CA-07": {
+  "dueno": "P5, P6",
+  "rutas": [],
+  "nota": "31 en vez de 30: revisión y no publicación"
+ },
+ "CA-08": {
+  "dueno": "P4, P6",
+  "rutas": [],
+  "nota": "Firma ausente, escaneo incompleto o baja confianza bloquea"
+ },
+ "CA-09": {
+  "dueno": "P6",
+  "rutas": [],
+  "nota": "Recaptura y validación independiente cierran JRV 002"
+ },
+ "CA-10": {
+  "dueno": "P7, P8",
+  "rutas": [],
+  "nota": "Reinicio y evento doble: 140"
+ },
+ "CA-11": {
+  "dueno": "todos",
+  "rutas": [],
+  "nota": "Acciones no autorizadas y conteo previo denegados"
+ },
+ "CA-12": {
+  "dueno": "P7",
+  "rutas": [],
+  "nota": "Filtros, porcentajes y avance"
+ },
+ "CA-13": {
+  "dueno": "P1",
+  "rutas": [],
+  "nota": "Catálogos desde mantenedores"
+ },
+ "CA-14": {
+  "dueno": "P1",
+  "rutas": [],
+  "nota": "Candidatura inválida no llega a papeleta"
+ },
+ "CA-15": {
+  "dueno": "P1",
+  "rutas": [],
+  "nota": "Papeletas según territorio"
+ },
+ "CA-16": {
+  "dueno": "P1",
+  "rutas": [],
+  "nota": "Sin cambios tras abrir"
+ }
+}

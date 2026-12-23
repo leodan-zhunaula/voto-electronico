@@ -1,0 +1,32 @@
+{
+  "snapshot_id": "snp_001_pres_v1",
+  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "jrv_id": "JRV-001",
+  "papeleta_id": "pap_pres",
+  "version": 1,
+  "reglas_version": "R-2026.1",
+  "modalidad": "UNINOMINAL",
+  "dignidad_id": "dig_presidencia",
+  "pregunta_id": null,
+  "sufragantes": 80,
+  "papeletas_contabilizadas": 80,
+  "opciones": [
+    {
+      "opcion_id": "opc_lista_a",
+      "etiqueta": "Lista A",
+      "votos": 45
+    },
+    {
+      "opcion_id": "opc_lista_b",
+      "etiqueta": "Lista B",
+      "votos": 25
+    }
+  ],
+  "validos": 70,
+  "marcas_validas": 70,
+  "blancos": 6,
+  "nulos": 4,
+  "total": 80,
+  "generado_en": "2026-12-18T17:05:00-05:00",
+  "hash": "sha256:f358a3265329aaa5c8c2461700053e730713ff9632d79d6e91e6015a68d99539"
+}

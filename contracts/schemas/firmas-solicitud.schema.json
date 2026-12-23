@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/firmas-solicitud.schema.json",
+  "title": "firmas-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "firmas"
+  ],
+  "properties": {
+    "firmas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "miembro_ref",
+          "rol",
+          "estado",
+          "observacion"
+        ],
+        "properties": {
+          "miembro_ref": {
+            "type": "string"
+          },
+          "rol": {
+            "type": "string",
+            "enum": [
+              "ADMIN_ELECTORAL",
+              "COORDINADOR_RECINTO",
+              "PRESIDENTE_JRV",
+              "SECRETARIO_JRV",
+              "VOCAL_JRV",
+              "DELEGADO",
+              "REVISOR",
+              "AUDITOR"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "FIRMA",
+              "NO_FIRMA",
+              "AUSENTE"
+            ]
+          },
+          "observacion": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/plantilla-alta.schema.json",
+  "title": "plantilla-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "tipo",
+    "papeleta_id",
+    "idioma",
+    "formato_impresion",
+    "firmas_requeridas",
+    "reglas_conciliacion",
+    "metadatos"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "INSTALACION",
+        "ESCRUTINIO"
+      ]
+    },
+    "papeleta_id": {
+      "anyOf": [
+        {
+          "$ref": "./common.schema.json#/$defs/id_opaco"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "idioma": {
+      "type": "string"
+    },
+    "formato_impresion": {
+      "type": "string"
+    },
+    "firmas_requeridas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "PRESIDENTE_JRV",
+          "SECRETARIO_JRV",
+          "VOCAL_JRV",
+          "DELEGADO"
+        ]
+      }
+    },
+    "reglas_conciliacion": {
+      "type": "object"
+    },
+    "metadatos": {
+      "type": "object"
+    }
+  }
+}

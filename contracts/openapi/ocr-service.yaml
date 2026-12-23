@@ -1,0 +1,661 @@
+openapi: 3.1.0
+info:
+  title: ocr-service
+  version: 1.0.0-draft
+  description: 'DRAFT. Dueno: Persona 5. Puerto interno 5005 (no es parte del contrato publico).'
+servers:
+- url: /api/v1
+paths:
+  /lecturas:
+    post:
+      operationId: post_lecturas
+      summary: La invoca el panel de actas tras la carga.
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - REVISOR
+      x-servicios: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/lectura-solicitud.schema.json
+            example:
+              acta_id: ACT-002-PRES-V1
+              archivo_id: arc_002_v1
+              archivo_version: 1
+      responses:
+        '202':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/lectura-aceptada.schema.json
+              example:
+                lectura_id: lec_002
+                estado: EN_COLA
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '422':
+          description: Regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '503':
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+    get:
+      operationId: get_lecturas
+      summary: GET /lecturas
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - REVISOR
+      - AUDITOR
+      x-servicios:
+      - reconciliation-service
+      parameters:
+      - name: acta_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/lecturas-lista.schema.json
+              example:
+                items:
+                - lectura_id: lec_002
+                  acta_id: ACT-002-PRES-V1
+                  archivo_id: arc_002_v1
+                  archivo_version: 1
+                  estado: COMPLETADA
+                  modelo:
+                    nombre: paddleocr
+                    version: 2.8.1
+                    parametros:
+                      dpi: 300
+                      umbral: 0.85
+                  paginas:
+                    esperadas: 1
+                    detectadas: 1
+                  qr:
+                    valor: ACT-002-PRES-V1|T1|p1/1
+                    estado: LEGIBLE
+                  campos:
+                  - campo: proceso_id
+                    valor: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                    confianza: 0.97
+                    pagina: 1
+                    bbox_px:
+                    - 210
+                    - 240
+                    - 400
+                    - 40
+                    estado: LEGIBLE
+                  - campo: jrv_id
+                    valor: JRV-002
+                    confianza: 0.99
+                    pagina: 1
+                    bbox_px:
+                    - 210
+                    - 340
+                    - 180
+                    - 40
+                    estado: LEGIBLE
+                  - campo: papeleta_id
+                    valor: pap_pres
+                    confianza: 0.97
+                    pagina: 1
+                    bbox_px:
+                    - 210
+                    - 440
+                    - 180
+                    - 40
+                    estado: LEGIBLE
+                  - campo: folio
+                    valor: F-0002
+                    confianza: 0.95
+                    pagina: 1
+                    bbox_px:
+                    - 210
+                    - 540
+                    - 180
+                    - 40
+                    estado: LEGIBLE
+                  - campo: version
+                    valor: 1
+                    confianza: 0.98
+                    pagina: 1
+                    bbox_px:
+                    - 210
+                    - 640
+                    - 60
+                    - 40
+                    estado: LEGIBLE
+                  - campo: sufragantes.numero
+                    valor: 60
+                    confianza: 0.96
+                    pagina: 1
+                    bbox_px:
+                    - 1500
+                    - 700
+                    - 260
+                    - 70
+                    estado: LEGIBLE
+                  - campo: opciones.opc_lista_a.numero
+                    valor: 31
+                    confianza: 0.62
+                    pagina: 1
+                    bbox_px:
+                    - 1500
+                    - 880
+                    - 260
+                    - 70
+                    estado: INCIERTO
+                  - campo: opciones.opc_lista_b.numero
+                    valor: 20
+                    confianza: 0.96
+                    pagina: 1
+                    bbox_px:
+                    - 1500
+                    - 980
+                    - 260
+                    - 70
+                    estado: LEGIBLE
+                  - campo: blancos.numero
+                    valor: 7
+                    confianza: 0.95
+                    pagina: 1
+                    bbox_px:
+                    - 1500
+                    - 1080
+                    - 260
+                    - 70
+                    estado: LEGIBLE
+                  - campo: nulos.numero
+                    valor: null
+                    confianza: 0.0
+                    pagina: 1
+                    bbox_px:
+                    - 1500
+                    - 1180
+                    - 260
+                    - 70
+                    estado: AUSENTE
+                  - campo: total.numero
+                    valor: 60
+                    confianza: 0.94
+                    pagina: 1
+                    bbox_px:
+                    - 1500
+                    - 1280
+                    - 260
+                    - 70
+                    estado: LEGIBLE
+                  firmas:
+                  - miembro_ref: m-pres
+                    rol: PRESIDENTE_JRV
+                    trazo_detectado: true
+                    confianza: 0.88
+                    pagina: 1
+                    bbox_px:
+                    - 120
+                    - 2900
+                    - 700
+                    - 180
+                  preprocesamiento:
+                    orientacion_grados: 0
+                    dpi: 300
+                    recorte: true
+                    contraste: true
+                    paginas_detectadas: 1
+                    original_conservado: true
+                  alertas:
+                  - codigo: BAJA_CONFIANZA
+                    detalle: opciones.opc_lista_a.numero
+                  - codigo: CAMPO_AUSENTE
+                    detalle: nulos.numero
+                  error: null
+                page: 1
+                size: 20
+                total: 1
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /lecturas/{id}:
+    get:
+      operationId: get_lecturas_id
+      summary: GET /lecturas/{id}
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - REVISOR
+      - AUDITOR
+      x-servicios:
+      - reconciliation-service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/lectura.schema.json
+              example:
+                lectura_id: lec_002
+                acta_id: ACT-002-PRES-V1
+                archivo_id: arc_002_v1
+                archivo_version: 1
+                estado: COMPLETADA
+                modelo:
+                  nombre: paddleocr
+                  version: 2.8.1
+                  parametros:
+                    dpi: 300
+                    umbral: 0.85
+                paginas:
+                  esperadas: 1
+                  detectadas: 1
+                qr:
+                  valor: ACT-002-PRES-V1|T1|p1/1
+                  estado: LEGIBLE
+                campos:
+                - campo: proceso_id
+                  valor: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  confianza: 0.97
+                  pagina: 1
+                  bbox_px:
+                  - 210
+                  - 240
+                  - 400
+                  - 40
+                  estado: LEGIBLE
+                - campo: jrv_id
+                  valor: JRV-002
+                  confianza: 0.99
+                  pagina: 1
+                  bbox_px:
+                  - 210
+                  - 340
+                  - 180
+                  - 40
+                  estado: LEGIBLE
+                - campo: papeleta_id
+                  valor: pap_pres
+                  confianza: 0.97
+                  pagina: 1
+                  bbox_px:
+                  - 210
+                  - 440
+                  - 180
+                  - 40
+                  estado: LEGIBLE
+                - campo: folio
+                  valor: F-0002
+                  confianza: 0.95
+                  pagina: 1
+                  bbox_px:
+                  - 210
+                  - 540
+                  - 180
+                  - 40
+                  estado: LEGIBLE
+                - campo: version
+                  valor: 1
+                  confianza: 0.98
+                  pagina: 1
+                  bbox_px:
+                  - 210
+                  - 640
+                  - 60
+                  - 40
+                  estado: LEGIBLE
+                - campo: sufragantes.numero
+                  valor: 60
+                  confianza: 0.96
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 700
+                  - 260
+                  - 70
+                  estado: LEGIBLE
+                - campo: opciones.opc_lista_a.numero
+                  valor: 31
+                  confianza: 0.62
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 880
+                  - 260
+                  - 70
+                  estado: INCIERTO
+                - campo: opciones.opc_lista_b.numero
+                  valor: 20
+                  confianza: 0.96
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 980
+                  - 260
+                  - 70
+                  estado: LEGIBLE
+                - campo: blancos.numero
+                  valor: 7
+                  confianza: 0.95
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 1080
+                  - 260
+                  - 70
+                  estado: LEGIBLE
+                - campo: nulos.numero
+                  valor: null
+                  confianza: 0.0
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 1180
+                  - 260
+                  - 70
+                  estado: AUSENTE
+                - campo: total.numero
+                  valor: 60
+                  confianza: 0.94
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 1280
+                  - 260
+                  - 70
+                  estado: LEGIBLE
+                firmas:
+                - miembro_ref: m-pres
+                  rol: PRESIDENTE_JRV
+                  trazo_detectado: true
+                  confianza: 0.88
+                  pagina: 1
+                  bbox_px:
+                  - 120
+                  - 2900
+                  - 700
+                  - 180
+                preprocesamiento:
+                  orientacion_grados: 0
+                  dpi: 300
+                  recorte: true
+                  contraste: true
+                  paginas_detectadas: 1
+                  original_conservado: true
+                alertas:
+                - codigo: BAJA_CONFIANZA
+                  detalle: opciones.opc_lista_a.numero
+                - codigo: CAMPO_AUSENTE
+                  detalle: nulos.numero
+                error: null
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /modelo:
+    get:
+      operationId: get_modelo
+      summary: Modelo y version fijados (RF-57).
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - REVISOR
+      - AUDITOR
+      - ADMIN_ELECTORAL
+      x-servicios: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/modelo-ocr.schema.json
+              example:
+                nombre: paddleocr
+                version: 2.8.1
+                parametros:
+                  dpi: 300
+                  umbral: 0.85
+                umbral_legible: 0.85
+                autoridad: SOLO_EXTRACCION
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /evaluaciones:
+    get:
+      operationId: get_evaluaciones
+      summary: Metricas sobre 50+ actas sinteticas (sec. 9.1).
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - REVISOR
+      - AUDITOR
+      - ADMIN_ELECTORAL
+      x-servicios: []
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/evaluacion-ocr.schema.json
+              example:
+                modelo_version: 2.8.1
+                actas_total: 50
+                casos:
+                  correcto: 20
+                  inclinado: 6
+                  desenfocado: 6
+                  baja_resolucion: 6
+                  valor_alterado: 6
+                  pagina_incompleta: 6
+                exactitud_por_campo_numerico: 0.0
+                documentos_completamente_correctos: 0.0
+                falsas_aprobaciones: 0
+                limitaciones:
+                - 'FORMATO DE EJEMPLO: las cifras de exactitud no estan medidas'
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /metrics:
+    servers:
+    - url: /
+    get:
+      operationId: metrics
+      summary: Metricas agregadas, sin elecciones individuales (RNF-09). Solo red interna.
+      security: []
+      responses:
+        '200':
+          description: Texto de metricas
+          content:
+            text/plain:
+              schema:
+                type: string
+  /health:
+    servers:
+    - url: /
+    get:
+      operationId: health
+      summary: Estado del servicio
+      security: []
+      responses:
+        '200':
+          description: Activo
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

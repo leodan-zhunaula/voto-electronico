@@ -1,0 +1,35 @@
+{
+  "proceso_id": "00000000-0000-4000-8000-000000000031",
+  "jrv_id": "JRV-020",
+  "config_version": 1,
+  "territorio": {
+    "provincia": "17",
+    "canton": "1701",
+    "parroquia": "170150",
+    "exterior": false
+  },
+  "papeletas": [
+    {
+      "papeleta_id": "pap_prefecto_17",
+      "titulo": "Prefectura Pichincha (ficticia)",
+      "modalidad": "BINOMIO",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_pref17_a",
+          "etiqueta": "Lista C"
+        },
+        {
+          "opcion_id": "opc_pref17_b",
+          "etiqueta": "Lista D"
+        }
+      ],
+      "dignidad_id": "dig_prefectura",
+      "pregunta_id": null
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "proceso_id": "00000000-0000-4000-8000-000000000030",
+  "jrv_id": "JRV-001",
+  "config_version": 1,
+  "territorio": {
+    "provincia": "09",
+    "canton": "0901",
+    "parroquia": "090150",
+    "exterior": false
+  },
+  "papeletas": [
+    {
+      "papeleta_id": "pap_preg_1",
+      "titulo": "Pregunta 1 (ficticia)",
+      "modalidad": "CONSULTA",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_p1_si",
+          "etiqueta": "Si"
+        },
+        {
+          "opcion_id": "opc_p1_no",
+          "etiqueta": "No"
+        }
+      ],
+      "dignidad_id": null,
+      "pregunta_id": "preg_1"
+    },
+    {
+      "papeleta_id": "pap_preg_2",
+      "titulo": "Pregunta 2 (ficticia)",
+      "modalidad": "CONSULTA",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_p2_si",
+          "etiqueta": "Si"
+        },
+        {
+          "opcion_id": "opc_p2_no",
+          "etiqueta": "No"
+        }
+      ],
+      "dignidad_id": null,
+      "pregunta_id": "preg_2"
+    }
+  ]
+}

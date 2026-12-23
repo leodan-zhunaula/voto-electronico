@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/padron-reporte.schema.json",
+  "title": "padron-reporte",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "aceptados",
+    "rechazados",
+    "errores"
+  ],
+  "properties": {
+    "aceptados": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rechazados": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "errores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fila",
+          "motivo"
+        ],
+        "properties": {
+          "fila": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "motivo": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

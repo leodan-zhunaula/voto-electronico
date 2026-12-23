@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/lectura-solicitud.schema.json",
+  "title": "lectura-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "acta_id",
+    "archivo_id",
+    "archivo_version"
+  ],
+  "properties": {
+    "acta_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "archivo_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "archivo_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "forzar_relectura": {
+      "type": "boolean"
+    }
+  }
+}

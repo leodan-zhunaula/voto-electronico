@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/inscripcion-estado-solicitud.schema.json",
+  "title": "inscripcion-estado-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "estado",
+    "motivo"
+  ],
+  "properties": {
+    "estado": {
+      "type": "string",
+      "enum": [
+        "BORRADOR",
+        "EN_REVISION",
+        "HABILITADA",
+        "RECHAZADA",
+        "RETIRADA"
+      ]
+    },
+    "motivo": {
+      "type": "string"
+    }
+  }
+}

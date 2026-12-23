@@ -1,0 +1,10 @@
+{
+  "id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "codigo": "demo-codigo",
+  "estado": "ACTIVO",
+  "version": 1,
+  "min_selecciones": 1,
+  "max_selecciones": 1,
+  "admite_blanco": true,
+  "admite_nulo": true
+}

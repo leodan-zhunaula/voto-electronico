@@ -1,0 +1,9 @@
+.env
+secrets/
+*.pem
+*.key
+pgdata/
+.venv/
+__pycache__/
+node_modules/
+.next/

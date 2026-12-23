@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/lectura.schema.json",
+  "title": "lectura",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lectura_id",
+    "acta_id",
+    "archivo_id",
+    "archivo_version",
+    "estado",
+    "modelo",
+    "paginas",
+    "qr",
+    "campos",
+    "firmas",
+    "error",
+    "preprocesamiento",
+    "alertas"
+  ],
+  "properties": {
+    "lectura_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "acta_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "archivo_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "archivo_version": {
+      "type": "integer"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "EN_COLA",
+        "PROCESANDO",
+        "COMPLETADA",
+        "FALLIDA"
+      ]
+    },
+    "modelo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nombre",
+        "version",
+        "parametros"
+      ],
+      "properties": {
+        "nombre": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "parametros": {
+          "type": "object"
+        }
+      }
+    },
+    "paginas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "esperadas",
+        "detectadas"
+      ],
+      "properties": {
+        "esperadas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "detectadas": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "qr": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "valor",
+        "estado"
+      ],
+      "properties": {
+        "valor": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estado": {
+          "type": "string",
+          "enum": [
+            "LEGIBLE",
+            "INCIERTO",
+            "AUSENTE"
+          ]
+        }
+      }
+    },
+    "campos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campo",
+          "valor",
+          "confianza",
+          "pagina",
+          "bbox_px",
+          "estado"
+        ],
+        "properties": {
+          "campo": {
+            "type": "string",
+            "pattern": "^(proceso_id|jrv_id|papeleta_id|folio|version|sufragantes|papeletas_contabilizadas|blancos|nulos|total)(\\.(numero|letras))?$|^opciones\\.[A-Za-z0-9_-]+\\.(numero|letras)$",
+            "description": "Campos de RF-52"
+          },
+          "valor": {
+            "anyOf": [
+              {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confianza": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "pagina": {
+            "type": "integer"
+          },
+          "bbox_px": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "estado": {
+            "type": "string",
+            "enum": [
+              "LEGIBLE",
+              "INCIERTO",
+              "AUSENTE"
+            ]
+          },
+          "origen_recorte": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "firmas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "rol",
+          "trazo_detectado",
+          "confianza",
+          "pagina",
+          "bbox_px",
+          "miembro_ref"
+        ],
+        "properties": {
+          "rol": {
+            "type": "string",
+            "enum": [
+              "ADMIN_ELECTORAL",
+              "COORDINADOR_RECINTO",
+              "PRESIDENTE_JRV",
+              "SECRETARIO_JRV",
+              "VOCAL_JRV",
+              "DELEGADO",
+              "REVISOR",
+              "AUDITOR"
+            ]
+          },
+          "trazo_detectado": {
+            "type": "boolean"
+          },
+          "confianza": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "pagina": {
+            "type": "integer"
+          },
+          "bbox_px": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "miembro_ref": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "preprocesamiento": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orientacion_grados",
+        "dpi",
+        "recorte",
+        "contraste",
+        "paginas_detectadas",
+        "original_conservado"
+      ],
+      "properties": {
+        "orientacion_grados": {
+          "type": "integer"
+        },
+        "dpi": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recorte": {
+          "type": "boolean"
+        },
+        "contraste": {
+          "type": "boolean"
+        },
+        "paginas_detectadas": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "original_conservado": {
+          "const": true
+        }
+      }
+    },
+    "alertas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "codigo",
+          "detalle"
+        ],
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "enum": [
+              "BAJA_CONFIANZA",
+              "CAMPO_AUSENTE",
+              "PAGINA_AUSENTE",
+              "ACTA_AJENA",
+              "FIRMA_NO_DETECTADA",
+              "NUMERO_LETRAS_DISTINTOS",
+              "FALLA_MODELO"
+            ]
+          },
+          "detalle": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

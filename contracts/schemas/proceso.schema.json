@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/proceso.schema.json",
+  "title": "proceso",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "codigo",
+    "tipo_proceso_id",
+    "nombre",
+    "periodo",
+    "apertura_programada",
+    "cierre_programado",
+    "zona_horaria",
+    "id",
+    "version",
+    "estado"
+  ],
+  "properties": {
+    "codigo": {
+      "type": "string"
+    },
+    "tipo_proceso_id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "periodo": {
+      "type": "string"
+    },
+    "apertura_programada": {
+      "$ref": "./common.schema.json#/$defs/fecha_hora"
+    },
+    "cierre_programado": {
+      "$ref": "./common.schema.json#/$defs/fecha_hora"
+    },
+    "zona_horaria": {
+      "type": "string"
+    },
+    "id": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "BORRADOR",
+        "PREPARADO",
+        "HABILITADO",
+        "CERRADO",
+        "CONCILIACION",
+        "FINALIZADO"
+      ]
+    }
+  }
+}

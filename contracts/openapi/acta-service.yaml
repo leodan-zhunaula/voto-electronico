@@ -1,0 +1,1138 @@
+openapi: 3.1.0
+info:
+  title: acta-service
+  version: 1.0.0-draft
+  description: 'DRAFT. Dueno: Persona 4. Puerto interno 5004 (no es parte del contrato publico).'
+servers:
+- url: /api/v1
+paths:
+  /plantillas:
+    post:
+      operationId: post_plantillas
+      summary: 409 si el proceso ya esta publicado (RF-27).
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - ADMIN_ELECTORAL
+      x-servicios: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/plantilla-alta.schema.json
+            example:
+              proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+              tipo: INSTALACION
+              papeleta_id: null
+              idioma: demo-idioma
+              formato_impresion: demo-formato_impresion
+              firmas_requeridas:
+              - PRESIDENTE_JRV
+              reglas_conciliacion: {}
+              metadatos: {}
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/plantilla.schema.json
+              example:
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                tipo: INSTALACION
+                papeleta_id: null
+                idioma: demo-idioma
+                formato_impresion: demo-formato_impresion
+                firmas_requeridas:
+                - PRESIDENTE_JRV
+                reglas_conciliacion: {}
+                metadatos: {}
+                plantilla_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                version: 1
+                estado: ACTIVO
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '422':
+          description: Regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+    get:
+      operationId: get_plantillas
+      summary: GET /plantillas
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - ADMIN_ELECTORAL
+      - AUDITOR
+      x-servicios: []
+      parameters:
+      - name: proceso_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/plantillas-lista.schema.json
+              example:
+                items:
+                - proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  tipo: INSTALACION
+                  papeleta_id: null
+                  idioma: demo-idioma
+                  formato_impresion: demo-formato_impresion
+                  firmas_requeridas:
+                  - PRESIDENTE_JRV
+                  reglas_conciliacion: {}
+                  metadatos: {}
+                  plantilla_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  version: 1
+                  estado: ACTIVO
+                page: 1
+                size: 1
+                total: 1
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /plantillas/{id}:
+    put:
+      operationId: put_plantillas_id
+      summary: Crea version nueva. 409 si publicado.
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - ADMIN_ELECTORAL
+      x-servicios: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/plantilla-alta.schema.json
+            example:
+              proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+              tipo: INSTALACION
+              papeleta_id: null
+              idioma: demo-idioma
+              formato_impresion: demo-formato_impresion
+              firmas_requeridas:
+              - PRESIDENTE_JRV
+              reglas_conciliacion: {}
+              metadatos: {}
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/plantilla.schema.json
+              example:
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                tipo: INSTALACION
+                papeleta_id: null
+                idioma: demo-idioma
+                formato_impresion: demo-formato_impresion
+                firmas_requeridas:
+                - PRESIDENTE_JRV
+                reglas_conciliacion: {}
+                metadatos: {}
+                plantilla_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                version: 1
+                estado: ACTIVO
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '422':
+          description: Regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /plantillas/{id}/previsualizacion:
+    get:
+      operationId: get_plantillas_id_previsualizacion
+      summary: PDF de muestra (RF-26).
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - ADMIN_ELECTORAL
+      - AUDITOR
+      x-servicios: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas:
+    post:
+      operationId: post_actas
+      summary: INSTALACION (RF-28) o ESCRUTINIO.
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      x-servicios: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/acta-solicitud.schema.json
+            example:
+              proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+              jrv_id: JRV-001
+              tipo: ESCRUTINIO
+              papeleta_id: pap_pres
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/acta.schema.json
+              example:
+                acta_id: INS-001-V1
+                tipo: INSTALACION
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                papeleta_id: null
+                snapshot_id: null
+                snapshot_hash: null
+                version: 1
+                folio: F-0001
+                observaciones: null
+                estado: CARGADA
+                firmas_requeridas:
+                - m-pres
+                - m-secr
+                - m-voc1
+                firmas:
+                - miembro_ref: m-pres
+                  rol: PRESIDENTE_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: m-secr
+                  rol: SECRETARIO_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: m-voc1
+                  rol: VOCAL_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: d-org1
+                  rol: DELEGADO
+                  estado: NO_FIRMA
+                  observacion: Firma voluntaria no ejercida
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '503':
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+    get:
+      operationId: get_actas
+      summary: GET /actas
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - REVISOR
+      - AUDITOR
+      x-servicios:
+      - reconciliation-service
+      parameters:
+      - name: proceso_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: jrv_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: size
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/actas-lista.schema.json
+              example:
+                items:
+                - acta_id: ACT-001-PRES-V1
+                  tipo: ESCRUTINIO
+                  proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  jrv_id: JRV-001
+                  papeleta_id: pap_pres
+                  snapshot_id: snp_001_pres_v1
+                  snapshot_hash: sha256:f358a3265329aaa5c8c2461700053e730713ff9632d79d6e91e6015a68d99539
+                  version: 1
+                  folio: F-0001
+                  observaciones: null
+                  estado: CARGADA
+                  firmas_requeridas:
+                  - m-pres
+                  - m-secr
+                  - m-voc1
+                  firmas:
+                  - miembro_ref: m-pres
+                    rol: PRESIDENTE_JRV
+                    estado: FIRMA
+                    observacion: null
+                  - miembro_ref: m-secr
+                    rol: SECRETARIO_JRV
+                    estado: FIRMA
+                    observacion: null
+                  - miembro_ref: m-voc1
+                    rol: VOCAL_JRV
+                    estado: FIRMA
+                    observacion: null
+                  - miembro_ref: d-org1
+                    rol: DELEGADO
+                    estado: NO_FIRMA
+                    observacion: Firma voluntaria no ejercida
+                page: 1
+                size: 20
+                total: 1
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas/{id}:
+    get:
+      operationId: get_actas_id
+      summary: GET /actas/{id}
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - REVISOR
+      - AUDITOR
+      - DELEGADO
+      x-servicios:
+      - reconciliation-service
+      - ocr-service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/acta.schema.json
+              example:
+                acta_id: INS-001-V1
+                tipo: INSTALACION
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                papeleta_id: null
+                snapshot_id: null
+                snapshot_hash: null
+                version: 1
+                folio: F-0001
+                observaciones: null
+                estado: CARGADA
+                firmas_requeridas:
+                - m-pres
+                - m-secr
+                - m-voc1
+                firmas:
+                - miembro_ref: m-pres
+                  rol: PRESIDENTE_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: m-secr
+                  rol: SECRETARIO_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: m-voc1
+                  rol: VOCAL_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: d-org1
+                  rol: DELEGADO
+                  estado: NO_FIRMA
+                  observacion: Firma voluntaria no ejercida
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas/{id}/pdf:
+    get:
+      operationId: get_actas_id_pdf
+      summary: Vista previa y descarga controlada.
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - DELEGADO
+      - REVISOR
+      - AUDITOR
+      x-servicios: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: copia
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas/{id}/layout:
+    get:
+      operationId: get_actas_id_layout
+      summary: GET /actas/{id}/layout
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - REVISOR
+      - AUDITOR
+      x-servicios:
+      - ocr-service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/layout.schema.json
+              example:
+                acta_id: ACT-002-PRES-V1
+                plantilla_version: 1
+                dpi: 300
+                paginas: 1
+                campos:
+                - campo: jrv_id
+                  tipo: TEXTO
+                  pagina: 1
+                  bbox_px:
+                  - 210
+                  - 340
+                  - 180
+                  - 40
+                - campo: opciones.opc_lista_a.numero
+                  tipo: NUMERO
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 880
+                  - 260
+                  - 70
+                - campo: nulos.numero
+                  tipo: NUMERO
+                  pagina: 1
+                  bbox_px:
+                  - 1500
+                  - 1180
+                  - 260
+                  - 70
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas/{id}/archivos:
+    post:
+      operationId: post_actas_id_archivos
+      summary: POST /actas/{id}/archivos
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      x-servicios: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+              - archivo
+              properties:
+                archivo:
+                  type: string
+                  format: binary
+                copia:
+                  type: string
+                  enum:
+                  - T1
+                  - P1
+                  - PUBLICA
+                pagina:
+                  type: integer
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/acta-archivo.schema.json
+              example:
+                archivo_id: arc_001_v1
+                acta_id: ACT-001-PRES-V1
+                version: 1
+                copia: T1
+                pagina: 1
+                hash_sha256: 811e32c09d620e2515384ffcdc9baac7ad09f7661ad9c20ec375dfa943c2bb38
+                mime_real: image/png
+                tamano_bytes: 482133
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '413':
+          description: Archivo demasiado grande
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '415':
+          description: Tipo no permitido
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+    get:
+      operationId: get_actas_id_archivos
+      summary: GET /actas/{id}/archivos
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - REVISOR
+      - AUDITOR
+      x-servicios:
+      - ocr-service
+      - reconciliation-service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/actas-archivos.schema.json
+              example:
+                items:
+                - archivo_id: demo_1
+                  acta_id: demo_1
+                  version: 1
+                  copia: T1
+                  pagina: 1
+                  hash_sha256: '0000000000000000000000000000000000000000000000000000000000000000'
+                  mime_real: application/pdf
+                  tamano_bytes: 1
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas/{id}/archivos/{archivo_id}:
+    get:
+      operationId: get_actas_id_archivos_archivo_id
+      summary: Descarga binaria. results-service solo pide la copia PUBLICA de mesas publicadas.
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles:
+      - REVISOR
+      - AUDITOR
+      x-servicios:
+      - ocr-service
+      - results-service
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: archivo_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /actas/{id}/firmas:
+    post:
+      operationId: post_actas_id_firmas
+      summary: POST /actas/{id}/firmas
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      x-servicios: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/firmas-solicitud.schema.json
+            example:
+              firmas:
+              - miembro_ref: demo-miembro_ref
+                rol: ADMIN_ELECTORAL
+                estado: FIRMA
+                observacion: null
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/acta.schema.json
+              example:
+                acta_id: INS-001-V1
+                tipo: INSTALACION
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                papeleta_id: null
+                snapshot_id: null
+                snapshot_hash: null
+                version: 1
+                folio: F-0001
+                observaciones: null
+                estado: CARGADA
+                firmas_requeridas:
+                - m-pres
+                - m-secr
+                - m-voc1
+                firmas:
+                - miembro_ref: m-pres
+                  rol: PRESIDENTE_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: m-secr
+                  rol: SECRETARIO_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: m-voc1
+                  rol: VOCAL_JRV
+                  estado: FIRMA
+                  observacion: null
+                - miembro_ref: d-org1
+                  rol: DELEGADO
+                  estado: NO_FIRMA
+                  observacion: Firma voluntaria no ejercida
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '422':
+          description: Regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/error.schema.json
+  /metrics:
+    servers:
+    - url: /
+    get:
+      operationId: metrics
+      summary: Metricas agregadas, sin elecciones individuales (RNF-09). Solo red interna.
+      security: []
+      responses:
+        '200':
+          description: Texto de metricas
+          content:
+            text/plain:
+              schema:
+                type: string
+  /health:
+    servers:
+    - url: /
+    get:
+      operationId: health
+      summary: Estado del servicio
+      security: []
+      responses:
+        '200':
+          description: Activo
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

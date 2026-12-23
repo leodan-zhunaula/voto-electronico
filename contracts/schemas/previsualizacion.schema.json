@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/previsualizacion.schema.json",
+  "title": "previsualizacion",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "listo_para_publicar",
+    "observaciones",
+    "mesas"
+  ],
+  "properties": {
+    "listo_para_publicar": {
+      "type": "boolean"
+    },
+    "observaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "campo",
+          "motivo"
+        ],
+        "properties": {
+          "campo": {
+            "type": "string"
+          },
+          "motivo": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "mesas": {
+      "type": "array",
+      "items": {
+        "$ref": "./papeletas-jrv.schema.json"
+      }
+    }
+  }
+}

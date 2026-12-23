@@ -1,0 +1,13 @@
+{
+  "error": {
+    "codigo": "DEPENDENCIA_NO_DISPONIBLE",
+    "mensaje": "El servicio requerido no responde; la mesa queda pendiente",
+    "detalles": [
+      {
+        "campo": "ocr-service",
+        "motivo": "tiempo de espera agotado"
+      }
+    ],
+    "request_id": "7f3c9b2e-1a4d-4f6a-9c8e-0123456789ab"
+  }
+}

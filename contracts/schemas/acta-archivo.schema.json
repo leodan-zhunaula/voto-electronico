@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/schemas/acta-archivo.schema.json",
+  "title": "acta-archivo",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "archivo_id",
+    "acta_id",
+    "version",
+    "copia",
+    "pagina",
+    "hash_sha256",
+    "mime_real",
+    "tamano_bytes"
+  ],
+  "properties": {
+    "archivo_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "acta_id": {
+      "$ref": "./common.schema.json#/$defs/id_opaco"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "copia": {
+      "type": "string",
+      "enum": [
+        "T1",
+        "P1",
+        "PUBLICA"
+      ]
+    },
+    "pagina": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "hash_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "mime_real": {
+      "type": "string",
+      "enum": [
+        "application/pdf",
+        "image/jpeg",
+        "image/png"
+      ]
+    },
+    "tamano_bytes": {
+      "type": "integer",
+      "maximum": 15728640
+    }
+  }
+}

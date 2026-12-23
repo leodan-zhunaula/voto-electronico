@@ -1,0 +1,33 @@
+# Registro de decisiones
+
+## Decididas por Persona 8 (2026-12-23)
+D1 a D9 y N1 a N8. Los contratos siguen sin aprobar.
+
+| ID | Decisión |
+|---|---|
+| D1 | Nombres del evento de v1.6 + `evento_version`, `productor` |
+| D2 | Sufragio sin `Idempotency-Key` |
+| D3 | Reescritura transaccional en vez de `CLUSTER` |
+| D4 | Par de firma ciega por mesa, distinto del de JWT |
+| D5 | UUID de proceso, códigos de mesa, clave compuesta |
+| D6 | JWT de servicio |
+| D7 | Iniciador por cada paso tras el cierre |
+| D8 | `detalles` es lista |
+| D9 | Parámetros JWT |
+| N1 | Cada servicio tiene su propia URL base |
+
+## Exigidas por el enunciado oficial
+Cierre definitivo solicitado por el presidente; estados de mesa de la sección 11; firmas de todos los miembros actuantes; verificación humana de firmas; papeletas con autenticación; comprobación de urna vacía.
+
+## Aprobadas por Persona 8 (2026-12-23)
+N1 (arriba) y N2 a N8. Cambios posteriores, por PR y ADR.
+
+| ID | Decisión | Revisan al implementar |
+|---|---|---|
+| N2 | `publicar` congela la configuración; `apertura` exige proceso habilitado | P1, P2 |
+| N3 | Ámbito obligatorio por rol | P2 |
+| N4 | `POST /cabina/sesiones` entrega mesa, clave pública y papeletas | P2, P3 |
+| N5 | Rutas nuevas marcadas `PROPUESTA_NUEVA` en OpenAPI | Dueños |
+| N6 | Cierre de sufragio exige confirmar cabinas vacías | P2, P3 |
+| N7 | Formato de papeletas por mesa, con territorio y dignidad | P1, P3, P4, P7 |
+| N8 | Guardar `SHA-256(mensaje_cegado)` hasta el cierre para recuperar una respuesta perdida | P2, P3 |
