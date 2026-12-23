@@ -1,11 +1,10 @@
-# specs: la fuente de verdad (SDD)
+# specs: la especificación
 
 La leen las personas y los agentes antes de programar. Reglas: [`AGENTS.md`](../AGENTS.md).
 
 | Ruta | Contenido |
 |---|---|
-| `CONTEXTO.md` | Qué es el proyecto |
-| `REQUISITOS.md` | RF, RNF y criterios de aceptación |
-| `contracts/` | OpenAPI, schemas, ejemplos y reglas comunes |
-| `servicios/` | Una especificación por servicio |
+| `CONTEXTO.md`, `REQUISITOS.md` | Qué es el proyecto y qué debe cumplir |
+| `servicios/<servicio>/` | Carpeta de cada integrante: ficha, API, schemas, ejemplos, datos |
+| `contracts/` | Lo común: convenciones, errores, autenticación, plantilla OpenAPI |
 | `sistema/` | Responsabilidades, estados, dependencias, decisiones |

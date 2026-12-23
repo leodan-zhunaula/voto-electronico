@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/cierre-sufragio-solicitud.schema.json",
+  "title": "cierre-sufragio-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "confirma_cabinas_vacias"
+  ],
+  "properties": {
+    "confirma_cabinas_vacias": {
+      "const": true
+    }
+  }
+}

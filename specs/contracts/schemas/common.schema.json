@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dawa.local/schemas/common.schema.json",
+  "$id": "https://dawa.local/contracts/schemas/common.schema.json",
   "title": "common",
   "x-estado": "IN_REVIEW",
   "$defs": {

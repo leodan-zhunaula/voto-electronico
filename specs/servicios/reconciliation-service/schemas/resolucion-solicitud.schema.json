@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/reconciliation-service/schemas/resolucion-solicitud.schema.json",
+  "title": "resolucion-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resultado",
+    "resolucion",
+    "evidencia_ref"
+  ],
+  "properties": {
+    "resultado": {
+      "type": "string",
+      "enum": [
+        "APRUEBA_CORRECCION",
+        "SOLICITA_RECAPTURA",
+        "ESCALA"
+      ]
+    },
+    "resolucion": {
+      "type": "string"
+    },
+    "evidencia_ref": {
+      "type": "string"
+    }
+  }
+}

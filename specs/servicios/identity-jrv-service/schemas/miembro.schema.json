@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/miembro.schema.json",
+  "title": "miembro",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "miembro_ref",
+    "rol",
+    "organizacion_id",
+    "miembro_id",
+    "asistencia",
+    "reemplaza_a",
+    "observaciones",
+    "estado"
+  ],
+  "properties": {
+    "miembro_ref": {
+      "type": "string"
+    },
+    "rol": {
+      "type": "string",
+      "enum": [
+        "PRESIDENTE_JRV",
+        "SECRETARIO_JRV",
+        "VOCAL_JRV",
+        "DELEGADO"
+      ]
+    },
+    "organizacion_id": {
+      "anyOf": [
+        {
+          "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "miembro_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "asistencia": {
+      "type": "boolean"
+    },
+    "reemplaza_a": {
+      "anyOf": [
+        {
+          "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "observaciones": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    }
+  }
+}

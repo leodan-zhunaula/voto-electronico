@@ -6,22 +6,30 @@ Simulación académica de voto electrónico. Empieza por `specs/CONTEXTO.md`.
 | Si vas a... | Método |
 |---|---|
 | Definir o cambiar comportamiento, contratos, arquitectura o documentación | **SDD** |
-| Implementar o refactorizar código contra una especificación fusionada | **ODD** |
+| Implementar o refactorizar código | **ODD** |
 | Explicar, investigar o revisar | Solo lectura: no cambies archivos |
 
-Si al implementar ves que el contrato está mal o incompleto, detente, vuelve a SDD y dilo. No lo resuelvas en el código.
+Si al implementar ves que el contrato está mal o incompleto, dilo y ajusta `specs/` según la tabla de SDD. No lo resuelvas solo en el código.
 
 ## Qué leer antes de tocar un servicio
 1. `specs/CONTEXTO.md` y los RF, RNF y CA del servicio en `specs/REQUISITOS.md`
-2. `specs/servicios/<servicio>.md`
-3. `specs/contracts/openapi/<servicio>.yaml`, sus schemas y ejemplos
-4. `specs/sistema/RESPONSABILIDADES.md`, `ESTADOS.md`, `DEPENDENCY_MATRIX.md`
-5. Las reglas comunes en `specs/contracts/*.md` y los ADR en `specs/sistema/adr/`
+2. Su carpeta `specs/servicios/<servicio>/`: `README.md`, `ficha.md`, `openapi.yaml`, `schemas/`, `examples/`, `datos.md`
+3. `specs/sistema/RESPONSABILIDADES.md`, `ESTADOS.md`, `DEPENDENCY_MATRIX.md`
+4. Lo común en `specs/contracts/` y los ADR en `specs/sistema/adr/`
 
-## SDD: especificación primero
-1. Propón el cambio en `specs/` (OpenAPI, schema, ejemplos, ficha) y anótalo en `docs/CONTRACT_CHANGELOG.md`.
-2. Ejecuta `python tools/validar_contratos.py`.
-3. Va en un PR. Se implementa después de fusionarlo.
+## SDD flexible: la especificación acompaña, no frena
+La exigencia depende del impacto del cambio.
+
+| Cambio | Cómo | Revisa |
+|---|---|---|
+| Menor y compatible (redacción, ejemplos, campo opcional, detalle interno) | Especificación y código en el mismo PR | El dueño |
+| Afecta a otro servicio (ruta, campo obligatorio, estado, error, evento) | PR de especificación primero; luego el código | Consumidores y Persona 8 |
+| Cambia límites, privacidad o una decisión aprobada | PR de especificación y ADR | Persona 8 |
+
+- Una especificación puede empezar corta y completarse mientras se aprende.
+- Se puede prototipar contra una especificación `DRAFT` o `IN_REVIEW`, sabiendo que puede cambiar.
+- Lo que no vale: que código fusionado y `specs/` digan cosas distintas.
+- Todo cambio de contrato se anota en `docs/CONTRACT_CHANGELOG.md` y pasa `python tools/validar_contratos.py`.
 
 ## ODD: implementación y refactor
 La ceremonia crece con el tamaño y el riesgo real. Detalle en `odd/README.md`.

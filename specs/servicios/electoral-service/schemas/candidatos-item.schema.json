@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/candidatos-item.schema.json",
+  "title": "candidatos-item",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "codigo",
+    "estado",
+    "identificador_ficticio",
+    "nombres",
+    "fotografia_url"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "identificador_ficticio": {
+      "type": "string"
+    },
+    "nombres": {
+      "type": "string"
+    },
+    "fotografia_url": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

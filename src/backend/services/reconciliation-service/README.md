@@ -2,8 +2,8 @@
 
 **Responsable:** Persona 6 · Puerto interno 5006
 
-- Ficha: [`specs/servicios/reconciliation-service.md`](../../../../specs/servicios/reconciliation-service.md)
-- API: [`specs/contracts/openapi/reconciliation-service.yaml`](../../../../specs/contracts/openapi/reconciliation-service.yaml)
+- Ficha: [`specs/servicios/reconciliation-service/ficha.md`](../../../../specs/servicios/reconciliation-service/ficha.md)
+- API: [`specs/servicios/reconciliation-service/openapi.yaml`](../../../../specs/servicios/reconciliation-service/openapi.yaml)
 
 Estructura hexagonal (Guía, sección 3): `app/domain/`, `app/application/`, `app/adapters/`, `migrations/`, `tests/`.
 

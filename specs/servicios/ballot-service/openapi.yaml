@@ -1,0 +1,513 @@
+openapi: 3.1.0
+info:
+  title: ballot-service
+  version: 1.0.0-draft
+  description: 'DRAFT. Dueno: Persona 3. Puerto interno 5003 (no es parte del contrato publico).'
+servers:
+- url: /api/v1
+paths:
+  /urna/sufragios:
+    post:
+      operationId: post_urna_sufragios
+      summary: 201 primer registro; 200 reintento identico. Sin Authorization, Idempotency-Key ni X-Request-Id.
+      x-estado: V1_6
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/sufragio-request.schema.json
+            example:
+              credencial:
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                token: 0td5ISICqmLHI/oLbNXz5V8ZPdihre8byiicRWyY8rI=
+                firma: tCbwSd2yfBkLiUYegn3ZxNdLYl8oGWb/JkIpHbx6JxnaECOYZkNry0jujh5ZFf/tHpLu9fPZV/eTHhrvR+Bhc5Pxf3I7s/s4ZLLC3ROP6WFoNnoad9oGd/aNCeAepAaQhRNnecvdfMiNFCPqGiU5ni9ePqyk4LNhfci9iqyqBF3Yu1CTwumGkXF8InK4EBSPbKqEljdxsqidWmTTZNb3FbT8xgob94ZpuqES5tw6PrarLlISs+vsOm0570Q4rVj+2TWmT4e1IP1PaIZgE3PwrWvtwOi+w0l4FYeutKrXFuPIaFaPuxdjaTk9j27KJN+3p6QLOMCpWcOBJ0sQ62WBQg==
+              papeletas:
+              - papeleta_id: pap_pres
+                clasificacion: VALIDO
+                selecciones:
+                - opc_lista_a
+              - papeleta_id: pap_asamb
+                clasificacion: VALIDO
+                selecciones:
+                - opc_asam_a
+                - opc_asam_b
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/sufragio-response.schema.json
+              example:
+                estado: ACEPTADO
+        '200':
+          description: 'Repeticion identica: sin nuevos efectos'
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/sufragio-response.schema.json
+              example:
+                estado: ACEPTADO
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '422':
+          description: Regla de negocio
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '503':
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+  /jrv/{jrv_id}/urna-vacia:
+    get:
+      operationId: get_jrv_jrv_id_urna_vacia
+      summary: Solo un booleano, para instalacion y apertura.
+      x-estado: PROPUESTA_NUEVA
+      security:
+      - bearerAuth: []
+      x-roles: []
+      x-servicios:
+      - identity-jrv-service
+      parameters:
+      - name: jrv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: proceso_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/urna-vacia.schema.json
+              example:
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                vacia: true
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+  /jrv/{jrv_id}/snapshots:
+    post:
+      operationId: post_jrv_jrv_id_snapshots
+      summary: Cierra la urna de la mesa y genera snapshots. Repetir devuelve 200 con los mismos.
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles: []
+      x-servicios:
+      - identity-jrv-service
+      parameters:
+      - name: jrv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/snapshot-solicitud.schema.json
+            example:
+              proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+      responses:
+        '201':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/snapshots-response.schema.json
+              example:
+                items:
+                - snapshot_id: snp_001_pres_v1
+                  proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  jrv_id: JRV-001
+                  papeleta_id: pap_pres
+                  version: 1
+                  reglas_version: R-2026.1
+                  modalidad: UNINOMINAL
+                  dignidad_id: dig_presidencia
+                  pregunta_id: null
+                  sufragantes: 80
+                  papeletas_contabilizadas: 80
+                  opciones:
+                  - opcion_id: opc_lista_a
+                    etiqueta: Lista A
+                    votos: 45
+                  - opcion_id: opc_lista_b
+                    etiqueta: Lista B
+                    votos: 25
+                  validos: 70
+                  marcas_validas: 70
+                  blancos: 6
+                  nulos: 4
+                  total: 80
+                  generado_en: '2026-12-18T17:05:00-05:00'
+                  hash: sha256:f358a3265329aaa5c8c2461700053e730713ff9632d79d6e91e6015a68d99539
+                - snapshot_id: snp_001_asamb_v1
+                  proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  jrv_id: JRV-001
+                  papeleta_id: pap_asamb
+                  version: 1
+                  reglas_version: R-2026.1
+                  modalidad: MULTISELECCION
+                  dignidad_id: dig_asambleistas
+                  pregunta_id: null
+                  sufragantes: 80
+                  papeletas_contabilizadas: 80
+                  opciones:
+                  - opcion_id: opc_asam_a
+                    etiqueta: Lista A
+                    votos: 80
+                  - opcion_id: opc_asam_b
+                    etiqueta: Lista B
+                    votos: 50
+                  validos: 72
+                  marcas_validas: 130
+                  blancos: 5
+                  nulos: 3
+                  total: 80
+                  generado_en: '2026-12-18T17:05:00-05:00'
+                  hash: sha256:84947fb597844c65b0562468c32416eada3a4b5c8ebdf4f3cb1b737ee1485470
+        '200':
+          description: 'Repeticion identica: sin nuevos efectos'
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/snapshots-response.schema.json
+              example:
+                items:
+                - snapshot_id: snp_001_pres_v1
+                  proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  jrv_id: JRV-001
+                  papeleta_id: pap_pres
+                  version: 1
+                  reglas_version: R-2026.1
+                  modalidad: UNINOMINAL
+                  dignidad_id: dig_presidencia
+                  pregunta_id: null
+                  sufragantes: 80
+                  papeletas_contabilizadas: 80
+                  opciones:
+                  - opcion_id: opc_lista_a
+                    etiqueta: Lista A
+                    votos: 45
+                  - opcion_id: opc_lista_b
+                    etiqueta: Lista B
+                    votos: 25
+                  validos: 70
+                  marcas_validas: 70
+                  blancos: 6
+                  nulos: 4
+                  total: 80
+                  generado_en: '2026-12-18T17:05:00-05:00'
+                  hash: sha256:f358a3265329aaa5c8c2461700053e730713ff9632d79d6e91e6015a68d99539
+                - snapshot_id: snp_001_asamb_v1
+                  proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                  jrv_id: JRV-001
+                  papeleta_id: pap_asamb
+                  version: 1
+                  reglas_version: R-2026.1
+                  modalidad: MULTISELECCION
+                  dignidad_id: dig_asambleistas
+                  pregunta_id: null
+                  sufragantes: 80
+                  papeletas_contabilizadas: 80
+                  opciones:
+                  - opcion_id: opc_asam_a
+                    etiqueta: Lista A
+                    votos: 80
+                  - opcion_id: opc_asam_b
+                    etiqueta: Lista B
+                    votos: 50
+                  validos: 72
+                  marcas_validas: 130
+                  blancos: 5
+                  nulos: 3
+                  total: 80
+                  generado_en: '2026-12-18T17:05:00-05:00'
+                  hash: sha256:84947fb597844c65b0562468c32416eada3a4b5c8ebdf4f3cb1b737ee1485470
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '503':
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+  /jrv/{jrv_id}/escrutinio/{papeleta_id}:
+    get:
+      operationId: get_jrv_jrv_id_escrutinio_papeleta_id
+      summary: GET /jrv/{jrv_id}/escrutinio/{papeleta_id}
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles:
+      - PRESIDENTE_JRV
+      - SECRETARIO_JRV
+      - AUDITOR
+      x-servicios:
+      - acta-service
+      - reconciliation-service
+      parameters:
+      - name: jrv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: papeleta_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: proceso_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/snapshot.schema.json
+              example:
+                snapshot_id: snp_001_pres_v1
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                papeleta_id: pap_pres
+                version: 1
+                reglas_version: R-2026.1
+                modalidad: UNINOMINAL
+                dignidad_id: dig_presidencia
+                pregunta_id: null
+                sufragantes: 80
+                papeletas_contabilizadas: 80
+                opciones:
+                - opcion_id: opc_lista_a
+                  etiqueta: Lista A
+                  votos: 45
+                - opcion_id: opc_lista_b
+                  etiqueta: Lista B
+                  votos: 25
+                validos: 70
+                marcas_validas: 70
+                blancos: 6
+                nulos: 4
+                total: 80
+                generado_en: '2026-12-18T17:05:00-05:00'
+                hash: sha256:f358a3265329aaa5c8c2461700053e730713ff9632d79d6e91e6015a68d99539
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+  /jrv/{jrv_id}/conteo-control:
+    get:
+      operationId: get_jrv_jrv_id_conteo_control
+      summary: 409 mientras la mesa no este cerrada.
+      x-estado: V1_6
+      security:
+      - bearerAuth: []
+      x-roles: []
+      x-servicios:
+      - identity-jrv-service
+      parameters:
+      - name: jrv_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: proceso_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/conteo-control.schema.json
+              example:
+                proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
+                jrv_id: JRV-001
+                credenciales_canjeadas: 80
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '401':
+          description: Sin autenticacion
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '403':
+          description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '409':
+          description: Conflicto de estado o duplicado
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+  /metrics:
+    servers:
+    - url: /
+    get:
+      operationId: metrics
+      summary: Metricas agregadas, sin elecciones individuales (RNF-09). Solo red interna.
+      security: []
+      responses:
+        '200':
+          description: Texto de metricas
+          content:
+            text/plain:
+              schema:
+                type: string
+  /health:
+    servers:
+    - url: /
+    get:
+      operationId: health
+      summary: Estado del servicio
+      security: []
+      responses:
+        '200':
+          description: Activo
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

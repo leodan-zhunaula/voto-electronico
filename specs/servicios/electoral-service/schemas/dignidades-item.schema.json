@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/dignidades-item.schema.json",
+  "title": "dignidades-item",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "codigo",
+    "estado",
+    "nombre",
+    "tipo_dignidad_id",
+    "ambito_id",
+    "puestos"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "tipo_dignidad_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "ambito_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "puestos": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

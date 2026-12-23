@@ -6,32 +6,24 @@ Simulación académica de voto electrónico para Ecuador. **No es un sistema ofi
 
 ## Estructura
 ```
-docs/     Equipo: guía maestra, carpeta y zip de cada integrante, revisión
-specs/    Fuente de verdad (SDD): contexto, requisitos, contratos, arquitectura
+docs/     Equipo: guía maestra, índice de carpetas, revisión
+specs/    Especificación (SDD flexible)
+  servicios/<servicio>/   Carpeta de cada integrante: README, ficha, API, schemas, ejemplos
+  contracts/              Lo común: convenciones, errores, autenticación
+  sistema/                Responsabilidades, estados, dependencias, decisiones
 odd/      Seguimiento de implementación y refactor (ODD)
 src/      Código: backend/ (services, packages, db, seeds) y frontend/
-tools/    Validador de contratos y empaquetador
+tools/    Validador de contratos
 AGENTS.md Reglas para agentes de IA
 ```
 
 ## Cómo trabajamos
-**SDD** para las primeras fases y para todo cambio de comportamiento, contrato o documentación. **ODD** para implementar y refactorizar, con la ceremonia que pida el tamaño y el riesgo del cambio.
+**SDD flexible** para definir y cambiar comportamiento: la exigencia depende del impacto. **ODD** para implementar y refactorizar.
 
-## Equipo
-| Persona | Servicio | Ficha |
-|---|---|---|
-| 1 | electoral-service | [ficha](specs/servicios/electoral-service.md) |
-| 2 | identity-jrv-service | [ficha](specs/servicios/identity-jrv-service.md) |
-| 3 | ballot-service | [ficha](specs/servicios/ballot-service.md) |
-| 4 | acta-service | [ficha](specs/servicios/acta-service.md) |
-| 5 | ocr-service | [ficha](specs/servicios/ocr-service.md) |
-| 6 | reconciliation-service | [ficha](specs/servicios/reconciliation-service.md) |
-| 7 | results-service | [ficha](specs/servicios/results-service.md) |
-| 5 | assistant-service | [ficha](specs/servicios/assistant-service.md) |
-| 8 | Coordinación e integración | [ficha](specs/servicios/coordinacion.md) |
+Tu carpeta está en [`docs/EQUIPO.md`](docs/EQUIPO.md).
 
 ## Para empezar
-1. Lee [`specs/CONTEXTO.md`](specs/CONTEXTO.md), tu carpeta en [`docs/equipo/`](docs/equipo/README.md), [`docs/INSTRUCCIONES_EQUIPO.md`](docs/INSTRUCCIONES_EQUIPO.md), [`specs/sistema/RESPONSABILIDADES.md`](specs/sistema/RESPONSABILIDADES.md) y tu ficha.
+1. Lee [`specs/CONTEXTO.md`](specs/CONTEXTO.md), el `README.md` de tu carpeta y [`specs/sistema/RESPONSABILIDADES.md`](specs/sistema/RESPONSABILIDADES.md).
 2. Instala el validador (Python 3.11 o superior):
 ```bash
 git clone https://github.com/leodan-zhunaula/voto-electronico.git
@@ -41,12 +33,12 @@ pip install -r tools/requirements.txt
 python tools/validar_contratos.py
 ```
 
-## Cómo proponer un cambio (siempre por PR)
+## Proponer un cambio (siempre por PR)
 Nadie sube directo a `main`.
 
 ```bash
 git switch main && git pull
-git switch -c contract/ballot-nuevo-campo     # contract/<servicio>-<tema>
+git switch -c contract/ballot-nuevo-campo     # contract/<servicio>-<tema> o feat/<servicio>-<tema>
 # editar, validar
 python tools/validar_contratos.py
 git add -A && git commit -m "contract(ballot): explicar el cambio"
@@ -54,21 +46,27 @@ git push -u origin HEAD                        # y abrir el Pull Request
 ```
 
 ### Si cambias tu API
-En **el mismo PR**:
-1. `specs/contracts/openapi/<tu-servicio>.yaml`.
-2. El schema que cambia en `specs/contracts/schemas/` (ver [`docs/PROPIEDAD_ARCHIVOS.md`](docs/PROPIEDAD_ARCHIVOS.md)). El YAML solo lo referencia: cambiar el YAML sin el schema no cambia los campos.
-3. Sus ejemplos en `specs/contracts/examples/`. Un ejemplo nuevo se anota en `tools/mapa_ejemplos.json`.
-4. Si cambias o quitas una ruta, `tools/trazabilidad.json`.
-5. Tu ficha y una línea en `docs/CONTRACT_CHANGELOG.md`.
+En tu carpeta `specs/servicios/<tu-servicio>/`, en el mismo PR:
+1. `openapi.yaml`.
+2. El schema en `schemas/`. El YAML solo lo referencia: cambiar el YAML sin el schema no cambia los campos.
+3. Sus ejemplos en `examples/`. Un ejemplo nuevo se anota en `tools/mapa_ejemplos.json`. El bloque `example` del YAML repite ese archivo.
+4. `ficha.md` y una línea en `docs/CONTRACT_CHANGELOG.md`. Si cambias o quitas una ruta, también `tools/trazabilidad.json`.
 
-Dentro del YAML, el bloque `example` repite el archivo de `examples/`: actualiza ambos.
+## Cuánta revisión pide cada cambio
+La exigencia depende del impacto del cambio.
 
-### Quién aprueba
-- El dueño del archivo y los servicios que lo consumen ([matriz de dependencias](specs/sistema/DEPENDENCY_MATRIX.md)).
-- Persona 8 siempre.
-- Cambiar límites entre servicios, privacidad o una decisión aprobada exige además un ADR en `specs/sistema/adr/`.
+| Cambio | Cómo | Revisa |
+|---|---|---|
+| Menor y compatible (redacción, ejemplos, campo opcional, detalle interno) | Especificación y código en el mismo PR | El dueño |
+| Afecta a otro servicio (ruta, campo obligatorio, estado, error, evento) | PR de especificación primero; luego el código | Consumidores y Persona 8 |
+| Cambia límites, privacidad o una decisión aprobada | PR de especificación y ADR | Persona 8 |
 
-Primero se fusiona el contrato; después el código.
+- Una especificación puede empezar corta y completarse mientras se aprende.
+- Se puede prototipar contra una especificación `DRAFT` o `IN_REVIEW`, sabiendo que puede cambiar.
+- Lo que no vale: que código fusionado y `specs/` digan cosas distintas.
+- Todo cambio de contrato se anota en `docs/CONTRACT_CHANGELOG.md` y pasa `python tools/validar_contratos.py`.
+
+Los schemas que usan varios servicios están en [`docs/PROPIEDAD_ARCHIVOS.md`](docs/PROPIEDAD_ARCHIVOS.md).
 
 ## Reglas que no se rompen
 - Ningún vínculo entre elector y voto: ni en base, API, registros ni interfaz.

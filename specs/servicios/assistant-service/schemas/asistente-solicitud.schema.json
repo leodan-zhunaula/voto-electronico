@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/assistant-service/schemas/asistente-solicitud.schema.json",
+  "title": "asistente-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "modo",
+    "pregunta"
+  ],
+  "properties": {
+    "modo": {
+      "type": "string",
+      "enum": [
+        "CIUDADANIA",
+        "JRV"
+      ]
+    },
+    "pregunta": {
+      "type": "string",
+      "maxLength": 500
+    }
+  }
+}

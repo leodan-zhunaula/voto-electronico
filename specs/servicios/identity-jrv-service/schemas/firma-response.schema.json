@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/firma-response.schema.json",
+  "title": "firma-response",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "firma_cegada"
+  ],
+  "properties": {
+    "firma_cegada": {
+      "type": "string"
+    }
+  }
+}

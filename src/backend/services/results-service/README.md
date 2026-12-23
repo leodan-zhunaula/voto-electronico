@@ -2,8 +2,8 @@
 
 **Responsable:** Persona 7 · Puerto interno 5007
 
-- Ficha: [`specs/servicios/results-service.md`](../../../../specs/servicios/results-service.md)
-- API: [`specs/contracts/openapi/results-service.yaml`](../../../../specs/contracts/openapi/results-service.yaml)
+- Ficha: [`specs/servicios/results-service/ficha.md`](../../../../specs/servicios/results-service/ficha.md)
+- API: [`specs/servicios/results-service/openapi.yaml`](../../../../specs/servicios/results-service/openapi.yaml)
 
 Estructura hexagonal (Guía, sección 3): `app/domain/`, `app/application/`, `app/adapters/`, `migrations/`, `tests/`.
 

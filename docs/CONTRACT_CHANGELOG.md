@@ -16,3 +16,7 @@ Respecto al borrador anterior:
 - OpenAPI, schemas, ejemplos y mocks nuevos.
 - Numeración de ADR alineada con v1.6 (001 secreto, 002 padrón).
 - `PENDING_AND_RISKS.md` pasa a `ANALISIS_INTEGRACION.md`.
+
+## 2026-12-23 · Organización del repositorio
+- Cada servicio reúne su API, schemas, ejemplos y datos en `specs/servicios/<servicio>/`; cambian las rutas y los `$id`, no los campos.
+- SDD flexible: la revisión depende del impacto del cambio.

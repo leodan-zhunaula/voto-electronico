@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/papeletas-jrv.schema.json",
+  "title": "papeletas-jrv",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "jrv_id",
+    "config_version",
+    "territorio",
+    "papeletas"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/jrv_id"
+    },
+    "config_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "territorio": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/territorio"
+    },
+    "papeletas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "papeleta_id",
+          "titulo",
+          "modalidad",
+          "reglas_version",
+          "min_selecciones",
+          "max_selecciones",
+          "admite_blanco",
+          "admite_nulo",
+          "opciones",
+          "dignidad_id",
+          "pregunta_id"
+        ],
+        "properties": {
+          "papeleta_id": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "modalidad": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/modalidad"
+          },
+          "reglas_version": {
+            "type": "string"
+          },
+          "min_selecciones": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_selecciones": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "admite_blanco": {
+            "type": "boolean"
+          },
+          "admite_nulo": {
+            "type": "boolean"
+          },
+          "opciones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "opcion_id",
+                "etiqueta"
+              ],
+              "properties": {
+                "opcion_id": {
+                  "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+                },
+                "etiqueta": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "dignidad_id": {
+            "anyOf": [
+              {
+                "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "pregunta_id": {
+            "anyOf": [
+              {
+                "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/tipos-dignidad-alta.schema.json",
+  "title": "tipos-dignidad-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "codigo",
+    "nombre",
+    "composicion"
+  ],
+  "properties": {
+    "codigo": {
+      "type": "string"
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "composicion": {
+      "type": "string",
+      "enum": [
+        "UNIPERSONAL",
+        "BINOMIO",
+        "PLURIPERSONAL"
+      ]
+    }
+  }
+}

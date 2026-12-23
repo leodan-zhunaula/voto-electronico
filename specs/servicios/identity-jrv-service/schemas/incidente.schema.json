@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/incidente.schema.json",
+  "title": "incidente",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "incidente_id",
+    "tipo",
+    "estado",
+    "detalle"
+  ],
+  "properties": {
+    "incidente_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "ELECTOR_NO_HABILITADO",
+        "EQUIPO_DETENIDO",
+        "SESION_ABANDONADA",
+        "EXPIRACION",
+        "PERDIDA_RESPUESTA",
+        "TOKEN_PERDIDO",
+        "DESCUADRE_PARTICIPACION",
+        "OTRO"
+      ]
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ABIERTO",
+        "RESUELTO"
+      ]
+    },
+    "detalle": {
+      "type": "string"
+    }
+  }
+}

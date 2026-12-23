@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/ambitos-item.schema.json",
+  "title": "ambitos-item",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "codigo",
+    "estado",
+    "nombre",
+    "nivel_territorial",
+    "regla_asignacion"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "nombre": {
+      "type": "string",
+      "enum": [
+        "NACIONAL",
+        "PROVINCIAL",
+        "CANTONAL",
+        "PARROQUIAL",
+        "DISTRITAL",
+        "EXTERIOR"
+      ]
+    },
+    "nivel_territorial": {
+      "type": "string"
+    },
+    "regla_asignacion": {
+      "type": "string"
+    }
+  }
+}

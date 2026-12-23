@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/reconciliation-service/schemas/verificacion-firmas-solicitud.schema.json",
+  "title": "verificacion-firmas-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "firmas",
+    "paginas_completas",
+    "observaciones"
+  ],
+  "properties": {
+    "firmas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "miembro_ref",
+          "verificada"
+        ],
+        "properties": {
+          "miembro_ref": {
+            "type": "string"
+          },
+          "verificada": {
+            "type": "boolean"
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "paginas_completas": {
+      "type": "boolean"
+    },
+    "observaciones": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

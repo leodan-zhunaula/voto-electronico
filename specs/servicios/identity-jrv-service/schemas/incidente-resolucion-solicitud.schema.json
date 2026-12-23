@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/incidente-resolucion-solicitud.schema.json",
+  "title": "incidente-resolucion-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resolucion",
+    "evidencia_ref"
+  ],
+  "properties": {
+    "resolucion": {
+      "type": "string"
+    },
+    "evidencia_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

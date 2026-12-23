@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/clave-publica-jrv.schema.json",
+  "title": "clave-publica-jrv",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "jrv_id",
+    "kid",
+    "clave_publica_pem",
+    "esquema_firma"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/jrv_id"
+    },
+    "kid": {
+      "type": "string"
+    },
+    "clave_publica_pem": {
+      "type": "string"
+    },
+    "esquema_firma": {
+      "const": "RSABSSA-SHA384-PSS-Deterministic"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/ocr-service/schemas/modelo-ocr.schema.json",
+  "title": "modelo-ocr",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "nombre",
+    "version",
+    "parametros",
+    "umbral_legible",
+    "autoridad"
+  ],
+  "properties": {
+    "nombre": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "parametros": {
+      "type": "object"
+    },
+    "umbral_legible": {
+      "const": 0.85
+    },
+    "autoridad": {
+      "const": "SOLO_EXTRACCION"
+    }
+  }
+}

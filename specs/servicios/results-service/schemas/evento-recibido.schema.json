@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/results-service/schemas/evento-recibido.schema.json",
+  "title": "evento-recibido",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "duplicado"
+  ],
+  "properties": {
+    "duplicado": {
+      "type": "boolean"
+    }
+  }
+}

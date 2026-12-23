@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/coordinador.schema.json",
+  "title": "coordinador",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "miembro_ref",
+    "recinto_id",
+    "estado"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "miembro_ref": {
+      "type": "string"
+    },
+    "recinto_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/recinto_id"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    }
+  }
+}

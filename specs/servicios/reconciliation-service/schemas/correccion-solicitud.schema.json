@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/reconciliation-service/schemas/correccion-solicitud.schema.json",
+  "title": "correccion-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "campo",
+    "valor_transcrito",
+    "evidencia_ref",
+    "justificacion"
+  ],
+  "properties": {
+    "campo": {
+      "type": "string"
+    },
+    "valor_transcrito": {
+      "type": [
+        "string",
+        "integer"
+      ]
+    },
+    "evidencia_ref": {
+      "type": "string"
+    },
+    "justificacion": {
+      "type": "string"
+    }
+  }
+}

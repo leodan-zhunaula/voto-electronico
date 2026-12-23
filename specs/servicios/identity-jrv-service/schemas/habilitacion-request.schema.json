@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/habilitacion-request.schema.json",
+  "title": "habilitacion-request",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "elector_ref"
+  ],
+  "properties": {
+    "elector_ref": {
+      "type": "string"
+    }
+  }
+}

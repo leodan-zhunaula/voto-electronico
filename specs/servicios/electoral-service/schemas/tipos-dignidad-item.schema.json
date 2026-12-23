@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/tipos-dignidad-item.schema.json",
+  "title": "tipos-dignidad-item",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "codigo",
+    "estado",
+    "nombre",
+    "composicion"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "nombre": {
+      "type": "string"
+    },
+    "composicion": {
+      "type": "string",
+      "enum": [
+        "UNIPERSONAL",
+        "BINOMIO",
+        "PLURIPERSONAL"
+      ]
+    }
+  }
+}

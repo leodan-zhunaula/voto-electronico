@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/reconciliation-service/schemas/resolucion-extraordinaria-solicitud.schema.json",
+  "title": "resolucion-extraordinaria-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "motivo",
+    "evidencia_ref",
+    "autoridad"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "motivo": {
+      "type": "string"
+    },
+    "evidencia_ref": {
+      "type": "string"
+    },
+    "autoridad": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/proceso-estado-solicitud.schema.json",
+  "title": "proceso-estado-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "estado"
+  ],
+  "properties": {
+    "estado": {
+      "type": "string",
+      "enum": [
+        "PREPARADO",
+        "CERRADO",
+        "CONCILIACION",
+        "FINALIZADO"
+      ]
+    }
+  }
+}

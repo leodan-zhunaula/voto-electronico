@@ -1,0 +1,88 @@
+openapi: 3.1.0
+info:
+  title: assistant-service
+  version: 1.0.0-draft
+  description: 'DRAFT. Dueno: Persona 5 (opcional). Puerto interno 5008 (no es parte del contrato publico).'
+servers:
+- url: /api/v1
+paths:
+  /asistente/preguntas:
+    post:
+      operationId: post_asistente_preguntas
+      summary: Modo CIUDADANIA publico; modo JRV con JWT.
+      x-estado: V1_6
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ./schemas/asistente-solicitud.schema.json
+            example:
+              modo: CIUDADANIA
+              pregunta: demo-pregunta
+      responses:
+        '200':
+          description: Correcto
+          content:
+            application/json:
+              schema:
+                $ref: ./schemas/asistente-respuesta.schema.json
+              example:
+                respuesta: demo-respuesta
+                fuentes:
+                - demo-fuentes
+        '400':
+          description: Solicitud mal formada
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '429':
+          description: Limite excedido
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '500':
+          description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '503':
+          description: Dependencia no disponible
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+  /metrics:
+    servers:
+    - url: /
+    get:
+      operationId: metrics
+      summary: Metricas agregadas, sin elecciones individuales (RNF-09). Solo red interna.
+      security: []
+      responses:
+        '200':
+          description: Texto de metricas
+          content:
+            text/plain:
+              schema:
+                type: string
+  /health:
+    servers:
+    - url: /
+    get:
+      operationId: health
+      summary: Estado del servicio
+      security: []
+      responses:
+        '200':
+          description: Activo
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -2,8 +2,8 @@
 
 **Responsable:** Persona 5 · Puerto interno 5005
 
-- Ficha: [`specs/servicios/ocr-service.md`](../../../../specs/servicios/ocr-service.md)
-- API: [`specs/contracts/openapi/ocr-service.yaml`](../../../../specs/contracts/openapi/ocr-service.yaml)
+- Ficha: [`specs/servicios/ocr-service/ficha.md`](../../../../specs/servicios/ocr-service/ficha.md)
+- API: [`specs/servicios/ocr-service/openapi.yaml`](../../../../specs/servicios/ocr-service/openapi.yaml)
 
 Estructura hexagonal (Guía, sección 3): `app/domain/`, `app/application/`, `app/adapters/`, `migrations/`, `tests/`.
 

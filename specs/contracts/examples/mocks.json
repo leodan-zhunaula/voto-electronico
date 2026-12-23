@@ -1,1020 +1,1020 @@
 {
-  "descripcion": "Indice para NEXT_PUBLIC_USE_MOCKS=true. Ruta relativa a /api/v1 de cada servicio.",
+  "descripcion": "Indice para NEXT_PUBLIC_USE_MOCKS=true. Ruta relativa a /api/v1 de cada servicio; archivo relativo a specs/.",
   "mocks": [
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/tipos-organizacion",
       "status": 200,
-      "archivo": "examples/tipos-organizacion-lista.json"
+      "archivo": "servicios/electoral-service/examples/tipos-organizacion-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/tipos-organizacion",
       "status": 201,
-      "archivo": "examples/tipos-organizacion-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-organizacion-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/tipos-organizacion/{id}",
       "status": 200,
-      "archivo": "examples/tipos-organizacion-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-organizacion-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/tipos-organizacion/{id}",
       "status": 200,
-      "archivo": "examples/tipos-organizacion-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-organizacion-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/tipos-organizacion/{id}",
       "status": 200,
-      "archivo": "examples/tipos-organizacion-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-organizacion-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/organizaciones",
       "status": 200,
-      "archivo": "examples/organizaciones-lista.json"
+      "archivo": "servicios/electoral-service/examples/organizaciones-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/organizaciones",
       "status": 201,
-      "archivo": "examples/organizaciones-item.json"
+      "archivo": "servicios/electoral-service/examples/organizaciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/organizaciones/{id}",
       "status": 200,
-      "archivo": "examples/organizaciones-item.json"
+      "archivo": "servicios/electoral-service/examples/organizaciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/organizaciones/{id}",
       "status": 200,
-      "archivo": "examples/organizaciones-item.json"
+      "archivo": "servicios/electoral-service/examples/organizaciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/organizaciones/{id}",
       "status": 200,
-      "archivo": "examples/organizaciones-item.json"
+      "archivo": "servicios/electoral-service/examples/organizaciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/alianzas",
       "status": 200,
-      "archivo": "examples/alianzas-lista.json"
+      "archivo": "servicios/electoral-service/examples/alianzas-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/alianzas",
       "status": 201,
-      "archivo": "examples/alianzas-item.json"
+      "archivo": "servicios/electoral-service/examples/alianzas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/alianzas/{id}",
       "status": 200,
-      "archivo": "examples/alianzas-item.json"
+      "archivo": "servicios/electoral-service/examples/alianzas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/alianzas/{id}",
       "status": 200,
-      "archivo": "examples/alianzas-item.json"
+      "archivo": "servicios/electoral-service/examples/alianzas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/alianzas/{id}",
       "status": 200,
-      "archivo": "examples/alianzas-item.json"
+      "archivo": "servicios/electoral-service/examples/alianzas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/tipos-proceso",
       "status": 200,
-      "archivo": "examples/tipos-proceso-lista.json"
+      "archivo": "servicios/electoral-service/examples/tipos-proceso-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/tipos-proceso",
       "status": 201,
-      "archivo": "examples/tipos-proceso-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-proceso-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/tipos-proceso/{id}",
       "status": 200,
-      "archivo": "examples/tipos-proceso-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-proceso-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/tipos-proceso/{id}",
       "status": 200,
-      "archivo": "examples/tipos-proceso-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-proceso-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/tipos-proceso/{id}",
       "status": 200,
-      "archivo": "examples/tipos-proceso-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-proceso-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/territorios",
       "status": 200,
-      "archivo": "examples/territorios-lista.json"
+      "archivo": "servicios/electoral-service/examples/territorios-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/territorios",
       "status": 201,
-      "archivo": "examples/territorios-item.json"
+      "archivo": "servicios/electoral-service/examples/territorios-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/territorios/{id}",
       "status": 200,
-      "archivo": "examples/territorios-item.json"
+      "archivo": "servicios/electoral-service/examples/territorios-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/territorios/{id}",
       "status": 200,
-      "archivo": "examples/territorios-item.json"
+      "archivo": "servicios/electoral-service/examples/territorios-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/territorios/{id}",
       "status": 200,
-      "archivo": "examples/territorios-item.json"
+      "archivo": "servicios/electoral-service/examples/territorios-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/ambitos",
       "status": 200,
-      "archivo": "examples/ambitos-lista.json"
+      "archivo": "servicios/electoral-service/examples/ambitos-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/ambitos",
       "status": 201,
-      "archivo": "examples/ambitos-item.json"
+      "archivo": "servicios/electoral-service/examples/ambitos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/ambitos/{id}",
       "status": 200,
-      "archivo": "examples/ambitos-item.json"
+      "archivo": "servicios/electoral-service/examples/ambitos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/ambitos/{id}",
       "status": 200,
-      "archivo": "examples/ambitos-item.json"
+      "archivo": "servicios/electoral-service/examples/ambitos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/ambitos/{id}",
       "status": 200,
-      "archivo": "examples/ambitos-item.json"
+      "archivo": "servicios/electoral-service/examples/ambitos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/circunscripciones",
       "status": 200,
-      "archivo": "examples/circunscripciones-lista.json"
+      "archivo": "servicios/electoral-service/examples/circunscripciones-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/circunscripciones",
       "status": 201,
-      "archivo": "examples/circunscripciones-item.json"
+      "archivo": "servicios/electoral-service/examples/circunscripciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/circunscripciones/{id}",
       "status": 200,
-      "archivo": "examples/circunscripciones-item.json"
+      "archivo": "servicios/electoral-service/examples/circunscripciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/circunscripciones/{id}",
       "status": 200,
-      "archivo": "examples/circunscripciones-item.json"
+      "archivo": "servicios/electoral-service/examples/circunscripciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/circunscripciones/{id}",
       "status": 200,
-      "archivo": "examples/circunscripciones-item.json"
+      "archivo": "servicios/electoral-service/examples/circunscripciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/tipos-dignidad",
       "status": 200,
-      "archivo": "examples/tipos-dignidad-lista.json"
+      "archivo": "servicios/electoral-service/examples/tipos-dignidad-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/tipos-dignidad",
       "status": 201,
-      "archivo": "examples/tipos-dignidad-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-dignidad-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/tipos-dignidad/{id}",
       "status": 200,
-      "archivo": "examples/tipos-dignidad-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-dignidad-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/tipos-dignidad/{id}",
       "status": 200,
-      "archivo": "examples/tipos-dignidad-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-dignidad-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/tipos-dignidad/{id}",
       "status": 200,
-      "archivo": "examples/tipos-dignidad-item.json"
+      "archivo": "servicios/electoral-service/examples/tipos-dignidad-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/dignidades",
       "status": 200,
-      "archivo": "examples/dignidades-lista.json"
+      "archivo": "servicios/electoral-service/examples/dignidades-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/dignidades",
       "status": 201,
-      "archivo": "examples/dignidades-item.json"
+      "archivo": "servicios/electoral-service/examples/dignidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/dignidades/{id}",
       "status": 200,
-      "archivo": "examples/dignidades-item.json"
+      "archivo": "servicios/electoral-service/examples/dignidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/dignidades/{id}",
       "status": 200,
-      "archivo": "examples/dignidades-item.json"
+      "archivo": "servicios/electoral-service/examples/dignidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/dignidades/{id}",
       "status": 200,
-      "archivo": "examples/dignidades-item.json"
+      "archivo": "servicios/electoral-service/examples/dignidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/candidatos",
       "status": 200,
-      "archivo": "examples/candidatos-lista.json"
+      "archivo": "servicios/electoral-service/examples/candidatos-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/candidatos",
       "status": 201,
-      "archivo": "examples/candidatos-item.json"
+      "archivo": "servicios/electoral-service/examples/candidatos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/candidatos/{id}",
       "status": 200,
-      "archivo": "examples/candidatos-item.json"
+      "archivo": "servicios/electoral-service/examples/candidatos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/candidatos/{id}",
       "status": 200,
-      "archivo": "examples/candidatos-item.json"
+      "archivo": "servicios/electoral-service/examples/candidatos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/candidatos/{id}",
       "status": 200,
-      "archivo": "examples/candidatos-item.json"
+      "archivo": "servicios/electoral-service/examples/candidatos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/modalidades",
       "status": 200,
-      "archivo": "examples/modalidades-lista.json"
+      "archivo": "servicios/electoral-service/examples/modalidades-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/modalidades",
       "status": 201,
-      "archivo": "examples/modalidades-item.json"
+      "archivo": "servicios/electoral-service/examples/modalidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/modalidades/{id}",
       "status": 200,
-      "archivo": "examples/modalidades-item.json"
+      "archivo": "servicios/electoral-service/examples/modalidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/modalidades/{id}",
       "status": 200,
-      "archivo": "examples/modalidades-item.json"
+      "archivo": "servicios/electoral-service/examples/modalidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/modalidades/{id}",
       "status": 200,
-      "archivo": "examples/modalidades-item.json"
+      "archivo": "servicios/electoral-service/examples/modalidades-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/reglas",
       "status": 200,
-      "archivo": "examples/reglas-lista.json"
+      "archivo": "servicios/electoral-service/examples/reglas-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/reglas",
       "status": 201,
-      "archivo": "examples/reglas-item.json"
+      "archivo": "servicios/electoral-service/examples/reglas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/reglas/{id}",
       "status": 200,
-      "archivo": "examples/reglas-item.json"
+      "archivo": "servicios/electoral-service/examples/reglas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/reglas/{id}",
       "status": 200,
-      "archivo": "examples/reglas-item.json"
+      "archivo": "servicios/electoral-service/examples/reglas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/reglas/{id}",
       "status": 200,
-      "archivo": "examples/reglas-item.json"
+      "archivo": "servicios/electoral-service/examples/reglas-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/recintos",
       "status": 200,
-      "archivo": "examples/recintos-lista.json"
+      "archivo": "servicios/electoral-service/examples/recintos-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/recintos",
       "status": 201,
-      "archivo": "examples/recintos-item.json"
+      "archivo": "servicios/electoral-service/examples/recintos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/recintos/{id}",
       "status": 200,
-      "archivo": "examples/recintos-item.json"
+      "archivo": "servicios/electoral-service/examples/recintos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/recintos/{id}",
       "status": 200,
-      "archivo": "examples/recintos-item.json"
+      "archivo": "servicios/electoral-service/examples/recintos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/recintos/{id}",
       "status": 200,
-      "archivo": "examples/recintos-item.json"
+      "archivo": "servicios/electoral-service/examples/recintos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/jrv",
       "status": 200,
-      "archivo": "examples/jrv-lista.json"
+      "archivo": "servicios/electoral-service/examples/jrv-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/jrv",
       "status": 201,
-      "archivo": "examples/jrv-item.json"
+      "archivo": "servicios/electoral-service/examples/jrv-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/jrv/{id}",
       "status": 200,
-      "archivo": "examples/jrv-item.json"
+      "archivo": "servicios/electoral-service/examples/jrv-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/jrv/{id}",
       "status": 200,
-      "archivo": "examples/jrv-item.json"
+      "archivo": "servicios/electoral-service/examples/jrv-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/jrv/{id}",
       "status": 200,
-      "archivo": "examples/jrv-item.json"
+      "archivo": "servicios/electoral-service/examples/jrv-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/organizaciones/{id}/logotipo",
       "status": 201,
-      "archivo": "examples/organizaciones-item.json"
+      "archivo": "servicios/electoral-service/examples/organizaciones-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/candidatos/{id}/fotografia",
       "status": 201,
-      "archivo": "examples/candidatos-item.json"
+      "archivo": "servicios/electoral-service/examples/candidatos-item.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/procesos",
       "status": 201,
-      "archivo": "examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos",
       "status": 200,
-      "archivo": "examples/procesos-lista.json"
+      "archivo": "servicios/electoral-service/examples/procesos-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos/{id}",
       "status": 200,
-      "archivo": "examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/procesos/{id}",
       "status": 200,
-      "archivo": "examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/procesos/{id}/duplicar",
       "status": 201,
-      "archivo": "examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/procesos/{id}/estado",
       "status": 200,
-      "archivo": "examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/procesos/{id}/dignidades",
       "status": 200,
-      "archivo": "examples/proceso-dignidades.json"
+      "archivo": "servicios/electoral-service/examples/proceso-dignidades.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/procesos/{id}/participaciones",
       "status": 200,
-      "archivo": "examples/proceso-participaciones.json"
+      "archivo": "servicios/electoral-service/examples/proceso-participaciones.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/procesos/{id}/inscripciones",
       "status": 201,
-      "archivo": "examples/inscripcion.json"
+      "archivo": "servicios/electoral-service/examples/inscripcion.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos/{id}/inscripciones",
       "status": 200,
-      "archivo": "examples/inscripciones-lista.json"
+      "archivo": "servicios/electoral-service/examples/inscripciones-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PATCH",
       "ruta": "/procesos/{id}/inscripciones/{inscripcion_id}",
       "status": 200,
-      "archivo": "examples/inscripcion.json"
+      "archivo": "servicios/electoral-service/examples/inscripcion.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/procesos/{id}/preguntas",
       "status": 201,
-      "archivo": "examples/pregunta.json"
+      "archivo": "servicios/electoral-service/examples/pregunta.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos/{id}/preguntas",
       "status": 200,
-      "archivo": "examples/preguntas-lista.json"
+      "archivo": "servicios/electoral-service/examples/preguntas-lista.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "PUT",
       "ruta": "/procesos/{id}/preguntas/{pregunta_id}",
       "status": 200,
-      "archivo": "examples/pregunta.json"
+      "archivo": "servicios/electoral-service/examples/pregunta.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos/{id}/previsualizacion",
       "status": 200,
-      "archivo": "examples/previsualizacion.json"
+      "archivo": "servicios/electoral-service/examples/previsualizacion.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "POST",
       "ruta": "/procesos/{id}/publicar",
       "status": 200,
-      "archivo": "examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos/{id}/papeletas",
       "status": 200,
-      "archivo": "examples/papeletas-jrv001.json"
+      "archivo": "servicios/electoral-service/examples/papeletas-jrv001.json"
     },
     {
       "servicio": "electoral-service",
       "metodo": "GET",
       "ruta": "/procesos/{id}/jrv",
       "status": 200,
-      "archivo": "examples/jrv-aplicables.json"
+      "archivo": "servicios/electoral-service/examples/jrv-aplicables.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/auth/login",
       "status": 200,
-      "archivo": "examples/login-response.json"
+      "archivo": "contracts/examples/login-response.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/auth/servicio",
       "status": 200,
-      "archivo": "examples/servicio-token-response.json"
+      "archivo": "contracts/examples/servicio-token-response.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/procesos/{id}/padron",
       "status": 201,
-      "archivo": "examples/padron-reporte.json"
+      "archivo": "servicios/identity-jrv-service/examples/padron-reporte.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/miembros",
       "status": 201,
-      "archivo": "examples/miembro.json"
+      "archivo": "servicios/identity-jrv-service/examples/miembro.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/miembros",
       "status": 200,
-      "archivo": "examples/miembros-lista.json"
+      "archivo": "servicios/identity-jrv-service/examples/miembros-lista.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "PATCH",
       "ruta": "/jrv/{jrv_id}/miembros/{miembro_id}",
       "status": 200,
-      "archivo": "examples/miembro.json"
+      "archivo": "servicios/identity-jrv-service/examples/miembro.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/recintos/{recinto_id}/coordinadores",
       "status": 201,
-      "archivo": "examples/coordinador.json"
+      "archivo": "servicios/identity-jrv-service/examples/coordinador.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/instalacion",
       "status": 200,
-      "archivo": "examples/jrv-estado.json"
+      "archivo": "servicios/identity-jrv-service/examples/jrv-estado.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/apertura",
       "status": 200,
-      "archivo": "examples/jrv-estado.json"
+      "archivo": "servicios/identity-jrv-service/examples/jrv-estado.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/estado",
       "status": 200,
-      "archivo": "examples/jrv-estado.json"
+      "archivo": "servicios/identity-jrv-service/examples/jrv-estado.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/habilitaciones",
       "status": 201,
-      "archivo": "examples/habilitacion-response.json"
+      "archivo": "servicios/identity-jrv-service/examples/habilitacion-response.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/incidentes",
       "status": 201,
-      "archivo": "examples/incidente.json"
+      "archivo": "servicios/identity-jrv-service/examples/incidente.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/incidentes",
       "status": 200,
-      "archivo": "examples/incidentes-lista.json"
+      "archivo": "servicios/identity-jrv-service/examples/incidentes-lista.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/incidentes/{incidente_id}/resoluciones",
       "status": 200,
-      "archivo": "examples/incidente.json"
+      "archivo": "servicios/identity-jrv-service/examples/incidente.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/cierre-sufragio",
       "status": 200,
-      "archivo": "examples/jrv-estado.json"
+      "archivo": "servicios/identity-jrv-service/examples/jrv-estado.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/estadisticas",
       "status": 200,
-      "archivo": "examples/estadisticas.json"
+      "archivo": "servicios/identity-jrv-service/examples/estadisticas.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "GET",
       "ruta": "/constancias/{elector_ref}",
       "status": 200,
-      "archivo": "examples/constancia.json"
+      "archivo": "servicios/identity-jrv-service/examples/constancia.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/cabina/sesiones",
       "status": 200,
-      "archivo": "examples/cabina-sesion-response.json"
+      "archivo": "servicios/identity-jrv-service/examples/cabina-sesion-response.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "POST",
       "ruta": "/cabina/firmas",
       "status": 200,
-      "archivo": "examples/firma-response.json"
+      "archivo": "servicios/identity-jrv-service/examples/firma-response.json"
     },
     {
       "servicio": "identity-jrv-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/clave-publica",
       "status": 200,
-      "archivo": "examples/clave-publica-jrv001.json"
+      "archivo": "servicios/identity-jrv-service/examples/clave-publica-jrv001.json"
     },
     {
       "servicio": "ballot-service",
       "metodo": "POST",
       "ruta": "/urna/sufragios",
       "status": 201,
-      "archivo": "examples/sufragio-response.json"
+      "archivo": "servicios/ballot-service/examples/sufragio-response.json"
     },
     {
       "servicio": "ballot-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/urna-vacia",
       "status": 200,
-      "archivo": "examples/urna-vacia.json"
+      "archivo": "servicios/ballot-service/examples/urna-vacia.json"
     },
     {
       "servicio": "ballot-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/snapshots",
       "status": 201,
-      "archivo": "examples/snapshots-response.json"
+      "archivo": "servicios/ballot-service/examples/snapshots-response.json"
     },
     {
       "servicio": "ballot-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/escrutinio/{papeleta_id}",
       "status": 200,
-      "archivo": "examples/snapshot-jrv001-pres.json"
+      "archivo": "servicios/ballot-service/examples/snapshot-jrv001-pres.json"
     },
     {
       "servicio": "ballot-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/conteo-control",
       "status": 200,
-      "archivo": "examples/conteo-control.json"
+      "archivo": "servicios/ballot-service/examples/conteo-control.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "POST",
       "ruta": "/plantillas",
       "status": 201,
-      "archivo": "examples/plantilla.json"
+      "archivo": "servicios/acta-service/examples/plantilla.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "GET",
       "ruta": "/plantillas",
       "status": 200,
-      "archivo": "examples/plantillas-lista.json"
+      "archivo": "servicios/acta-service/examples/plantillas-lista.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "PUT",
       "ruta": "/plantillas/{id}",
       "status": 200,
-      "archivo": "examples/plantilla.json"
+      "archivo": "servicios/acta-service/examples/plantilla.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "POST",
       "ruta": "/actas",
       "status": 201,
-      "archivo": "examples/acta-instalacion-jrv001.json"
+      "archivo": "servicios/acta-service/examples/acta-instalacion-jrv001.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "GET",
       "ruta": "/actas",
       "status": 200,
-      "archivo": "examples/actas-lista.json"
+      "archivo": "servicios/acta-service/examples/actas-lista.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "GET",
       "ruta": "/actas/{id}",
       "status": 200,
-      "archivo": "examples/acta-instalacion-jrv001.json"
+      "archivo": "servicios/acta-service/examples/acta-instalacion-jrv001.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "GET",
       "ruta": "/actas/{id}/layout",
       "status": 200,
-      "archivo": "examples/layout.json"
+      "archivo": "servicios/acta-service/examples/layout.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "POST",
       "ruta": "/actas/{id}/archivos",
       "status": 201,
-      "archivo": "examples/acta-archivo.json"
+      "archivo": "servicios/acta-service/examples/acta-archivo.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "GET",
       "ruta": "/actas/{id}/archivos",
       "status": 200,
-      "archivo": "examples/actas-archivos.json"
+      "archivo": "servicios/acta-service/examples/actas-archivos.json"
     },
     {
       "servicio": "acta-service",
       "metodo": "POST",
       "ruta": "/actas/{id}/firmas",
       "status": 201,
-      "archivo": "examples/acta-instalacion-jrv001.json"
+      "archivo": "servicios/acta-service/examples/acta-instalacion-jrv001.json"
     },
     {
       "servicio": "ocr-service",
       "metodo": "POST",
       "ruta": "/lecturas",
       "status": 202,
-      "archivo": "examples/lectura-aceptada.json"
+      "archivo": "servicios/ocr-service/examples/lectura-aceptada.json"
     },
     {
       "servicio": "ocr-service",
       "metodo": "GET",
       "ruta": "/lecturas/{id}",
       "status": 200,
-      "archivo": "examples/lectura-jrv002.json"
+      "archivo": "servicios/ocr-service/examples/lectura-jrv002.json"
     },
     {
       "servicio": "ocr-service",
       "metodo": "GET",
       "ruta": "/modelo",
       "status": 200,
-      "archivo": "examples/modelo-ocr.json"
+      "archivo": "servicios/ocr-service/examples/modelo-ocr.json"
     },
     {
       "servicio": "ocr-service",
       "metodo": "GET",
       "ruta": "/evaluaciones",
       "status": 200,
-      "archivo": "examples/evaluacion-ocr.json"
+      "archivo": "servicios/ocr-service/examples/evaluacion-ocr.json"
     },
     {
       "servicio": "ocr-service",
       "metodo": "GET",
       "ruta": "/lecturas",
       "status": 200,
-      "archivo": "examples/lecturas-lista.json"
+      "archivo": "servicios/ocr-service/examples/lecturas-lista.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "POST",
       "ruta": "/conciliaciones",
       "status": 201,
-      "archivo": "examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "GET",
       "ruta": "/conciliaciones/{id}",
       "status": 200,
-      "archivo": "examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "POST",
       "ruta": "/conciliaciones/{id}/correcciones",
       "status": 201,
-      "archivo": "examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "POST",
       "ruta": "/conciliaciones/{id}/verificacion-firmas",
       "status": 200,
-      "archivo": "examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "GET",
       "ruta": "/revisiones",
       "status": 200,
-      "archivo": "examples/revisiones-lista.json"
+      "archivo": "servicios/reconciliation-service/examples/revisiones-lista.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "POST",
       "ruta": "/revisiones/{id}/resoluciones",
       "status": 201,
-      "archivo": "examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "GET",
       "ruta": "/jrv/{jrv_id}/estado-conciliacion",
       "status": 200,
-      "archivo": "examples/estado-conciliacion.json"
+      "archivo": "servicios/reconciliation-service/examples/estado-conciliacion.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/cierre-definitivo",
       "status": 201,
-      "archivo": "examples/evento-jrv001.json"
+      "archivo": "servicios/reconciliation-service/examples/evento-jrv001.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "POST",
       "ruta": "/jrv/{jrv_id}/resoluciones-extraordinarias",
       "status": 201,
-      "archivo": "examples/evento-jrv001.json"
+      "archivo": "servicios/reconciliation-service/examples/evento-jrv001.json"
     },
     {
       "servicio": "reconciliation-service",
       "metodo": "GET",
       "ruta": "/eventos",
       "status": 200,
-      "archivo": "examples/eventos-lista.json"
+      "archivo": "servicios/reconciliation-service/examples/eventos-lista.json"
     },
     {
       "servicio": "results-service",
       "metodo": "POST",
       "ruta": "/eventos",
       "status": 201,
-      "archivo": "examples/evento-recibido.json"
+      "archivo": "servicios/results-service/examples/evento-recibido.json"
     },
     {
       "servicio": "results-service",
       "metodo": "GET",
       "ruta": "/publico/procesos",
       "status": 200,
-      "archivo": "examples/publico-procesos.json"
+      "archivo": "servicios/results-service/examples/publico-procesos.json"
     },
     {
       "servicio": "results-service",
       "metodo": "GET",
       "ruta": "/publico/resultados",
       "status": 200,
-      "archivo": "examples/resultados-parciales.json"
+      "archivo": "servicios/results-service/examples/resultados-parciales.json"
     },
     {
       "servicio": "results-service",
       "metodo": "GET",
       "ruta": "/publico/jrv/{jrv_id}",
       "status": 200,
-      "archivo": "examples/publico-jrv.json"
+      "archivo": "servicios/results-service/examples/publico-jrv.json"
     },
     {
       "servicio": "assistant-service",
       "metodo": "POST",
       "ruta": "/asistente/preguntas",
       "status": 200,
-      "archivo": "examples/asistente-respuesta.json"
+      "archivo": "servicios/assistant-service/examples/asistente-respuesta.json"
     }
   ]
 }

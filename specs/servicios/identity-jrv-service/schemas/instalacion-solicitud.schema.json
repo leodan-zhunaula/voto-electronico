@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/instalacion-solicitud.schema.json",
+  "title": "instalacion-solicitud",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "miembros_presentes",
+    "novedades"
+  ],
+  "properties": {
+    "miembros_presentes": {
+      "type": "array",
+      "items": {
+        "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+      },
+      "minItems": 1
+    },
+    "novedades": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

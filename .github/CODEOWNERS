@@ -1,9 +1,10 @@
 # Quitar el # y poner el usuario de GitHub de cada persona cuando sea colaboradora.
 * @leodan-zhunaula
-# /specs/contracts/openapi/electoral-service.yaml       @usuario-p1
-# /specs/contracts/openapi/identity-jrv-service.yaml    @usuario-p2
-# /specs/contracts/openapi/ballot-service.yaml          @usuario-p3
-# /specs/contracts/openapi/acta-service.yaml            @usuario-p4
-# /specs/contracts/openapi/ocr-service.yaml             @usuario-p5
-# /specs/contracts/openapi/reconciliation-service.yaml  @usuario-p6
-# /specs/contracts/openapi/results-service.yaml         @usuario-p7
+# /specs/servicios/electoral-service/       @usuario-p1
+# /specs/servicios/identity-jrv-service/    @usuario-p2
+# /specs/servicios/ballot-service/          @usuario-p3
+# /specs/servicios/acta-service/            @usuario-p4
+# /specs/servicios/ocr-service/             @usuario-p5
+# /specs/servicios/assistant-service/       @usuario-p5
+# /specs/servicios/reconciliation-service/  @usuario-p6
+# /specs/servicios/results-service/         @usuario-p7

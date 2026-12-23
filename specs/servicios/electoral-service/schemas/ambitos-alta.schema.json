@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/ambitos-alta.schema.json",
+  "title": "ambitos-alta",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "codigo",
+    "nombre",
+    "nivel_territorial",
+    "regla_asignacion"
+  ],
+  "properties": {
+    "codigo": {
+      "type": "string"
+    },
+    "nombre": {
+      "type": "string",
+      "enum": [
+        "NACIONAL",
+        "PROVINCIAL",
+        "CANTONAL",
+        "PARROQUIAL",
+        "DISTRITAL",
+        "EXTERIOR"
+      ]
+    },
+    "nivel_territorial": {
+      "type": "string"
+    },
+    "regla_asignacion": {
+      "type": "string"
+    }
+  }
+}

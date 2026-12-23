@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dawa.local/schemas/jwt-servicio.schema.json",
+  "$id": "https://dawa.local/contracts/schemas/jwt-servicio.schema.json",
   "title": "jwt-servicio",
   "x-estado": "IN_REVIEW",
   "type": "object",

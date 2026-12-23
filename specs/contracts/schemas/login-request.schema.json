@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://dawa.local/schemas/login-request.schema.json",
+  "$id": "https://dawa.local/contracts/schemas/login-request.schema.json",
   "title": "login-request",
   "x-estado": "IN_REVIEW",
   "type": "object",

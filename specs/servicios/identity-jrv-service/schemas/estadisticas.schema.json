@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/estadisticas.schema.json",
+  "title": "estadisticas",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "jrv_id",
+    "padron",
+    "habilitados",
+    "participantes",
+    "pendientes"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/jrv_id"
+    },
+    "padron": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "habilitados": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "participantes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pendientes": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

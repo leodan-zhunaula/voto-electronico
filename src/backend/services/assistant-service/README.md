@@ -2,7 +2,7 @@
 
 **Responsable:** Persona 5 (opcional) · Puerto interno 5008
 
-- Ficha: [`specs/servicios/assistant-service.md`](../../../../specs/servicios/assistant-service.md)
-- API: [`specs/contracts/openapi/assistant-service.yaml`](../../../../specs/contracts/openapi/assistant-service.yaml)
+- Ficha: [`specs/servicios/assistant-service/ficha.md`](../../../../specs/servicios/assistant-service/ficha.md)
+- API: [`specs/servicios/assistant-service/openapi.yaml`](../../../../specs/servicios/assistant-service/openapi.yaml)
 
 Aún no hay código. No leas ni escribas la base de otro servicio.

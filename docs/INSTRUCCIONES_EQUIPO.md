@@ -1,12 +1,12 @@
 # Instrucciones para cada responsable
 
-Cada persona tiene su carpeta en [`equipo/`](equipo/README.md) y todos leen la Guía Maestra v1.7. Es un borrador: propongan cambios.
+Cada persona tiene [su carpeta](EQUIPO.md) y todos leen la Guía Maestra v1.7. Es un borrador: propongan cambios.
 
 ## Qué leer (en este orden)
-1. `specs/CONTEXTO.md`, `README.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md`.
-2. Tu ficha en `specs/servicios/` y tu `specs/contracts/openapi/<servicio>.yaml`.
-3. `specs/sistema/DEPENDENCY_MATRIX.md`, `specs/sistema/ESTADOS.md` y los `specs/contracts/*.md` que te afecten.
-4. Los RF y CA de tu servicio en `specs/REQUISITOS.md` y `specs/sistema/matriz-rf-rnf-pruebas.md`.
+1. `specs/CONTEXTO.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md`.
+2. El `README.md`, la `ficha.md` y el `openapi.yaml` de tu carpeta.
+3. `specs/sistema/DEPENDENCY_MATRIX.md`, `ESTADOS.md` y lo común en `specs/contracts/`.
+4. Tus RF y CA en `specs/REQUISITOS.md`.
 
 ## Qué revisar y completar
 - **Endpoints:** ¿cubren tus RF? ¿Sobra o falta alguno?
@@ -20,7 +20,7 @@ Cada persona tiene su carpeta en [`equipo/`](equipo/README.md) y todos leen la G
 ## Qué entregar
 1. Ficha actualizada, con las preguntas respondidas.
 2. OpenAPI, schemas y ejemplos de tu servicio.
-3. Modelo de datos en `specs/sistema/db-diagrams/`.
+3. Modelo de datos en `datos.md`.
 4. Lista de cambios pedidos a otros o a la base: qué, por qué y a quién afecta.
 5. Plan de pruebas de tus RF y CA.
 

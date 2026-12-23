@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/proceso-participaciones.schema.json",
+  "title": "proceso-participaciones",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "organizacion_id",
+          "alianza_id",
+          "ambito_id"
+        ],
+        "properties": {
+          "organizacion_id": {
+            "anyOf": [
+              {
+                "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "alianza_id": {
+            "anyOf": [
+              {
+                "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "ambito_id": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/ballot-service/schemas/snapshot.schema.json",
+  "title": "snapshot",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "proceso_id",
+    "jrv_id",
+    "papeleta_id",
+    "version",
+    "reglas_version",
+    "modalidad",
+    "sufragantes",
+    "papeletas_contabilizadas",
+    "opciones",
+    "validos",
+    "marcas_validas",
+    "blancos",
+    "nulos",
+    "total",
+    "generado_en",
+    "hash",
+    "dignidad_id",
+    "pregunta_id"
+  ],
+  "properties": {
+    "snapshot_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+    },
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/jrv_id"
+    },
+    "papeleta_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+    },
+    "version": {
+      "const": 1
+    },
+    "reglas_version": {
+      "type": "string"
+    },
+    "modalidad": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/modalidad"
+    },
+    "sufragantes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "papeletas_contabilizadas": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "opciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "opcion_id",
+          "etiqueta",
+          "votos"
+        ],
+        "properties": {
+          "opcion_id": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+          },
+          "etiqueta": {
+            "type": "string"
+          },
+          "votos": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "validos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "marcas_validas": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blancos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "nulos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "generado_en": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/fecha_hora"
+    },
+    "hash": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/hash_sha256"
+    },
+    "dignidad_id": {
+      "anyOf": [
+        {
+          "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pregunta_id": {
+      "anyOf": [
+        {
+          "$ref": "../../../contracts/schemas/common.schema.json#/$defs/id_opaco"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

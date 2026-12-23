@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/jrv-aplicables.schema.json",
+  "title": "jrv-aplicables",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "items"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "jrv_id",
+          "recinto_id",
+          "territorio"
+        ],
+        "properties": {
+          "jrv_id": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/jrv_id"
+          },
+          "recinto_id": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/recinto_id"
+          },
+          "territorio": {
+            "$ref": "../../../contracts/schemas/common.schema.json#/$defs/territorio"
+          }
+        }
+      }
+    }
+  }
+}

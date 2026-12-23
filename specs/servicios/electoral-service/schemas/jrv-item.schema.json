@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/electoral-service/schemas/jrv-item.schema.json",
+  "title": "jrv-item",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "codigo",
+    "estado",
+    "recinto_id",
+    "proceso_id",
+    "jrv_id",
+    "capacidad"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "codigo": {
+      "type": "string"
+    },
+    "estado": {
+      "type": "string",
+      "enum": [
+        "ACTIVO",
+        "INACTIVO"
+      ]
+    },
+    "recinto_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "jrv_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/jrv_id"
+    },
+    "capacidad": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

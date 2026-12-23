@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/servicios/identity-jrv-service/schemas/constancia.schema.json",
+  "title": "constancia",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "proceso_id",
+    "elector_ref",
+    "participo",
+    "leyenda"
+  ],
+  "properties": {
+    "proceso_id": {
+      "$ref": "../../../contracts/schemas/common.schema.json#/$defs/uuid"
+    },
+    "elector_ref": {
+      "type": "string"
+    },
+    "participo": {
+      "type": "boolean"
+    },
+    "leyenda": {
+      "type": "string"
+    }
+  }
+}
