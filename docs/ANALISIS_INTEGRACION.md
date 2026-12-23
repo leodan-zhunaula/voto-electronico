@@ -16,7 +16,7 @@
 | A9 | Idempotencia en habilitaciones guardaría elector y hora | Privacidad | Excepción | Resuelto |
 | A10 | `UNIQUE(proceso_id, elector_ref)` impide reemitir un código vencido | Elector sin poder votar | Regenerar en la misma fila si no se firmó | Resuelto |
 | A11 | Cerrar la mesa con un elector en cabina rechaza su voto | Pérdida de voto | N6 | Resuelto (aprobado) |
-| A12 | Los DER de v1.6 no tienen tablas de recintos, JRV, territorios, candidatos, opciones ni preguntas | P1 debe diseñarlas; `opcion_id` sale de ahí | Schemas en contracts/ y ficha P1 | Pendiente P1: tablas |
+| A12 | Los DER de v1.6 no tienen tablas de recintos, JRV, territorios, candidatos, opciones ni preguntas | P1 debe diseñarlas; `opcion_id` sale de ahí | Schemas en specs/contracts/ y ficha P1 | Pendiente P1: tablas |
 | A13 | `jrv_estado` usaba solo `jrv_id` como clave | Colisión entre procesos | PK compuesta | Resuelto |
 | A14 | Un campo nuevo en el evento o snapshot rompe schemas estrictos | Cambios coordinados | VERSIONING_POLICY | Resuelto |
 
@@ -31,7 +31,7 @@
 Cierre definitivo (presidente lo solicita, revisor verifica), criterios CA (sección 15), descuadre de participación (abre un incidente y «cero incidencias abiertas» bloquea el cierre), acreditación y plantillas (rutas nuevas).
 
 ## Verificado
-`tools/validar_contratos.py`: schemas, ejemplos, OpenAPI sin `TODO`, hash, totales y trazabilidad RF/RNF/CA. `db/urna_cierre.sql` probado en PostgreSQL 16 con inserciones simultáneas.
+`tools/validar_contratos.py`: schemas, ejemplos, OpenAPI sin `TODO`, hash, totales y trazabilidad RF/RNF/CA. `src/db/urna_cierre.sql` probado en PostgreSQL 16 con inserciones simultáneas.
 
 ## No verificado
 No hay código de servicios; ninguna integración se ha ejecutado. No se probó la firma ciega entre navegador y Python ni se midió el OCR.

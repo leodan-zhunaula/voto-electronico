@@ -3,10 +3,10 @@
 Todos reciben el paquete completo y la Guía Maestra v1.7. Es un borrador: propongan cambios.
 
 ## Qué leer (en este orden)
-1. `README.md`, `docs/RESPONSABILIDADES.md`, `docs/CONTRACT_DECISIONS.md`.
-2. Tu ficha en `docs/fichas/` y tu `contracts/openapi/<servicio>.yaml`.
-3. `docs/DEPENDENCY_MATRIX.md`, `docs/ESTADOS.md` y los `contracts/*.md` que te afecten.
-4. Los RF y CA de tu servicio en el enunciado y en `docs/matriz-rf-rnf-pruebas.md`.
+1. `README.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md`.
+2. Tu ficha en `specs/servicios/` y tu `specs/contracts/openapi/<servicio>.yaml`.
+3. `specs/sistema/DEPENDENCY_MATRIX.md`, `specs/sistema/ESTADOS.md` y los `specs/contracts/*.md` que te afecten.
+4. Los RF y CA de tu servicio en el enunciado y en `specs/sistema/matriz-rf-rnf-pruebas.md`.
 
 ## Qué revisar y completar
 - **Endpoints:** ¿cubren tus RF? ¿Sobra o falta alguno?
@@ -20,7 +20,7 @@ Todos reciben el paquete completo y la Guía Maestra v1.7. Es un borrador: propo
 ## Qué entregar
 1. Ficha actualizada, con las preguntas respondidas.
 2. OpenAPI, schemas y ejemplos de tu servicio.
-3. Modelo de datos en `docs/db-diagrams/`.
+3. Modelo de datos en `specs/sistema/db-diagrams/`.
 4. Lista de cambios pedidos a otros o a la base: qué, por qué y a quién afecta.
 5. Plan de pruebas de tus RF y CA.
 

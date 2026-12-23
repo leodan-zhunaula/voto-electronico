@@ -9,7 +9,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from openapi_spec_validator import validate
 from referencing import Registry, Resource
 
-C = pathlib.Path(__file__).resolve().parent.parent / "contracts"
+C = pathlib.Path(__file__).resolve().parent.parent / "specs" / "contracts"
 load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 schemas = {p.name: load(p) for p in (C / "schemas").glob("*.json")}
 reg = Registry().with_resources((s["$id"], Resource.from_contents(s)) for s in schemas.values())
