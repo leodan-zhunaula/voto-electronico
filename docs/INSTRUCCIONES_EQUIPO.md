@@ -1,12 +1,12 @@
 # Instrucciones para cada responsable
 
-Todos reciben el paquete completo y la Guía Maestra v1.7. Es un borrador: propongan cambios.
+Cada persona tiene su carpeta en [`equipo/`](equipo/README.md) y todos leen la Guía Maestra v1.7. Es un borrador: propongan cambios.
 
 ## Qué leer (en este orden)
-1. `README.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md`.
+1. `specs/CONTEXTO.md`, `README.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md`.
 2. Tu ficha en `specs/servicios/` y tu `specs/contracts/openapi/<servicio>.yaml`.
 3. `specs/sistema/DEPENDENCY_MATRIX.md`, `specs/sistema/ESTADOS.md` y los `specs/contracts/*.md` que te afecten.
-4. Los RF y CA de tu servicio en el enunciado y en `specs/sistema/matriz-rf-rnf-pruebas.md`.
+4. Los RF y CA de tu servicio en `specs/REQUISITOS.md` y `specs/sistema/matriz-rf-rnf-pruebas.md`.
 
 ## Qué revisar y completar
 - **Endpoints:** ¿cubren tus RF? ¿Sobra o falta alguno?
@@ -33,15 +33,15 @@ Todavía no se pide código.
 - No quedan preguntas propias sin respuesta o sin fecha.
 
 ## Cómo proponer cambios
-Un PR por servicio (`CONTRACT_REVIEW_WORKFLOW.md`). Si aún no hay repositorio, entrega los archivos cambiados y la lista del punto 4. No edites contratos comunes: pídelo a Persona 8.
+Un PR por servicio ([flujo](CONTRACT_REVIEW_WORKFLOW.md)). No edites contratos comunes: pídelo a Persona 8.
 
 ## Por dónde empezar
 | Persona | Ficha | Primero | Lo revisan |
 |---|---|---|---|
-| 1 | P1-electoral-service | Schema de papeletas (lo esperan P2, P3, P4, P6) | P2, P3, P4 |
-| 2 | P2-identity-jrv-service | Login, tokens de servicio, clave pública | P3 |
-| 3 | P3-ballot-service | Snapshot y prueba de firma ciega | P2, P4, P6 |
-| 4 | P4-acta-service | Plantilla, layout.json y firmas | P5, P6 |
-| 5 | P5-ocr-service (+assistant) | Lectura y evaluación de la IA | P4, P6 |
-| 6 | P6-reconciliation-service | Cotejo, verificación y evento | P7, P2 |
-| 7 | P7-results-service | Consumo del evento y vistas públicas | P6 |
+| 1 | electoral-service | Schema de papeletas (lo esperan P2, P3, P4, P6) | P2, P3, P4 |
+| 2 | identity-jrv-service | Login, tokens de servicio, clave pública | P3 |
+| 3 | ballot-service | Snapshot y prueba de firma ciega | P2, P4, P6 |
+| 4 | acta-service | Plantilla, layout.json y firmas | P5, P6 |
+| 5 | ocr-service (+assistant) | Lectura y evaluación de la IA | P4, P6 |
+| 6 | reconciliation-service | Cotejo, verificación y evento | P7, P2 |
+| 7 | results-service | Consumo del evento y vistas públicas | P6 |

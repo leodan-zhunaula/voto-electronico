@@ -31,7 +31,7 @@
 Cierre definitivo (presidente lo solicita, revisor verifica), criterios CA (sección 15), descuadre de participación (abre un incidente y «cero incidencias abiertas» bloquea el cierre), acreditación y plantillas (rutas nuevas).
 
 ## Verificado
-`tools/validar_contratos.py`: schemas, ejemplos, OpenAPI sin `TODO`, hash, totales y trazabilidad RF/RNF/CA. `src/db/urna_cierre.sql` probado en PostgreSQL 16 con inserciones simultáneas.
+`tools/validar_contratos.py`: schemas, ejemplos, OpenAPI sin `TODO`, hash, totales y trazabilidad RF/RNF/CA. `src/backend/db/urna_cierre.sql` probado en PostgreSQL 16 con inserciones simultáneas.
 
 ## No verificado
 No hay código de servicios; ninguna integración se ha ejecutado. No se probó la firma ciega entre navegador y Python ni se midió el OCR.

@@ -2,17 +2,20 @@
 
 Simulación académica de voto electrónico para Ecuador. **No es un sistema oficial y solo usa datos ficticios.**
 
-**Estado:** base de contratos en borrador, para revisión del equipo. Todavía no hay código de los servicios, `docker-compose.yml` ni `src/db/init.sql`.
+**Estado:** base de contratos en borrador, para revisión del equipo. Todavía no hay código de los servicios, `docker-compose.yml` ni `src/backend/db/init.sql`.
 
 ## Estructura
-| Carpeta | Para quién | Contenido |
-|---|---|---|
-| `docs/` | El equipo | Guía, instrucciones, flujo de revisión, historial |
-| `specs/` | Agentes de IA y desarrolladores | Contratos y especificaciones: se cambia primero aquí |
-| `src/` | Implementación | Servicios, frontend, paquetes, base de datos y semillas |
-| `tools/` | Automatización | Validador de contratos |
+```
+docs/     Equipo: guía maestra, carpeta y zip de cada integrante, revisión
+specs/    Fuente de verdad (SDD): contexto, requisitos, contratos, arquitectura
+odd/      Seguimiento de implementación y refactor (ODD)
+src/      Código: backend/ (services, packages, db, seeds) y frontend/
+tools/    Validador de contratos y empaquetador
+AGENTS.md Reglas para agentes de IA
+```
 
-`AGENTS.md` dice a los agentes de IA qué leer y qué no tocar.
+## Cómo trabajamos
+**SDD** para las primeras fases y para todo cambio de comportamiento, contrato o documentación. **ODD** para implementar y refactorizar, con la ceremonia que pida el tamaño y el riesgo del cambio.
 
 ## Equipo
 | Persona | Servicio | Ficha |
@@ -28,7 +31,7 @@ Simulación académica de voto electrónico para Ecuador. **No es un sistema ofi
 | 8 | Coordinación e integración | [ficha](specs/servicios/coordinacion.md) |
 
 ## Para empezar
-1. Lee [`docs/INSTRUCCIONES_EQUIPO.md`](docs/INSTRUCCIONES_EQUIPO.md), [`specs/sistema/RESPONSABILIDADES.md`](specs/sistema/RESPONSABILIDADES.md) y tu ficha.
+1. Lee [`specs/CONTEXTO.md`](specs/CONTEXTO.md), tu carpeta en [`docs/equipo/`](docs/equipo/README.md), [`docs/INSTRUCCIONES_EQUIPO.md`](docs/INSTRUCCIONES_EQUIPO.md), [`specs/sistema/RESPONSABILIDADES.md`](specs/sistema/RESPONSABILIDADES.md) y tu ficha.
 2. Instala el validador (Python 3.11 o superior):
 ```bash
 git clone https://github.com/leodan-zhunaula/voto-electronico.git

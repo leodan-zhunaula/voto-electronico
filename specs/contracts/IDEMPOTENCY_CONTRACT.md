@@ -22,7 +22,7 @@
 El enunciado exige recuperar sin invalidar la emisión (sec. 6, RF-37). `identity` guarda `SHA-256(mensaje_cegado)` en la habilitación hasta el cierre del sufragio. Si llega el mismo mensaje, vuelve a firmar y obtiene la misma firma; otro mensaje responde `409`. El mensaje cegado es aleatorio y no permite enlazar con el token canjeado. Es una excepción a la regla de la v1.6 que prohíbe guardar datos cegados. Si la cabina pierde el token o el factor de cegado, no se emite otra: se registra un incidente.
 
 ## Sufragio (D2, D3)
-Sin `Idempotency-Key`. Referencia SQL: `src/db/urna_schema.sql` y `src/db/urna_cierre.sql`.
+Sin `Idempotency-Key`. Referencia SQL: `src/backend/db/urna_schema.sql` y `src/backend/db/urna_cierre.sql`.
 
 En **una** transacción `READ COMMITTED`:
 1. `LOCK TABLE credenciales_canjeadas, votos IN ROW EXCLUSIVE MODE` (antes de comprobar el cierre; evita que un voto entre después del snapshot).

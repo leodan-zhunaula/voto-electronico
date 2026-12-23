@@ -32,7 +32,7 @@ Ejemplos en `specs/contracts/examples/`: `sufragio-request.json`, `snapshot-jrv0
 ESTADOS.md sección 5.
 
 ## 8. Reglas de negocio
-IDEMPOTENCY_CONTRACT (pasos 1–5); una entrada por papeleta aplicable; ceros incluidos; cierre con `src/db/urna_cierre.sql`.
+IDEMPOTENCY_CONTRACT (pasos 1–5); una entrada por papeleta aplicable; ceros incluidos; cierre con `src/backend/db/urna_cierre.sql`.
 
 ## 9. Roles y permisos
 Columna «Quién» de la tabla y `x-roles` / `x-servicios` en OpenAPI. Ámbito según AUTH_CONTRACT.

@@ -8,3 +8,5 @@
 7. Primero se fusiona el contrato y después la implementación.
 
 Pasos y comandos completos en el [README](../README.md). Dueños de cada archivo: [PROPIEDAD_ARCHIVOS](PROPIEDAD_ARCHIVOS.md).
+
+Esto es SDD. La implementación y el refactor siguen ODD ([`odd/README.md`](../odd/README.md)).

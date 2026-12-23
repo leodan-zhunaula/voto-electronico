@@ -5,14 +5,14 @@ Cambia solo lo tuyo. Si un schema aparece usado por otro servicio, ese dueño re
 ## OpenAPI, fichas y modelos
 | Servicio | Dueño | Archivos |
 |---|---|---|
-| electoral-service | P1 | `specs/contracts/openapi/electoral-service.yaml`, `specs/servicios/electoral-service.md`, `src/services/electoral-service/` |
-| identity-jrv-service | P2 | `specs/contracts/openapi/identity-jrv-service.yaml`, `specs/servicios/identity-jrv-service.md`, `src/services/identity-jrv-service/` |
-| ballot-service | P3 | `specs/contracts/openapi/ballot-service.yaml`, `specs/servicios/ballot-service.md`, `src/services/ballot-service/` |
-| acta-service | P4 | `specs/contracts/openapi/acta-service.yaml`, `specs/servicios/acta-service.md`, `src/services/acta-service/` |
-| ocr-service | P5 | `specs/contracts/openapi/ocr-service.yaml`, `specs/servicios/ocr-service.md`, `src/services/ocr-service/` |
-| reconciliation-service | P6 | `specs/contracts/openapi/reconciliation-service.yaml`, `specs/servicios/reconciliation-service.md`, `src/services/reconciliation-service/` |
-| results-service | P7 | `specs/contracts/openapi/results-service.yaml`, `specs/servicios/results-service.md`, `src/services/results-service/` |
-| assistant-service | P5 (opcional) | `specs/contracts/openapi/assistant-service.yaml`, `specs/servicios/assistant-service.md`, `src/services/assistant-service/` |
+| electoral-service | P1 | `specs/contracts/openapi/electoral-service.yaml`, `specs/servicios/electoral-service.md`, `src/backend/services/electoral-service/` |
+| identity-jrv-service | P2 | `specs/contracts/openapi/identity-jrv-service.yaml`, `specs/servicios/identity-jrv-service.md`, `src/backend/services/identity-jrv-service/` |
+| ballot-service | P3 | `specs/contracts/openapi/ballot-service.yaml`, `specs/servicios/ballot-service.md`, `src/backend/services/ballot-service/` |
+| acta-service | P4 | `specs/contracts/openapi/acta-service.yaml`, `specs/servicios/acta-service.md`, `src/backend/services/acta-service/` |
+| ocr-service | P5 | `specs/contracts/openapi/ocr-service.yaml`, `specs/servicios/ocr-service.md`, `src/backend/services/ocr-service/` |
+| reconciliation-service | P6 | `specs/contracts/openapi/reconciliation-service.yaml`, `specs/servicios/reconciliation-service.md`, `src/backend/services/reconciliation-service/` |
+| results-service | P7 | `specs/contracts/openapi/results-service.yaml`, `specs/servicios/results-service.md`, `src/backend/services/results-service/` |
+| assistant-service | P5 (opcional) | `specs/contracts/openapi/assistant-service.yaml`, `specs/servicios/assistant-service.md`, `src/backend/services/assistant-service/` |
 
 ## Schemas y ejemplos
 | Schema (specs/contracts/schemas/) | Dueño | Lo usan | Ejemplos |
