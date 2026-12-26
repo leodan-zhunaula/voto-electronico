@@ -87,6 +87,8 @@ OBSERVADA → PENDIENTE_VERIFICACION → CONCILIADA; revisión PENDIENTE → RES
 | OBSERVADA | resolver: escala | REVISOR ≠ operador | el documento difiere del conteo | OBSERVADA | ESCALADA; mesa bloqueada; nunca se editan votos | 403, 409 | 409 |
 | PENDIENTE_VERIFICACION | verificacion-firmas | REVISOR ≠ operador | todos los requeridos verificados y páginas completas | CONCILIADA | delegado sin firma no bloquea | 403, 409, 422 | misma clave |
 
+Quien cargó el acta, creó la conciliación o la corrigió no puede revisarla ni aprobarla: `403 AMBITO_NO_AUTORIZADO`, aunque tenga el rol REVISOR. `409` queda para conflictos de estado.
+
 ## 9. Cierre definitivo (P6)
 ABIERTO → DEFINITIVO
 

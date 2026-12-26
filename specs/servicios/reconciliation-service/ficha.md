@@ -28,7 +28,7 @@ Contrato: `specs/servicios/reconciliation-service/openapi.yaml`.
 | GET | `/eventos` | AUDITOR, svc:results-service | — | eventos-lista | v1.6 |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `conciliacion-jrv002-observada.json`, `evento-jrv001.json`, `error-cierre-bloqueado.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `conciliacion-jrv002-observada.json`, `evento-jrv001.json`, `error-cierre-bloqueado.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `cierre-solicitud`, `conciliacion`, `conciliacion-solicitud`, `correccion-solicitud`, `estado-conciliacion`, `evento-jrv-cerrada-definitiva`, `eventos-lista`, `resolucion-extraordinaria-solicitud`, `resolucion-solicitud`, `revisiones-lista`, `verificacion-firmas-solicitud`
@@ -37,7 +37,7 @@ Ejemplos en `specs/contracts/examples/`: `conciliacion-jrv002-observada.json`, `
 ESTADOS.md secciones 8 y 9.
 
 ## 8. Reglas de negocio
-Campo a campo y número/letras (RF-54, 58); revisor distinto del operador; verificación humana de firmas; el presidente solicita el cierre; nunca editar votos.
+Campo a campo y número/letras (RF-54, 58); revisor distinto del operador (quien cargó, concilió o corrigió recibe `403`); verificación humana de firmas; el presidente solicita el cierre; nunca editar votos.
 
 ## 9. Roles y permisos
 Columna «Quién» de la tabla y `x-roles` / `x-servicios` en OpenAPI. Ámbito según AUTH_CONTRACT.
@@ -58,7 +58,7 @@ Solo totales.
 Base propia en PostgreSQL; sin FKs externas.
 
 ## 15. Fallos y resiliencia
-Ante 503 queda pendiente; outbox con backoff.
+Ante 503 queda pendiente; outbox con backoff. Un `409` o `422` de `results` deja el evento `BLOQUEADO` con alerta, sin reintentos (ADR-007).
 
 ## 16. Pruebas de contrato y de aceptación
 CA-06, CA-07, CA-08, CA-09; 409 con cualquier condición pendiente.

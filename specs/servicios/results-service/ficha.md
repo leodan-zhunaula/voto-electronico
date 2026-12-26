@@ -23,7 +23,7 @@ Contrato: `specs/servicios/results-service/openapi.yaml`.
 | GET | `/publico/jrv/{jrv_id}/actas/{acta_id}` | pública | — | archivo | **nueva** |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `resultados-parciales.json`, `resultados-consolidados.json`, `evento-recibido.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `resultados-parciales.json`, `resultados-consolidados.json`, `evento-recibido.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `evento-jrv-cerrada-definitiva`, `evento-recibido`, `publico-jrv`, `publico-procesos`, `resultados-publicos`

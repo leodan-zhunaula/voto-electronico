@@ -19,7 +19,7 @@ Contrato: `specs/servicios/assistant-service/openapi.yaml`.
 | POST | `/asistente/preguntas` | pública | asistente-solicitud | asistente-respuesta | v1.6 |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `error-dependencia.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `error-dependencia.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `asistente-respuesta`, `asistente-solicitud`

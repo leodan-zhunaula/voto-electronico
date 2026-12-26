@@ -39,7 +39,7 @@ Contrato: `specs/servicios/electoral-service/openapi.yaml`.
 | GET | `/procesos/{id}/jrv` | ADMIN_ELECTORAL, svc:identity-jrv-service, svc:reconciliation-service, svc:results-service | — | jrv-aplicables | **nueva** |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `papeletas-jrv001.json`, `jrv-aplicables.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `papeletas-jrv001.json`, `jrv-aplicables.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `alianzas-alta`, `alianzas-item`, `alianzas-lista`, `ambitos-alta`, `ambitos-item`, `ambitos-lista`, `candidatos-alta`, `candidatos-item`, `candidatos-lista`, `circunscripciones-alta`, `circunscripciones-item`, `circunscripciones-lista`, `dignidades-alta`, `dignidades-item`, `dignidades-lista`, `estado-cambio`, `inscripcion`, `inscripcion-alta`, `inscripcion-estado-solicitud`, `inscripciones-lista`, `jrv-alta`, `jrv-aplicables`, `jrv-item`, `jrv-lista`, `mesa-accion-solicitud`, `modalidades-alta`, `modalidades-item`, `modalidades-lista`, `organizaciones-alta`, `organizaciones-item`, `organizaciones-lista`, `papeletas-jrv`, `pregunta`, `pregunta-alta`, `preguntas-lista`, `previsualizacion`, `proceso`, `proceso-alta`, `proceso-dignidades`, `proceso-estado-solicitud`, `proceso-participaciones`, `procesos-lista`, `recintos-alta`, `recintos-item`, `recintos-lista`, `reglas-alta`, `reglas-item`, `reglas-lista`, `territorios-alta`, `territorios-item`, `territorios-lista`, `tipos-dignidad-alta`, `tipos-dignidad-item`, `tipos-dignidad-lista`, `tipos-organizacion-alta`, `tipos-organizacion-item`, `tipos-organizacion-lista`, `tipos-proceso-alta`, `tipos-proceso-item`, `tipos-proceso-lista`

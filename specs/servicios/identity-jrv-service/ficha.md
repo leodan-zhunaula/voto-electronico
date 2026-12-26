@@ -38,7 +38,7 @@ Contrato: `specs/servicios/identity-jrv-service/openapi.yaml`.
 | GET | `/jrv/{jrv_id}/clave-publica` | pública | — | clave-publica-jrv | **nueva** |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `login-response.json`, `jwt-claims-presidente.json`, `habilitacion-response.json`, `cabina-sesion-response.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `login-response.json`, `jwt-claims-presidente.json`, `habilitacion-response.json`, `cabina-sesion-response.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `cabina-sesion-request`, `cabina-sesion-response`, `cierre-sufragio-solicitud`, `clave-publica-jrv`, `constancia`, `coordinador`, `coordinador-alta`, `estadisticas`, `firma-request`, `firma-response`, `habilitacion-request`, `habilitacion-response`, `incidente`, `incidente-alta`, `incidente-resolucion-solicitud`, `incidentes-lista`, `instalacion-solicitud`, `jrv-estado`, `login-request`, `login-response`, `mesa-accion-solicitud`, `miembro`, `miembro-alta`, `miembro-cambio`, `miembros-lista`, `padron-reporte`, `servicio-token-request`, `servicio-token-response`

@@ -9,7 +9,7 @@ Campos de v1.6 (`evento_id`, `tipo`, `secuencia`, `proceso_id`, `jrv_id`, `terri
 ## Publicación
 - El cierre y la fila de `outbox_events` se guardan en la misma transacción.
 - Asignar `secuencia` bajo un bloqueo transaccional (`pg_advisory_xact_lock`) para que no se vea la 18 antes que la 17.
-- Vía normal: `POST /eventos` a `results-service` con token de servicio. Reintentos 1, 2, 4, 8… s hasta un máximo de 60 s, sin descartar (sin cola de fallidos en v1).
+- Vía normal: `POST /eventos` a `results-service` con token de servicio. Reintentos 1, 2, 4, 8… s hasta un máximo de 60 s, sin descartar (sin cola de fallidos en v1). Excepción: `409` o `422` marcan la fila `BLOQUEADO` con alerta y no se reintentan (ADR-007).
 - Recuperación: `GET /eventos?desde=<secuencia>`. Solo esta consulta avanza `sync_state.ultima_secuencia`; puede haber huecos en la numeración.
 
 ## Consumo
