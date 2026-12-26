@@ -58,7 +58,7 @@ Solo totales.
 Base propia en PostgreSQL; sin FKs externas.
 
 ## 15. Fallos y resiliencia
-Ante 503 queda pendiente; outbox con backoff. Un `409` o `422` de `results` deja el evento `BLOQUEADO` con alerta, sin reintentos (ADR-007).
+Ante 503 queda pendiente; outbox con backoff. Un `409` o `422` de `results` deja el evento `BLOQUEADO` con alerta, sin reintentos (ADR-007). `409 VERSION_OBSOLETA` lo deja `DESCARTADO`.
 
 ## 16. Pruebas de contrato y de aceptación
 CA-06, CA-07, CA-08, CA-09; 409 con cualquier condición pendiente.

@@ -107,3 +107,23 @@ def test_t20_botones_nulo_y_blanco():
 @pendiente
 def test_t21_confirmacion_y_salida_limpia():
     raise NotImplementedError
+
+
+@pendiente
+def test_t22_imagenes_de_papeleta():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t23_carga_de_mesas_config():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t24_habilitaciones_sin_orden_de_firma():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t25_version_obsoleta_descartada():
+    raise NotImplementedError

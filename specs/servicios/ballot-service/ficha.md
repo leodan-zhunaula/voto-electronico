@@ -9,7 +9,7 @@ Canje único, urna, escrutinio y snapshot. No conoce electores.
 db-urna: credenciales canjeadas, papeletas, votos, mesas cerradas, configuración de mesa, snapshots. La urna vacía exige cero filas en las tres primeras. Ver `datos.md` en la carpeta del servicio.
 
 ## 3. Consumidores y proveedores
-Consume I3, I4. Provee I6, I7, I9, I12. Ver DEPENDENCY_MATRIX.md.
+Consume I3, I4. Provee I6, I7, I9, I12, I19. Ver DEPENDENCY_MATRIX.md.
 
 ## 4. Endpoints
 Contrato: `specs/servicios/ballot-service/openapi.yaml`.

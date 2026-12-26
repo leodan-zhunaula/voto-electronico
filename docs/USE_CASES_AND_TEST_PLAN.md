@@ -7,6 +7,7 @@
 flowchart LR
   cabina --> identity
   cabina --> ballot
+  cabina --> electoral
   identity <--> ballot
   ballot --> electoral
   acta --> ballot
@@ -17,6 +18,7 @@ flowchart LR
 ```
 
 ## UC-01 Habilitar elector
+- **Antes:** la instalación carga `mesas_config` en ballot (N10); si falla, 503 y la mesa no abre.
 - **Actor:** miembro de JRV. **Ruta:** `POST /jrv/{jrv_id}/habilitaciones`. **Depende de:** base de identity.
 - **Pre:** mesa `ABIERTA`, elector del padrón de esa mesa.
 - **Flujo:** valida rol y ámbito → verifica elector → inserta `UNIQUE(proceso_id, elector_ref)` → entrega código de 180 s.
@@ -27,6 +29,7 @@ flowchart LR
 ## UC-02 Firma ciega y consumo del código
 - **Actor:** cabina. **Rutas:** `POST /cabina/sesiones`, `POST /cabina/firmas`. **Depende de:** electoral (papeletas).
 - **Pre:** código vigente.
+- **Imágenes:** con la sesión válida la cabina carga logotipos y fotos de `electoral` (N9).
 - **Flujo:** sesión (no consume) → cegar token en el navegador → firmar → `expira_en = NULL`, guardar `SHA-256(mensaje_cegado)` → descegar.
 - **Errores:** 400 · 401/403 — (sin JWT) · 404 código inexistente (solo `/sesiones`) · 409 código usado con otro mensaje · 422 regla · 429 · 503 (`/sesiones`).
 - **Post:** `FIRMADA`. El mismo mensaje devuelve la misma firma (N8). Token perdido → incidente, sin reemisión.
@@ -44,6 +47,7 @@ flowchart LR
 ## UC-04 Cerrar sufragio y congelar conteo
 - **Actor:** presidente. **Rutas:** `POST /jrv/{jrv_id}/cierre-sufragio` → `POST /jrv/{jrv_id}/snapshots`.
 - **Pre:** sin códigos vigentes, cabinas vacías confirmadas (N6).
+- **Privacidad:** identity reescribe habilitaciones y no guarda la hora de firma (N11).
 - **Flujo:** identity cierra → ballot bloquea, marca cerrada, reescribe (ADR-010) → cuenta → snapshot `sha256:` sobre JSON canónico.
 - **Errores:** 400 · 401 · 403 · 404 · 409 códigos vigentes o estado · 422 — · 503 ballot caído.
 - **Post:** mesa `SUFRAGIO_CERRADO`; con snapshot, `ESCRUTADA`. Ante 503 se reintenta y salen los mismos snapshots. Credencial firmada sin canje → incidente `DESCUADRE_PARTICIPACION`.
@@ -60,6 +64,7 @@ flowchart LR
 ## UC-06 Cierre definitivo y publicación
 - **Actor:** presidente; servicio reconciliation. **Rutas:** `POST /jrv/{jrv_id}/cierre-definitivo`, `POST /eventos`.
 - **Pre:** todo `CONCILIADA`, documentos y firmas completos, cero incidencias y revisiones.
+- **Versiones:** una anterior a la aplicada no se suma; 409 `VERSION_OBSOLETA` y el outbox la descarta (N12).
 - **Flujo:** verificar dependencias → cierre + outbox → entregar → results suma una vez.
 - **Errores:** 400 · 401 · 403 · 404 — · 409 `CIERRE_BLOQUEADO` o contenido distinto · 422 evento inválido · 503 dependencia caída (no se cierra).
 - **Post:** `CERRADA_DEFINITIVA` → `PUBLICADA`. Reenvío idéntico: 200 `duplicado: true`.
@@ -108,3 +113,7 @@ Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`,
 | T-19 | Constancia con habilitación firmada, sea cual sea el voto | `participo: true` | CA-02 |
 | T-20 | Botones Nulo y Blanco, marcas y Atrás | El estado es excluyente y se conserva al volver | CA-04 |
 | T-21 | Resumen antes de enviar y salida de cabina | Nada se envía sin confirmar; no quedan datos en el navegador | CA-04 |
+| T-22 | Imágenes: sesión válida e inválida; `archivo_id` inexistente | Con código inválido la cabina no las pide; inexistente 404 | CA-04 |
+| T-23 | `urna-vacia` con electoral o identity caídos, y repetido | 503 sin abrir; una sola fila en `mesas_config` | RNF-08 |
+| T-24 | Habilitaciones tras el cierre | Sin hora de firma ni orden de firmas visible | CA-03 |
+| T-25 | Llega una versión anterior a la aplicada | 409 `VERSION_OBSOLETA`, totales intactos, fila `DESCARTADO` | CA-10 |

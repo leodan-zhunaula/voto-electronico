@@ -53,5 +53,5 @@ Las secciones anteriores describen `e33ba0b`.
 | Snapshots inmutables, tablas de papeletas y clave pública | Añadidas en `urna_schema.sql` |
 | Ejemplos con cifras imposibles; asambleístas multiselección | Corregidos; el validador comprueba los límites |
 | Reglas 422, `participo`, outbox 409/422, 503 y 404 sin declarar | Especificado; falta implementarlo en los servicios |
-| Orden de las firmas en `identity` | Solo propuesta (P2) |
+| Orden de las firmas en `identity` | Decidido (N11); falta implementarlo |
 | Operador que intenta revisar o aprobar su acta | Decidido: 403 |

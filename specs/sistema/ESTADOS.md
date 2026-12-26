@@ -27,9 +27,9 @@ CONFIGURADA → INSTALADA → ABIERTA → SUFRAGIO_CERRADO (identity) → ESCRUT
 
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
-| CONFIGURADA | instalacion | PRESIDENTE_JRV | miembros presentes, urna vacía | INSTALADA | acta de instalación en acta-service | 409, 503 | misma clave |
+| CONFIGURADA | instalacion | PRESIDENTE_JRV | miembros presentes, urna vacía, `mesas_config` cargada en ballot | INSTALADA | acta de instalación en acta-service | 409, 503 | misma clave |
 | INSTALADA | apertura | PRESIDENTE_JRV | proceso HABILITADO, calendario, urna vacía | ABIERTA | evidencia de apertura | 409, 503 | misma clave |
-| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO | pide snapshots; incidente si hay descuadre | 409, 503 | reintenta snapshots |
+| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO | pide snapshots; reescribe habilitaciones; incidente si hay descuadre | 409, 503 | reintenta snapshots |
 | SUFRAGIO_CERRADO | snapshots | identity (servicio) | urna cerrada | ESCRUTADA | GET escrutinio disponible | 409, 503 | mismos snapshots |
 | ESCRUTADA | actas, firmas, carga y lectura | miembros JRV | — | CONCILIACION | POST /conciliaciones | — | — |
 | CONCILIACION | diferencia o falta de evidencia | reconciliation | — | EN_REVISION | abre revisión | — | — |

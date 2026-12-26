@@ -4,6 +4,7 @@
 - Sufragio: 422 ante papeletas repetidas, faltantes, ajenas o fuera de `min`/`max`; botones Nulo y Blanco por papeleta.
 - Asambleístas: papeleta aparte `LISTA_CERRADA` de una marca; ejemplos y hashes corregidos. La multiselección se ilustra con CPCCS.
 - `constancia.participo` definido.
+- Decisiones N9 a N14: `GET /archivos/{archivo_id}`, carga de `mesas_config` en `urna-vacia` (503), orden de firmas en identity y `409 VERSION_OBSOLETA`.
 - Revisión o aprobación de la propia acta: 403.
 - `papeletas-jrv`: cada opción añade `numero_lista`, `organizacion`, `logotipo_url` y `candidatos` (RF-21).
 - Eventos: 409 y 422 bloquean el outbox.

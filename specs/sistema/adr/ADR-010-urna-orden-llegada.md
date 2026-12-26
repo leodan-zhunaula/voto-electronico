@@ -78,9 +78,9 @@ Configuración: `src/backend/db/urna_postgresql.conf` (añade `wal_level = minim
 Con los tres primeros ajustes, la prueba del canje duplicado no dejó `hash_token` en el log. Coste: se pierde diagnóstico en `db-urna`.
 
 ## 6. Residuales (declarar en la defensa)
-- Administrador de base con la mesa abierta: ve `xmin` y `ctid`.
+- **Límite aceptado por P8:** un administrador de `db-urna` con la mesa abierta puede correlacionar con `xmin` y `ctid`. Control operativo: nadie entra a la base durante la votación y no se hacen respaldos.
 - WAL: cada `COMMIT` lleva hora. `CHECKPOINT` no garantiza su borrado, y `VACUUM` no lo limpia. Los archivos viejos se desenlazan, no se sobrescriben.
-- `identity` conserva el orden físico de las firmas. Cruzado con el WAL de la urna permite correlacionar. **TODO (P2):** evaluar reescribir `habilitaciones` al cerrar.
+- `identity`: al cerrar el sufragio reescribe `habilitaciones` ordenada por `elector_ref` y nunca guarda la hora de firma. El WAL previo al cierre sigue conservando el rastro.
 - La opción B separa las marcas solo en las tablas reescritas. Con la mesa abierta, `xmin` las agrupa, y el WAL y las copias previas conservan la agrupación.
 - Copias temporales de las tres tablas pueden quedar recuperables en disco tras el cierre.
 - Mesas con muy pocos votantes o resultado unánime.
@@ -90,6 +90,8 @@ Con los tres primeros ajustes, la prueba del canje duplicado no dejó `hash_toke
 2. `ballot`: `hash_token` como clave primaria, permanente. No depende de ninguna retención HTTP.
 
 ## 8. Reglas del sufragio
+`ballot` guarda papeletas y clave pública en `mesas_config` al recibir `urna-vacia` (instalación); si no puede, responde 503 y la mesa no se instala ni abre.
+
 Las reglas por papeleta (`min_selecciones`, `max_selecciones`, `admite_blanco`, `admite_nulo`) vienen de `electoral-service`, congeladas al abrir el proceso.
 
 **Cabina** (clasifica antes de enviar):

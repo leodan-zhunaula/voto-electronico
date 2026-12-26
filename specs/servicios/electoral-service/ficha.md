@@ -9,7 +9,7 @@ Catálogos, procesos, candidaturas, reglas, dignidades, papeletas y congelamient
 Catálogos (14), procesos, dignidades por proceso, participaciones, inscripciones, preguntas, reglas, papeletas, JRV y recintos. Ver `datos.md` en la carpeta del servicio.
 
 ## 3. Consumidores y proveedores
-I1, I2, I3, I8, I15, I17 (proveedor en todas). Ver DEPENDENCY_MATRIX.md.
+I1, I2, I3, I8, I15, I17, I24 (proveedor en todas). Ver DEPENDENCY_MATRIX.md.
 
 ## 4. Endpoints
 Contrato: `specs/servicios/electoral-service/openapi.yaml`.
@@ -21,6 +21,7 @@ Contrato: `specs/servicios/electoral-service/openapi.yaml`.
 | POST | `/candidatos/{id}/fotografia` | ADMIN_ELECTORAL | multipart | candidatos-item | **nueva** |
 | POST | `/procesos` | ADMIN_ELECTORAL | proceso-alta | proceso | v1.6 |
 | GET | `/procesos` | ADMIN_ELECTORAL, AUDITOR, svc:results-service | — | procesos-lista | **nueva** |
+| GET | `/archivos/{archivo_id}` | pública, solo lectura | — | imagen (PNG, JPEG, WebP) | **nueva** |
 | GET | `/procesos/{id}` | ADMIN_ELECTORAL, AUDITOR, svc:identity-jrv-service, svc:results-service, svc:acta-service | — | proceso | **nueva** |
 | PUT | `/procesos/{id}` | ADMIN_ELECTORAL | proceso-alta | proceso | **nueva** |
 | POST | `/procesos/{id}/duplicar` | ADMIN_ELECTORAL | proceso-alta | proceso | **nueva** |

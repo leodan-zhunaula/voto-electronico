@@ -12,13 +12,13 @@
 2. El cuerpo se guarda al cerrar y se reenvía byte a byte (`evento_id` y `emitido_en` no cambian).
 3. `201` y `200 {"duplicado":true}` marcan la fila entregada.
 4. Red, `429` y `5xx`: reintento 1, 2, 4… hasta 60 s, sin descartar.
-5. **Nuevo:** `409` y `422` dejan la fila en `BLOQUEADO` con alerta; reintentar no los arregla. `401` renueva el token de servicio y reintenta.
+5. **Nuevo:** `409` y `422` dejan la fila en `BLOQUEADO` con alerta; reintentar no los arregla. Excepción: `409 VERSION_OBSOLETA` la marca `DESCARTADO`, sin reintento ni alerta. `401` renueva el token de servicio y reintenta.
 
 ### Consumo (results-service)
 - Clave `(proceso_id, jrv_id, version)`.
 - **Nuevo:** `payload_hash` = SHA-256 del JSON canónico (RFC 8785) del cuerpo completo.
 - Inserción y suma en la misma transacción; la restricción `UNIQUE` resuelve dos entregas simultáneas.
-- `version = n+1` reemplaza. **TODO (P6, P7):** qué responder si llega una versión anterior a la ya aplicada; propuesta: `409`.
+- `version = n+1` reemplaza. Una versión menor que la ya aplicada no se aplica: `409 VERSION_OBSOLETA`.
 
 ### Idempotency-Key fuera de la urna
 | Aspecto | Regla |

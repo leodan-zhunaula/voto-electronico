@@ -1429,7 +1429,7 @@ paths:
                       etiqueta: Lista A
                       numero_lista: '1'
                       organizacion: Movimiento Ficticio A
-                      logotipo_url: null
+                      logotipo_url: /archivos/arc_logo_a
                       candidatos:
                       - cargo: PRESIDENTE
                         nombres: Persona Ficticia A1
@@ -1441,7 +1441,7 @@ paths:
                       etiqueta: Lista B
                       numero_lista: '2'
                       organizacion: Movimiento Ficticio B
-                      logotipo_url: null
+                      logotipo_url: /archivos/arc_logo_b
                       candidatos:
                       - cargo: PRESIDENTE
                         nombres: Persona Ficticia B1
@@ -1464,7 +1464,7 @@ paths:
                       etiqueta: Lista A
                       numero_lista: '1'
                       organizacion: Movimiento Ficticio A
-                      logotipo_url: null
+                      logotipo_url: /archivos/arc_logo_a
                       candidatos:
                       - cargo: ASAMBLEISTA
                         nombres: Persona Ficticia A3
@@ -1476,7 +1476,7 @@ paths:
                       etiqueta: Lista B
                       numero_lista: '2'
                       organizacion: Movimiento Ficticio B
-                      logotipo_url: null
+                      logotipo_url: /archivos/arc_logo_b
                       candidatos:
                       - cargo: ASAMBLEISTA
                         nombres: Persona Ficticia B3

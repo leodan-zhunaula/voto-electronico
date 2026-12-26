@@ -6,6 +6,48 @@ info:
 servers:
 - url: /api/v1
 paths:
+  /archivos/{archivo_id}:
+    get:
+      operationId: get_archivos_archivo_id
+      summary: Logotipos y fotos publicas de papeletas. Solo lectura; sin Authorization.
+      x-estado: PROPUESTA_NUEVA
+      security: []
+      x-roles: []
+      x-servicios: []
+      parameters:
+      - name: archivo_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Imagen. Inmutable; admite cache.
+          content:
+            image/png:
+              schema:
+                type: string
+                format: binary
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+            image/webp:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: No existe
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '503':
+          description: Servicio no disponible
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
   /tipos-organizacion:
     get:
       operationId: get_tipos_organizacion
@@ -6911,7 +6953,7 @@ paths:
                     etiqueta: Lista A
                     numero_lista: '1'
                     organizacion: Movimiento Ficticio A
-                    logotipo_url: null
+                    logotipo_url: /archivos/arc_logo_a
                     candidatos:
                     - cargo: PRESIDENTE
                       nombres: Persona Ficticia A1
@@ -6923,7 +6965,7 @@ paths:
                     etiqueta: Lista B
                     numero_lista: '2'
                     organizacion: Movimiento Ficticio B
-                    logotipo_url: null
+                    logotipo_url: /archivos/arc_logo_b
                     candidatos:
                     - cargo: PRESIDENTE
                       nombres: Persona Ficticia B1
@@ -6946,7 +6988,7 @@ paths:
                     etiqueta: Lista A
                     numero_lista: '1'
                     organizacion: Movimiento Ficticio A
-                    logotipo_url: null
+                    logotipo_url: /archivos/arc_logo_a
                     candidatos:
                     - cargo: ASAMBLEISTA
                       nombres: Persona Ficticia A3
@@ -6958,7 +7000,7 @@ paths:
                     etiqueta: Lista B
                     numero_lista: '2'
                     organizacion: Movimiento Ficticio B
-                    logotipo_url: null
+                    logotipo_url: /archivos/arc_logo_b
                     candidatos:
                     - cargo: ASAMBLEISTA
                       nombres: Persona Ficticia B3

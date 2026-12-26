@@ -89,7 +89,7 @@ paths:
   /jrv/{jrv_id}/urna-vacia:
     get:
       operationId: get_jrv_jrv_id_urna_vacia
-      summary: Solo un booleano, para instalacion y apertura.
+      summary: Booleano para instalacion y apertura. Carga mesas_config; 503 si no puede.
       x-estado: PROPUESTA_NUEVA
       security:
       - bearerAuth: []
@@ -144,6 +144,12 @@ paths:
                 $ref: ../../contracts/schemas/error.schema.json
         '500':
           description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '503':
+          description: No pudo obtener papeletas o clave publica
           content:
             application/json:
               schema:

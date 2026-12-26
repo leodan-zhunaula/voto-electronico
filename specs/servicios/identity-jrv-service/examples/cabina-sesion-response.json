@@ -30,7 +30,7 @@
             "etiqueta": "Lista A",
             "numero_lista": "1",
             "organizacion": "Movimiento Ficticio A",
-            "logotipo_url": null,
+            "logotipo_url": "/archivos/arc_logo_a",
             "candidatos": [
               {
                 "cargo": "PRESIDENTE",
@@ -49,7 +49,7 @@
             "etiqueta": "Lista B",
             "numero_lista": "2",
             "organizacion": "Movimiento Ficticio B",
-            "logotipo_url": null,
+            "logotipo_url": "/archivos/arc_logo_b",
             "candidatos": [
               {
                 "cargo": "PRESIDENTE",
@@ -82,7 +82,7 @@
             "etiqueta": "Lista A",
             "numero_lista": "1",
             "organizacion": "Movimiento Ficticio A",
-            "logotipo_url": null,
+            "logotipo_url": "/archivos/arc_logo_a",
             "candidatos": [
               {
                 "cargo": "ASAMBLEISTA",
@@ -101,7 +101,7 @@
             "etiqueta": "Lista B",
             "numero_lista": "2",
             "organizacion": "Movimiento Ficticio B",
-            "logotipo_url": null,
+            "logotipo_url": "/archivos/arc_logo_b",
             "candidatos": [
               {
                 "cargo": "ASAMBLEISTA",

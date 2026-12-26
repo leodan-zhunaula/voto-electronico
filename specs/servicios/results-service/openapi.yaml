@@ -117,7 +117,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: Conflicto de estado o duplicado
+          description: 'Misma version con otro contenido, o VERSION_OBSOLETA'
           content:
             application/json:
               schema:

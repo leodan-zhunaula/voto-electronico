@@ -31,3 +31,13 @@ N1 (arriba) y N2 a N8. Cambios posteriores, por PR y ADR.
 | N6 | Cierre de sufragio exige confirmar cabinas vacías | P2, P3 |
 | N7 | Formato de papeletas por mesa, con territorio y dignidad | P1, P3, P4, P7 |
 | N8 | Guardar `SHA-256(mensaje_cegado)` hasta el cierre para recuperar una respuesta perdida | P2, P3 |
+
+## Aprobadas por Persona 8 (2026-12-26)
+| ID | Decisión | Revisan al implementar |
+|---|---|---|
+| N9 | Imágenes de papeletas: `GET /archivos/{archivo_id}` en electoral, público y de solo lectura | P1, P2 |
+| N10 | `ballot` carga `mesas_config` al recibir `urna-vacia` | P2, P3 |
+| N11 | `identity` reescribe habilitaciones al cerrar y no guarda la hora de firma | P2 |
+| N12 | Una versión antigua de evento no se aplica y se descarta | P6, P7 |
+| N13 | Modalidad `LISTA_CERRADA` y datos de presentación de la papeleta | P1 |
+| N14 | Correlación por un administrador de la urna con la mesa abierta: límite declarado | P3 |

@@ -43,6 +43,8 @@ Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/exampl
 ## 6. Schemas
 `cabina-sesion-request`, `cabina-sesion-response`, `cierre-sufragio-solicitud`, `clave-publica-jrv`, `constancia`, `coordinador`, `coordinador-alta`, `estadisticas`, `firma-request`, `firma-response`, `habilitacion-request`, `habilitacion-response`, `incidente`, `incidente-alta`, `incidente-resolucion-solicitud`, `incidentes-lista`, `instalacion-solicitud`, `jrv-estado`, `login-request`, `login-response`, `mesa-accion-solicitud`, `miembro`, `miembro-alta`, `miembro-cambio`, `miembros-lista`, `padron-reporte`, `servicio-token-request`, `servicio-token-response`
 
+Al cerrar el sufragio se reescribe `habilitaciones` y nunca se guarda la hora de firma (ADR-010, ver `datos.md`).
+
 ## 7. Estados y transiciones
 ESTADOS.md secciones 3 y 4.
 
