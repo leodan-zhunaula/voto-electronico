@@ -7,6 +7,3 @@ Responsable: Persona N · Riesgo: normal o alto · Especificación: `specs/...` 
 
 ## Tasks
 - [ ] T1. <tarea> · S1 · commit: -
-
-## Log
-- L1. <pedido original, textual>

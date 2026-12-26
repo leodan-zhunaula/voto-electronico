@@ -19,8 +19,8 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 
 ## 2026-12-26 · Aportes y bitácora · PR #2
 - Quién: Persona 8 y Claude · Fase: SDD
-- Hecho: reglas de aportes en `AGENTS.md`; esta bitácora.
-- Decidido (P8): PR abiertos a todos, aprueba P8, registro obligatorio en un solo archivo.
+- Hecho: reglas de aportes y destino de cada registro en `AGENTS.md`; esta bitácora; sin auditoría antigua ni tablas repetidas.
+- Decidido (P8): PR abiertos a todos, aprueba P8, una bitácora y ningún archivo de registro aparte.
 - Probado: validador; `pytest tests`, 356 aprobadas y 36 omitidas.
 - Pendiente: el CI solo ejecuta el validador ([M-01](MEJORAS.md)).
 

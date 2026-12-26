@@ -14,4 +14,4 @@ Referencia: [ODD en Gentle-AI](https://github.com/Gentleman-Programming/gentle-a
 El número de archivos no decide el tamaño.
 
 ## Archivo de seguimiento
-Uno por funcionalidad: `odd/tasks/<servicio>-<tema>.md`, copiado de [`tasks/_plantilla.md`](tasks/_plantilla.md). Se actualiza mientras se trabaja para poder retomar. Una casilla marcada necesita evidencia. No reemplaza a `specs/`: la enlaza.
+Uno por funcionalidad: `odd/tasks/<servicio>-<tema>.md`, copiado de [`tasks/_plantilla.md`](tasks/_plantilla.md). Se actualiza mientras se trabaja para poder retomar. Una casilla marcada necesita evidencia. No reemplaza a `specs/`: la enlaza. Es un plan de tareas, no un registro: lo hecho y decidido va en [`docs/BITACORA.md`](../docs/BITACORA.md).

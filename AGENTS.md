@@ -27,6 +27,18 @@ Para explicar, investigar o revisar no cambies archivos. Si no sabes en qué fas
 ## Registro obligatorio para agentes
 Todo trabajo que cambie archivos añade su entrada en `docs/BITACORA.md`, en el mismo PR y con el formato que está al inicio del archivo (6 líneas como máximo). No crees otros archivos para registrar trabajos. Los ADR, `CONTRACT_CHANGELOG.md` y `odd/tasks/` se enlazan, no se copian.
 
+### Dónde se guarda cada cosa
+No crees archivos de registro nuevos.
+
+| Qué | Dónde |
+|---|---|
+| Qué se hizo, se probó y falta | `docs/BITACORA.md` |
+| Cambios de contrato | `docs/CONTRACT_CHANGELOG.md` |
+| Decisiones aprobadas | `specs/sistema/CONTRACT_DECISIONS.md` |
+| El porqué de una decisión de arquitectura o privacidad | ADR en `specs/sistema/adr/` |
+| Bugs, posibles fallos y decisiones sin contemplar | `docs/MEJORAS.md` |
+| Plan de un cambio sustancial (fase 2) | `odd/tasks/` |
+
 ## Qué leer antes de tocar un servicio
 1. `specs/CONTEXTO.md` y los RF, RNF y CA del servicio en `specs/REQUISITOS.md`
 2. Su carpeta `specs/servicios/<servicio>/`: `README.md`, `ficha.md`, `openapi.yaml`, `schemas/`, `examples/`, `datos.md`
