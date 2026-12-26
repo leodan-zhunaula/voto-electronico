@@ -46,7 +46,8 @@ BEGIN
             clock_timestamp() + make_interval(secs => p_segundos), NULL)
     ON CONFLICT (proceso_id, elector_ref) DO UPDATE
        SET estado = 'EMITIDA', codigo_hash = excluded.codigo_hash, expira_en = excluded.expira_en
-     WHERE h.jrv_id = excluded.jrv_id AND h.estado <> 'FIRMADA' AND h.expira_en <= clock_timestamp();
+     WHERE h.jrv_id = excluded.jrv_id AND h.estado <> 'FIRMADA'
+       AND (h.estado = 'VENCIDA' OR h.expira_en IS NULL OR h.expira_en <= clock_timestamp());
   GET DIAGNOSTICS filas = ROW_COUNT;
   RETURN CASE WHEN filas = 1 THEN 'EMITIDA' ELSE 'YA_HABILITADO' END;
 EXCEPTION WHEN unique_violation THEN
@@ -59,6 +60,7 @@ CREATE FUNCTION reclamar_firma(p_proceso UUID, p_jrv VARCHAR, p_codigo CHAR(64),
 RETURNS TEXT LANGUAGE plpgsql AS $$
 DECLARE mesa jrv_estado; h habilitaciones;
 BEGIN
+  IF p_codigo IS NULL OR p_mensaje IS NULL THEN RETURN 'NO_VIGENTE'; END IF;
   SELECT * INTO mesa FROM jrv_estado WHERE proceso_id = p_proceso AND jrv_id = p_jrv FOR SHARE;
   IF mesa.estado IS DISTINCT FROM 'ABIERTA' THEN RETURN 'MESA_CERRADA'; END IF;
   LOCK TABLE habilitaciones IN ROW EXCLUSIVE MODE;
@@ -69,7 +71,11 @@ BEGIN
   IF h.estado = 'FIRMADA' THEN
     RETURN CASE WHEN h.hash_mensaje = p_mensaje THEN 'REPETIDA' ELSE 'OTRO_MENSAJE' END;
   END IF;
-  IF mesa.cierre_en_curso OR h.expira_en <= clock_timestamp() THEN RETURN 'NO_VIGENTE'; END IF;
+  -- Primera firma: solo EMITIDA, con plazo y sin vencer. Un NULL nunca autoriza.
+  IF mesa.cierre_en_curso OR h.estado <> 'EMITIDA' OR h.expira_en IS NULL
+     OR h.expira_en <= clock_timestamp() THEN
+    RETURN 'NO_VIGENTE';
+  END IF;
   UPDATE habilitaciones SET estado = 'FIRMADA', expira_en = NULL, hash_mensaje = p_mensaje
     WHERE habilitacion_id = h.habilitacion_id;
   RETURN 'FIRMAR';

@@ -150,3 +150,63 @@ def test_cierre_en_curso_no_admite_primera_firma(db):
     with psycopg.connect(db) as c:
         c.execute("UPDATE jrv_estado SET cierre_en_curso = true WHERE jrv_id = %s", (A,))
     assert firmar(db, h("a"), h("1")) == "NO_VIGENTE"
+
+
+def forzar(dsn, asignacion):
+    with psycopg.connect(dsn) as c:
+        c.execute(f"UPDATE habilitaciones SET {asignacion}")
+
+
+@pytest.mark.parametrize("asignacion", [
+    "estado = 'VENCIDA'",                                  # estado no emitido con plazo futuro
+    "estado = 'VENCIDA', expira_en = NULL",
+    "expira_en = NULL",                                    # EMITIDA sin plazo
+    "expira_en = clock_timestamp() - interval '1 second'",
+])
+def test_primera_firma_rechaza_estado_invalido_o_vencido(db, asignacion):
+    habilitar(db, "E1", h("a"))
+    forzar(db, asignacion)
+    assert firmar(db, h("a"), h("1")) == "NO_VIGENTE"
+    with psycopg.connect(db) as c:
+        assert c.execute("SELECT hash_mensaje FROM habilitaciones").fetchone() == (None,)
+
+
+def test_primera_firma_rechaza_mensaje_nulo(db):
+    habilitar(db, "E1", h("a"))
+    assert firmar(db, h("a"), None) == "NO_VIGENTE"
+    assert firmar(db, h("a"), h("1")) == "FIRMAR"
+
+
+@pytest.mark.parametrize("asignacion", ["estado = 'VENCIDA'", "expira_en = NULL"])
+def test_firma_en_espera_ve_el_estado_confirmado(db, asignacion):
+    habilitar(db, "E1", h("a"))
+    with psycopg.connect(db) as c:
+        with c.transaction():
+            c.execute(f"UPDATE habilitaciones SET {asignacion}")
+            hilo = Hilo(firmar, db, h("a"), h("1"))
+            esperar_bloqueo(db, hilo)
+    assert hilo.resultado() == "NO_VIGENTE"
+
+
+def test_codigo_que_vence_mientras_espera_no_firma(db):
+    habilitar(db, "E1", h("a"), segundos=2)
+    with psycopg.connect(db) as c:
+        with c.transaction():
+            c.execute("SELECT 1 FROM habilitaciones FOR UPDATE")
+            hilo = Hilo(firmar, db, h("a"), h("1"))
+            esperar_bloqueo(db, hilo)
+            c.execute("SELECT pg_sleep(2.5)")
+    assert hilo.resultado() == "NO_VIGENTE"
+
+
+def test_regeneracion_en_vuelo_invalida_el_codigo_anterior(db):
+    habilitar(db, "E1", h("a"), segundos=0)
+    args = ("habilitar", P, A, "E1", uuid.uuid4(), h("b"), 180)
+    assert a_la_vez(db, args, ("reclamar_firma", P, A, h("a"), h("1"))) == ("EMITIDA", "NO_VIGENTE")
+    assert firmar(db, h("b"), h("1")) == "FIRMAR"
+
+
+def test_vencida_sin_plazo_se_puede_regenerar(db):
+    habilitar(db, "E1", h("a"))
+    forzar(db, "estado = 'VENCIDA', expira_en = NULL")
+    assert habilitar(db, "E1", h("b")) == "EMITIDA"
