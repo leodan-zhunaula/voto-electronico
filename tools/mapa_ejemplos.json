@@ -11,6 +11,7 @@
  "error-urna-firma-invalida.json": "error",
  "error-no-autorizado.json": "error",
  "error-dependencia.json": "error",
+ "papeletas-cpccs-jrv101.json": "papeletas-jrv",
  "papeletas-jrv001.json": "papeletas-jrv",
  "papeletas-consulta.json": "papeletas-jrv",
  "papeletas-seccional-guayas.json": "papeletas-jrv",

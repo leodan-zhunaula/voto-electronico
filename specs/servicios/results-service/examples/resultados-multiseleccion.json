@@ -1,11 +1,11 @@
 {
-  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
+  "proceso_id": "7a1d4c52-9e6b-4f0a-8b3c-2d4e6f801a2b",
   "papeleta_id": "pap_cpccs_mujeres",
   "etiqueta": "SIMULACION - RESULTADOS PARCIALES NO OFICIALES",
   "filtro": {},
   "jrv_publicadas": [
-    "JRV-001",
-    "JRV-002"
+    "JRV-101",
+    "JRV-102"
   ],
   "avance": {
     "jrv_aplicables": 2,

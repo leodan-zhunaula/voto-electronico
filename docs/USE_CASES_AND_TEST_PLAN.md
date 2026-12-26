@@ -105,7 +105,7 @@ Orden: contrato (ya ejecutable) → urna → integración por caso.
 `min` y `max` cuentan para un voto `VALIDO`; las cuatro admiten blanco y nulo. En una elección real se añaden prefectura y concejales o juntas según el territorio. Presidencia y asambleístas pertenecen a las generales, en papeletas separadas. El número de papeletas es configurable: nada en el código debe asumir cuatro.
 
 ## Escenario: elecciones generales (datos ficticios)
-Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`, máx. 1) son papeletas separadas. Es el que usan los ejemplos de los contratos; `resultados-multiseleccion.json` ilustra aparte el CPCCS.
+Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`, máx. 1) son papeletas separadas. Es el que usan los ejemplos de los contratos; `resultados-multiseleccion.json` ilustra el CPCCS en un proceso distinto (`7a1d4c52-…`, mesas `JRV-101` y `JRV-102`), con su configuración en `papeletas-cpccs-jrv101.json`.
 
 | ID | Prueba | Esperado | CA |
 |---|---|---|---|
