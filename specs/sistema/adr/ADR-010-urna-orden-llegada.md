@@ -16,7 +16,7 @@ Se mantiene D3. `CLUSTER` conserva `xmin` (comprobado en PostgreSQL 16), así qu
 Misma idea (reescribir las tres tablas de la opción B en una transacción), pero conserva permisos, dueño y nombres de índices. Probado en PostgreSQL 16: dos cierres seguidos, un voto concurrente de otra mesa aceptado y permisos intactos.
 
 ```sql
-BEGIN;
+BEGIN ISOLATION LEVEL READ COMMITTED;
 LOCK TABLE credenciales_canjeadas, papeletas, votos IN ACCESS EXCLUSIVE MODE;
 INSERT INTO jrv_cerradas (proceso_id, jrv_id) VALUES (:'proceso_id', :'jrv_id') ON CONFLICT DO NOTHING;
 
@@ -33,6 +33,7 @@ INSERT INTO votos SELECT * FROM tmp_votos ORDER BY id;
 COMMIT;
 ```
 - Quien ejecuta el cierre necesita `TRUNCATE`; el camino de voto no debe usar ese rol.
+- El `COMMIT` de este bloque es el cierre efectivo de la mesa; la coordinación con `identity` está en ADR-011.
 - Las transacciones deben ser `READ COMMITTED`: `TRUNCATE` no es seguro para lecturas con snapshot anterior.
 - El snapshot se calcula después, con la mesa ya marcada como cerrada; repetir da el mismo hash.
 

@@ -1,4 +1,7 @@
 # Changelog
+## 1.0.0-draft.4 · 2026-12-26 (correcciones de la revisión del PR #1)
+- Cierre del sufragio: el efectivo es el commit en `ballot`; `identity` declara `SUFRAGIO_CERRADO` después (ADR-011, **pendiente de aprobación**). Los `5xx` no se guardan por `Idempotency-Key`.
+
 ## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
 - Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).
 - Sufragio: 422 ante papeletas repetidas, faltantes, ajenas o fuera de `min`/`max`; botones Nulo y Blanco por papeleta.

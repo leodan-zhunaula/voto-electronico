@@ -29,7 +29,7 @@ CONFIGURADA → INSTALADA → ABIERTA → SUFRAGIO_CERRADO (identity) → ESCRUT
 |---|---|---|---|---|---|---|---|
 | CONFIGURADA | instalacion | PRESIDENTE_JRV | miembros presentes, urna vacía, `mesas_config` cargada en ballot | INSTALADA | acta de instalación en acta-service | 409, 503 | misma clave |
 | INSTALADA | apertura | PRESIDENTE_JRV | proceso HABILITADO, calendario, urna vacía | ABIERTA | evidencia de apertura | 409, 503 | misma clave |
-| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO | pide snapshots; reescribe habilitaciones; incidente si hay descuadre | 409, 503 | reintenta snapshots |
+| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO, solo cuando ballot confirma (ADR-011, propuesto) | cierre en curso, snapshots, reescribe habilitaciones; incidente si hay descuadre | 409, 503 | repite hasta que ballot confirme |
 | SUFRAGIO_CERRADO | snapshots | identity (servicio) | urna cerrada | ESCRUTADA | GET escrutinio disponible | 409, 503 | mismos snapshots |
 | ESCRUTADA | actas, firmas, carga y lectura | miembros JRV | — | CONCILIACION | POST /conciliaciones | — | — |
 | CONCILIACION | diferencia o falta de evidencia | reconciliation | — | EN_REVISION | abre revisión | — | — |
@@ -42,7 +42,7 @@ EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
 
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
-| — | habilitaciones | miembro JRV | mesa ABIERTA, elector elegible | EMITIDA | código de 180 s | 409 | UNIQUE |
+| — | habilitaciones | miembro JRV | mesa ABIERTA sin cierre en curso, elector elegible | EMITIDA | código de 180 s | 409 | UNIQUE |
 | EMITIDA | cabina/firmas | cabina | código vigente | FIRMADA | expira_en = NULL; hash del mensaje hasta el cierre | 409, 422, 429 | mismo mensaje: misma firma (N8) |
 | EMITIDA | expira | tiempo | sin firma | VENCIDA | — | — | — |
 | VENCIDA | habilitaciones | miembro JRV | sin firma | EMITIDA | nuevo código, misma fila | 409 | — |
@@ -52,7 +52,7 @@ EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
 
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
-| — | urna/sufragios | cabina | firma válida, mesa abierta, reglas | ACEPTADO | credencial y votos; sin evento | 403, 409, 422 | 200 si idéntico |
+| — | urna/sufragios | cabina | firma válida, sin `jrv_cerradas`, reglas | ACEPTADO | credencial y votos; sin evento | 403, 409, 422 | 200 si idéntico |
 
 ## 6. Acta (P4)
 GENERADA → CARGADA; cualquiera → ANULADA

@@ -5,6 +5,7 @@
 ## General
 - `Idempotency-Key` (UUID). Misma clave y payload: misma respuesta sin repetir efectos. Payload distinto: `409`. Petición simultánea en curso: `409`.
 - Ámbito `(servicio, ruta, actor, clave)`; retención 24 h; tabla `idempotency_keys` en cada base que la use.
+- Un `5xx` no queda guardado como respuesta: la reserva se libera y repetir vuelve a ejecutar.
 - La unicidad de dominio (restricciones `UNIQUE`) es la garantía; la clave HTTP solo cubre reintentos.
 
 ## Excepciones
@@ -30,6 +31,8 @@ En **una** transacción `READ COMMITTED`:
 3. `hash_token = SHA-256(token en bytes)`; `huella = HMAC-SHA256(key=token, msg=JSON canónico de papeletas ordenadas por papeleta_id, con selecciones ordenadas)`.
 4. Mesa abierta: token nuevo → insertar la credencial, una fila en `papeletas` por papeleta y una en `votos` por marca válida, `201`. Mismo token y huella → `200`. Huella distinta → `409 CREDENCIAL_CANJEADA`.
 5. Mesa cerrada: token ya canjeado → `200` sin comparar contenido; token desconocido → `409 SUFRAGIO_CERRADO`.
+
+El cierre efectivo de la mesa es el `COMMIT` que inserta `jrv_cerradas` (ADR-011, propuesto). `identity` no la declara cerrada antes.
 
 Dos envíos simultáneos del mismo token: el segundo choca con la clave primaria, revierte y repite desde el paso 1.
 

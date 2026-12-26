@@ -1,0 +1,34 @@
+# ADR-011: Coordinación del cierre del sufragio
+
+- **Estado:** `DRAFT`. Cambia el orden entre `identity` y `ballot` (límite entre servicios): pendiente de aprobación de P8, con revisión de P2, P3 y revisión independiente.
+- **Relacionado:** ADR-001, ADR-010, I7, RF-39.
+
+## Problema
+`identity` podía marcar `SUFRAGIO_CERRADO` y pedir después los snapshots. Si esa llamada fallaba, `ballot` seguía aceptando votos de una mesa que se mostraba cerrada.
+
+## Decisión propuesta
+**El cierre efectivo es el `COMMIT` en `ballot` que inserta `jrv_cerradas`** (`urna_cierre.sql`). Antes de él un voto válido entra; después, un token nuevo recibe `409 SUFRAGIO_CERRADO`. `identity` solo refleja ese hecho.
+
+`POST /jrv/{jrv_id}/cierre-sufragio`:
+1. **Transacción 1 (identity):** bloquea la fila de `jrv_estado` (`FOR UPDATE`), comprueba mesa `ABIERTA`, cabinas vacías y sin códigos vigentes, marca `cierre_en_curso = true` y confirma. La mesa sigue `ABIERTA`. Desde aquí no hay habilitaciones ni firmas nuevas: ambas leen la fila con `FOR SHARE` en su propia transacción y responden 409.
+2. **Sin transacción abierta:** llama a `POST /jrv/{jrv_id}/snapshots`.
+3. **ballot:** ejecuta el cierre (commit) y después calcula los snapshots que falten.
+4. **Transacción 2 (identity):** solo con `200` o `201` pasa a `SUFRAGIO_CERRADO`, reescribe habilitaciones (N11) y responde. El descuadre se consulta con `conteo-control`.
+
+`cierre_en_curso` es un dato interno: no añade estados a los de la sección 11 y no se deshace.
+
+## Recuperación
+| Fallo | Estado | Qué hacer |
+|---|---|---|
+| identity cae antes de la transacción 1 | Nada cambió | Repetir |
+| Cae tras la transacción 1 o ballot no responde | `ABIERTA` con cierre en curso; ballot puede o no haber cerrado | Responder 503 y repetir |
+| ballot cae durante el cierre | La transacción se revierte entera: mesa abierta | Repetir |
+| ballot cierra y cae antes de los snapshots | Cerrada, sin snapshots | Repetir: calcula los que faltan |
+| Se pierde la respuesta o identity cae antes de la transacción 2 | Cerrada en ballot | Repetir: `200` con los mismos snapshots |
+
+- Un `503` no se guarda como respuesta de la `Idempotency-Key`: repetir con la misma clave vuelve a ejecutar.
+- Dos cierres simultáneos: el `LOCK` los ordena; el `UNIQUE` de `snapshots` evita duplicados y el segundo devuelve los existentes.
+
+## Consecuencias
+- Mientras `ballot` no confirme, la mesa no puede declararse cerrada ni reabrir habilitaciones.
+- Un voto que llegue con el cierre en curso y antes del commit es válido: la credencial se firmó antes.

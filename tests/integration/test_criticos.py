@@ -127,3 +127,18 @@ def test_t24_habilitaciones_sin_orden_de_firma():
 @pendiente
 def test_t25_version_obsoleta_descartada():
     raise NotImplementedError
+
+
+@pendiente
+def test_t26_identity_cae_tras_confirmar_ballot():
+    """Repetir deja SUFRAGIO_CERRADO y no entran votos nuevos. CA-05"""
+
+
+@pendiente
+def test_t27_ballot_caido_al_cerrar():
+    """503, sigue ABIERTA y sin habilitaciones ni firmas. RNF-08"""
+
+
+@pendiente
+def test_t28_habilitacion_concurrente_con_cierre():
+    """Entra antes o 409. CA-05"""

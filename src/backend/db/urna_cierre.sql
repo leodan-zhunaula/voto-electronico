@@ -3,7 +3,9 @@
 -- Reescribe las TRES tablas en UNA transaccion: elimina la correlacion por xmin/ctid
 -- y borra huella_contenido de la mesa que cierra. El LOCK evita perder votos de otras mesas.
 -- TRUNCATE conserva permisos, dueno y nombres de indices. Requiere READ COMMITTED.
-BEGIN;
+-- El COMMIT de este script es el cierre efectivo de la mesa (ADR-011). Si algo falla, no cambia nada.
+-- Ejecutar con ON_ERROR_STOP.
+BEGIN ISOLATION LEVEL READ COMMITTED;
 LOCK TABLE credenciales_canjeadas, papeletas, votos IN ACCESS EXCLUSIVE MODE;
 
 INSERT INTO jrv_cerradas (proceso_id, jrv_id) VALUES (:'proceso_id', :'jrv_id') ON CONFLICT DO NOTHING;

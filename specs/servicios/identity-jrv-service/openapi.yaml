@@ -1142,7 +1142,7 @@ paths:
   /jrv/{jrv_id}/cierre-sufragio:
     post:
       operationId: post_jrv_jrv_id_cierre_sufragio
-      summary: Confirma cabinas vacias; pide el snapshot.
+      summary: Cierra cuando ballot confirma (ADR-011, propuesto). Repetir tras un 503.
       x-estado: V1_6
       security:
       - bearerAuth: []
@@ -1184,7 +1184,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: SUFRAGIO_CERRADO
         '400':
           description: Solicitud mal formada
           content:

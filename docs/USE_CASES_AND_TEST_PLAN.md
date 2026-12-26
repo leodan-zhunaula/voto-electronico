@@ -48,9 +48,9 @@ flowchart LR
 - **Actor:** presidente. **Rutas:** `POST /jrv/{jrv_id}/cierre-sufragio` → `POST /jrv/{jrv_id}/snapshots`.
 - **Pre:** sin códigos vigentes, cabinas vacías confirmadas (N6).
 - **Privacidad:** identity reescribe habilitaciones y no guarda la hora de firma (N11).
-- **Flujo:** identity cierra → ballot bloquea, marca cerrada, reescribe (ADR-010) → cuenta → snapshot `sha256:` sobre JSON canónico.
+- **Flujo (ADR-011, propuesto):** identity marca cierre en curso → ballot bloquea, marca cerrada y reescribe (ADR-010; aquí está el cierre efectivo) → snapshot `sha256:` sobre JSON canónico → identity pasa a `SUFRAGIO_CERRADO`.
 - **Errores:** 400 · 401 · 403 · 404 · 409 códigos vigentes o estado · 422 — · 503 ballot caído.
-- **Post:** mesa `SUFRAGIO_CERRADO`; con snapshot, `ESCRUTADA`. Ante 503 se reintenta y salen los mismos snapshots. Credencial firmada sin canje → incidente `DESCUADRE_PARTICIPACION`.
+- **Post:** mesa `SUFRAGIO_CERRADO` solo tras confirmar ballot; con snapshot, `ESCRUTADA`. Ante 503 la mesa sigue `ABIERTA` sin aceptar habilitaciones ni firmas, y se repite. Credencial firmada sin canje → incidente `DESCUADRE_PARTICIPACION`.
 - **Trazabilidad:** RF-39 a 42 · CA-05, CA-11.
 
 ## UC-05 Acta, OCR, conciliación y revisión
@@ -117,3 +117,8 @@ Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`,
 | T-23 | `urna-vacia` con electoral o identity caídos, y repetido | 503 sin abrir; una sola fila en `mesas_config` | RNF-08 |
 | T-24 | Habilitaciones tras el cierre | Sin hora de firma ni orden de firmas visible | CA-03 |
 | T-25 | Llega una versión anterior a la aplicada | 409 `VERSION_OBSOLETA`, totales intactos, fila `DESCARTADO` | CA-10 |
+| T-26 | identity cae entre el commit de ballot y el suyo | Repetir: 200 en ballot y mesa `SUFRAGIO_CERRADO`; ningún voto nuevo | CA-05 |
+| T-27 | ballot caído al cerrar | 503; mesa `ABIERTA` sin habilitaciones ni firmas; reintento con la misma clave ejecuta | RNF-08 |
+| T-28 | Habilitación o firma a la vez que el cierre | Entra antes o 409 | CA-05 |
+
+Las pruebas de la urna contra PostgreSQL están en `tests/integration/test_urna_cierre_pg.py`; necesitan `URNA_TEST_DSN` (servidor desechable) y prueban el SQL, no el servicio.
