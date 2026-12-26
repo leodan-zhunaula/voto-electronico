@@ -5,7 +5,7 @@
   "papeleta_id": "pap_asamb",
   "version": 1,
   "reglas_version": "R-2026.1",
-  "modalidad": "MULTISELECCION",
+  "modalidad": "LISTA_CERRADA",
   "dignidad_id": "dig_asambleistas",
   "pregunta_id": null,
   "sufragantes": 60,
@@ -14,19 +14,19 @@
     {
       "opcion_id": "opc_asam_a",
       "etiqueta": "Lista A",
-      "votos": 60
+      "votos": 33
     },
     {
       "opcion_id": "opc_asam_b",
       "etiqueta": "Lista B",
-      "votos": 40
+      "votos": 22
     }
   ],
   "validos": 55,
-  "marcas_validas": 100,
+  "marcas_validas": 55,
   "blancos": 3,
   "nulos": 2,
   "total": 60,
   "generado_en": "2026-12-18T17:05:00-05:00",
-  "hash": "sha256:8a71afae056248275c9d2891de335833d8b49160ca6a6541cab293c3f16c347c"
+  "hash": "sha256:241f99d3f3882f55cb3dbd7bf18903f333d3d36babd71f81e2e0f6562d4ba0ec"
 }

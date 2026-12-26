@@ -8,7 +8,7 @@
 - Cabecera `kid`. Clave pública montada por volumen; la privada solo en `identity-jrv-service`. Sin JWKS ni revocación en v1 (límite declarado). Sin renovación: al expirar se vuelve a iniciar sesión.
 - Login con límite de intentos (`429`).
 
-## Ámbito por rol (propuesta N3)
+## Ámbito por rol (N3, aprobada)
 | Rol | `ambito` obligatorio |
 |---|---|
 | ADMIN_ELECTORAL | ninguno `{}` |
@@ -16,6 +16,24 @@
 | REVISOR | `proceso_id` |
 | COORDINADOR_RECINTO | `proceso_id`, `recinto_id` |
 | PRESIDENTE_JRV, SECRETARIO_JRV, VOCAL_JRV, DELEGADO | `proceso_id`, `recinto_id`, `jrv_id` |
+
+No se admiten otras claves de ámbito (N17, aprobada por P8).
+
+## Qué valida el schema y qué el middleware
+| Comprobación | Quién | Si falla |
+|---|---|---|
+| Claims presentes y sin extras, `iss`, `aud`, `tipo_token`, `rol`, formato de ids | `jwt-usuario` / `jwt-servicio` | 401 |
+| Ámbito obligatorio y claves permitidas por rol | `jwt-usuario` | 401 |
+| Firma, `alg` RS256, `kid` conocido | middleware | 401 |
+| `exp` vigente, `iat` no futuro, `exp - iat` ≤ 1800 s (tolerancia 30 s) | middleware | 401 |
+| `tipo_token` y rol o servicio admitidos por la ruta (`x-roles`, `x-servicios`) | middleware | 403 |
+| Cada clave presente en `ambito` coincide con el recurso | middleware y servicio | 403 |
+| COORDINADOR_RECINTO: la mesa del recurso pertenece a su recinto | servicio | 403 |
+| Recurso sin `jrv_id` en la ruta (p. ej. `/constancias/{elector_ref}`): la mesa del dato coincide | servicio | 403 |
+| AUDITOR con `proceso_id` solo lee ese proceso | servicio | 403 |
+| El REVISOR no operó el acta | servicio | 403 |
+
+El middleware valida los claims contra el schema **después** de verificar la firma.
 
 ## Entre servicios (D6)
 `POST /auth/servicio` con nombre y secreto de `.env` entrega un JWT con `sub: svc:<nombre>` y `tipo_token: SERVICIO`, sin rol ni datos de persona. Cada ruta declara `x-roles` y `x-servicios`. El middleware rechaza un token de servicio en rutas de usuario y viceversa. Los roles siguen siendo los ocho de v1.6.

@@ -51,7 +51,9 @@
     "logotipo_url": {
       "anyOf": [
         {
-          "type": "string"
+          "type": "string",
+          "pattern": "^/archivos/[A-Za-z0-9_-]+$",
+          "description": "Relativa a la base de electoral-service (sin /api/v1). Ver API_CONTRACT."
         },
         {
           "type": "null"

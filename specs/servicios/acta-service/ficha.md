@@ -31,7 +31,7 @@ Contrato: `specs/servicios/acta-service/openapi.yaml`.
 | POST | `/actas/{id}/firmas` | PRESIDENTE_JRV, SECRETARIO_JRV | firmas-solicitud | acta | v1.6 |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `acta-jrv001.json`, `acta-archivo.json`, `layout.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `acta-jrv001.json`, `acta-archivo.json`, `layout.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `acta`, `acta-archivo`, `acta-solicitud`, `actas-archivos`, `actas-lista`, `firmas-solicitud`, `layout`, `plantilla`, `plantilla-alta`, `plantillas-lista`

@@ -1,0 +1,69 @@
+{
+  "proceso_id": "7a1d4c52-9e6b-4f0a-8b3c-2d4e6f801a2b",
+  "jrv_id": "JRV-101",
+  "config_version": 1,
+  "territorio": {
+    "provincia": "09",
+    "canton": "0901",
+    "parroquia": "090150",
+    "exterior": false
+  },
+  "papeletas": [
+    {
+      "papeleta_id": "pap_cpccs_mujeres",
+      "titulo": "CPCCS mujeres (muestra academica)",
+      "modalidad": "MULTISELECCION",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 3,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_muj_a",
+          "etiqueta": "Candidata A",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MA",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_muj_b",
+          "etiqueta": "Candidata B",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MB",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_muj_c",
+          "etiqueta": "Candidata C",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MC",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_cpccs_mujeres",
+      "pregunta_id": null
+    }
+  ]
+}

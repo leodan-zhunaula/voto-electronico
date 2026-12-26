@@ -20,7 +20,7 @@ No se usan `code`, `message`, `details` ni `requestId`. `detalles` es siempre li
 | 401 | Sin token o inválido | NO_AUTENTICADO |
 | 403 | Rol o ámbito; firma ciega inválida | AMBITO_NO_AUTORIZADO, FIRMA_INVALIDA |
 | 404 | No existe | NO_ENCONTRADO |
-| 409 | Conflicto, duplicado, cierre bloqueado | CONFLICTO_ESTADO, CIERRE_BLOQUEADO, CREDENCIAL_CANJEADA, SUFRAGIO_CERRADO, IDEMPOTENCIA_EN_CONFLICTO |
+| 409 | Conflicto, duplicado, cierre bloqueado | CONFLICTO_ESTADO, CIERRE_BLOQUEADO, CREDENCIAL_CANJEADA, SUFRAGIO_CERRADO, IDEMPOTENCIA_EN_CONFLICTO, VERSION_OBSOLETA |
 | 413 | Archivo > 15 MB (propuesta) | ARCHIVO_GRANDE |
 | 415 | MIME real no permitido (propuesta) | TIPO_NO_PERMITIDO |
 | 422 | Regla de negocio | REGLA_NEGOCIO |

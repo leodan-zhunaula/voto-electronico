@@ -23,7 +23,7 @@ Contrato: `specs/servicios/ocr-service/openapi.yaml`.
 | GET | `/lecturas` | PRESIDENTE_JRV, SECRETARIO_JRV, REVISOR, AUDITOR, svc:reconciliation-service | — | lecturas-lista | v1.6 |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `lectura-aceptada.json`, `lectura-jrv002.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `lectura-aceptada.json`, `lectura-jrv002.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `evaluacion-ocr`, `lectura`, `lectura-aceptada`, `lectura-solicitud`, `lecturas-lista`, `modelo-ocr`

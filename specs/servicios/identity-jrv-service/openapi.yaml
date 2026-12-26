@@ -597,7 +597,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: INSTALADA
         '400':
           description: Solicitud mal formada
           content:
@@ -685,7 +685,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: ABIERTA
         '400':
           description: Solicitud mal formada
           content:
@@ -759,7 +759,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: ABIERTA
         '400':
           description: Solicitud mal formada
           content:
@@ -857,7 +857,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: Conflicto de estado o duplicado
+          description: 'CONFLICTO_ESTADO: codigo vigente, ya firmado o mesa cerrada o cerrando'
           content:
             application/json:
               schema:
@@ -870,6 +870,12 @@ paths:
                 $ref: ../../contracts/schemas/error.schema.json
         '500':
           description: Error interno
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '503':
+          description: Servicio o dependencia no disponible
           content:
             application/json:
               schema:
@@ -1136,7 +1142,7 @@ paths:
   /jrv/{jrv_id}/cierre-sufragio:
     post:
       operationId: post_jrv_jrv_id_cierre_sufragio
-      summary: Confirma cabinas vacias; pide el snapshot.
+      summary: Cierra cuando ballot confirma (ADR-011, N15). Repetir tras un 503.
       x-estado: V1_6
       security:
       - bearerAuth: []
@@ -1178,7 +1184,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: SUFRAGIO_CERRADO
         '400':
           description: Solicitud mal formada
           content:
@@ -1193,6 +1199,12 @@ paths:
                 $ref: ../../contracts/schemas/error.schema.json
         '403':
           description: Sin permiso
+          content:
+            application/json:
+              schema:
+                $ref: ../../contracts/schemas/error.schema.json
+        '404':
+          description: No encontrado
           content:
             application/json:
               schema:
@@ -1415,23 +1427,63 @@ paths:
                     opciones:
                     - opcion_id: opc_lista_a
                       etiqueta: Lista A
+                      numero_lista: '1'
+                      organizacion: Movimiento Ficticio A
+                      logotipo_url: /archivos/arc_logo_a
+                      candidatos:
+                      - cargo: PRESIDENTE
+                        nombres: Persona Ficticia A1
+                        fotografia_url: null
+                      - cargo: VICEPRESIDENTE
+                        nombres: Persona Ficticia A2
+                        fotografia_url: null
                     - opcion_id: opc_lista_b
                       etiqueta: Lista B
+                      numero_lista: '2'
+                      organizacion: Movimiento Ficticio B
+                      logotipo_url: /archivos/arc_logo_b
+                      candidatos:
+                      - cargo: PRESIDENTE
+                        nombres: Persona Ficticia B1
+                        fotografia_url: null
+                      - cargo: VICEPRESIDENTE
+                        nombres: Persona Ficticia B2
+                        fotografia_url: null
                     dignidad_id: dig_presidencia
                     pregunta_id: null
                   - papeleta_id: pap_asamb
                     titulo: Asambleistas (muestra academica)
-                    modalidad: MULTISELECCION
+                    modalidad: LISTA_CERRADA
                     reglas_version: R-2026.1
                     min_selecciones: 1
-                    max_selecciones: 2
+                    max_selecciones: 1
                     admite_blanco: true
                     admite_nulo: true
                     opciones:
                     - opcion_id: opc_asam_a
                       etiqueta: Lista A
+                      numero_lista: '1'
+                      organizacion: Movimiento Ficticio A
+                      logotipo_url: /archivos/arc_logo_a
+                      candidatos:
+                      - cargo: ASAMBLEISTA
+                        nombres: Persona Ficticia A3
+                        fotografia_url: null
+                      - cargo: ASAMBLEISTA
+                        nombres: Persona Ficticia A4
+                        fotografia_url: null
                     - opcion_id: opc_asam_b
                       etiqueta: Lista B
+                      numero_lista: '2'
+                      organizacion: Movimiento Ficticio B
+                      logotipo_url: /archivos/arc_logo_b
+                      candidatos:
+                      - cargo: ASAMBLEISTA
+                        nombres: Persona Ficticia B3
+                        fotografia_url: null
+                      - cargo: ASAMBLEISTA
+                        nombres: Persona Ficticia B4
+                        fotografia_url: null
                     dignidad_id: dig_asambleistas
                     pregunta_id: null
         '400':
@@ -1441,13 +1493,19 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '404':
-          description: No existe
+          description: 'NO_ENCONTRADO: codigo inexistente, vencido o ya firmado'
           content:
             application/json:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '429':
           description: Limite excedido
+          headers:
+            Retry-After:
+              description: Segundos hasta poder reintentar.
+              schema:
+                type: integer
+                minimum: 1
           content:
             application/json:
               schema:
@@ -1495,19 +1553,25 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: Conflicto de estado o duplicado
+          description: 'CONFLICTO_ESTADO: codigo no vigente o ya usado con otro mensaje. SUFRAGIO_CERRADO: mesa cerrada'
           content:
             application/json:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '422':
-          description: Regla de negocio
+          description: 'REGLA_NEGOCIO: mensaje_cegado no es base64 de 256 bytes o esta fuera de rango'
           content:
             application/json:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '429':
           description: Limite excedido
+          headers:
+            Retry-After:
+              description: Segundos hasta poder reintentar.
+              schema:
+                type: integer
+                minimum: 1
           content:
             application/json:
               schema:

@@ -38,10 +38,12 @@ Contrato: `specs/servicios/identity-jrv-service/openapi.yaml`.
 | GET | `/jrv/{jrv_id}/clave-publica` | pública | — | clave-publica-jrv | **nueva** |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `login-response.json`, `jwt-claims-presidente.json`, `habilitacion-response.json`, `cabina-sesion-response.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `login-response.json`, `jwt-claims-presidente.json`, `habilitacion-response.json`, `cabina-sesion-response.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `cabina-sesion-request`, `cabina-sesion-response`, `cierre-sufragio-solicitud`, `clave-publica-jrv`, `constancia`, `coordinador`, `coordinador-alta`, `estadisticas`, `firma-request`, `firma-response`, `habilitacion-request`, `habilitacion-response`, `incidente`, `incidente-alta`, `incidente-resolucion-solicitud`, `incidentes-lista`, `instalacion-solicitud`, `jrv-estado`, `login-request`, `login-response`, `mesa-accion-solicitud`, `miembro`, `miembro-alta`, `miembro-cambio`, `miembros-lista`, `padron-reporte`, `servicio-token-request`, `servicio-token-response`
+
+Al cerrar el sufragio se reescribe `habilitaciones` y nunca se guarda la hora de firma (ADR-010, ver `datos.md`).
 
 ## 7. Estados y transiciones
 ESTADOS.md secciones 3 y 4.
@@ -68,16 +70,26 @@ No guardar mensajes ni firmas; `expira_en` NULL al firmar; sin auditoría que un
 Base propia en PostgreSQL; sin FKs externas.
 
 ## 15. Fallos y resiliencia
-Si ballot cae al cerrar: mesa SUFRAGIO_CERRADO y reintento de snapshots.
+Cierre según ADR-011 (decidido por P8; faltan revisiones). El cierre es efectivo cuando `ballot` confirma.
+
+| Situación | Estado en identity | Respuesta | Qué se hace |
+|---|---|---|---|
+| `ballot` caído o sin respuesta | `ABIERTA` con `cierre_en_curso` | 503 | Repetir, también con la misma `Idempotency-Key` |
+| identity cae después de que `ballot` confirmó | `ABIERTA` con `cierre_en_curso` | — | Repetir: `ballot` devuelve 200 y la mesa pasa a `SUFRAGIO_CERRADO` |
+| `ballot` confirma (200 o 201) | `SUFRAGIO_CERRADO` | 200 | Reescribir `habilitaciones` |
+
+Con `cierre_en_curso` no hay habilitaciones ni primeras firmas; el reintento N8 sigue disponible hasta `SUFRAGIO_CERRADO`. `cierre_en_curso` no se deshace.
 
 ## 16. Pruebas de contrato y de aceptación
-CA-02, CA-11; elector de otra JRV rechazado; dos habilitaciones simultáneas.
+CA-02, CA-11; elector de otra JRV rechazado; T-01, T-28, T-30 a T-32. La referencia SQL de concurrencia está en `src/backend/db/identity_schema.sql` (`tests/integration/test_identity_firma_pg.py`).
 
 ## 17. Trazabilidad RF/RNF/CA
 RF-23, 24, 28..30, 36..39; UI de cabina (RF-31..35).
 
 ## 18. Preguntas pendientes
 - [ ] Implementar N8 (aprobada) y validarlo con P3.
+- [ ] P2 y P3: revisar ADR-011 (N15).
+- [ ] P2: revisar límites y código de cabina (N16) y el ámbito por rol (N17).
 - [ ] Columnas y validaciones del CSV de padrón.
 - [ ] Calendario y reglas de cierre.
 

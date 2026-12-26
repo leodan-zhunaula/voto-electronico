@@ -21,11 +21,19 @@
       "opciones": [
         {
           "opcion_id": "opc_pref17_a",
-          "etiqueta": "Lista C"
+          "etiqueta": "Lista C",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": []
         },
         {
           "opcion_id": "opc_pref17_b",
-          "etiqueta": "Lista D"
+          "etiqueta": "Lista D",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": []
         }
       ],
       "dignidad_id": "dig_prefectura",

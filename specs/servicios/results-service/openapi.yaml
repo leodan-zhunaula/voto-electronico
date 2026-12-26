@@ -60,23 +60,23 @@ paths:
                 nulos: 4
                 total: 80
               - papeleta_id: pap_asamb
-                modalidad: MULTISELECCION
+                modalidad: LISTA_CERRADA
                 snapshot_id: snp_001_asamb_v1
                 dignidad_id: dig_asambleistas
                 pregunta_id: null
-                snapshot_hash: sha256:84947fb597844c65b0562468c32416eada3a4b5c8ebdf4f3cb1b737ee1485470
+                snapshot_hash: sha256:001e1c0274ae0436e040e69aa3b4debfea0b134edad7f03fe0fb7f9fb914102b
                 acta_id: ACT-001-ASAMB-V1
                 archivo_publico_id: arc_001_asamb_pub
                 sufragantes: 80
                 opciones:
                 - opcion_id: opc_asam_a
                   etiqueta: Lista A
-                  votos: 80
+                  votos: 42
                 - opcion_id: opc_asam_b
                   etiqueta: Lista B
-                  votos: 50
+                  votos: 30
                 validos: 72
-                marcas_validas: 130
+                marcas_validas: 72
                 blancos: 5
                 nulos: 3
                 total: 80
@@ -91,13 +91,13 @@ paths:
               example:
                 duplicado: false
         '200':
-          description: 'Repeticion identica: sin nuevos efectos'
+          description: 'Version ya aplicada con el mismo contenido, aunque este reemplazada: sin efectos'
           content:
             application/json:
               schema:
                 $ref: ./schemas/evento-recibido.schema.json
               example:
-                duplicado: false
+                duplicado: true
         '400':
           description: Solicitud mal formada
           content:
@@ -117,7 +117,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: Conflicto de estado o duplicado
+          description: 'CONFLICTO_ESTADO: misma version, otro contenido. VERSION_OBSOLETA: version menor nunca aplicada'
           content:
             application/json:
               schema:
@@ -303,7 +303,7 @@ paths:
                   marcas_validas: 1
                   blancos: 1
                   nulos: 1
-                  total: 1
+                  total: 3
         '400':
           description: Solicitud mal formada
           content:

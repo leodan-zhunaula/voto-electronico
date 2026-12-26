@@ -9,7 +9,7 @@ Catálogos, procesos, candidaturas, reglas, dignidades, papeletas y congelamient
 Catálogos (14), procesos, dignidades por proceso, participaciones, inscripciones, preguntas, reglas, papeletas, JRV y recintos. Ver `datos.md` en la carpeta del servicio.
 
 ## 3. Consumidores y proveedores
-I1, I2, I3, I8, I15, I17 (proveedor en todas). Ver DEPENDENCY_MATRIX.md.
+I1, I2, I3, I8, I15, I17, I24 (proveedor en todas). Ver DEPENDENCY_MATRIX.md.
 
 ## 4. Endpoints
 Contrato: `specs/servicios/electoral-service/openapi.yaml`.
@@ -21,6 +21,7 @@ Contrato: `specs/servicios/electoral-service/openapi.yaml`.
 | POST | `/candidatos/{id}/fotografia` | ADMIN_ELECTORAL | multipart | candidatos-item | **nueva** |
 | POST | `/procesos` | ADMIN_ELECTORAL | proceso-alta | proceso | v1.6 |
 | GET | `/procesos` | ADMIN_ELECTORAL, AUDITOR, svc:results-service | — | procesos-lista | **nueva** |
+| GET | `/archivos/{archivo_id}` | pública, solo lectura | — | imagen (PNG, JPEG, WebP) | **nueva** |
 | GET | `/procesos/{id}` | ADMIN_ELECTORAL, AUDITOR, svc:identity-jrv-service, svc:results-service, svc:acta-service | — | proceso | **nueva** |
 | PUT | `/procesos/{id}` | ADMIN_ELECTORAL | proceso-alta | proceso | **nueva** |
 | POST | `/procesos/{id}/duplicar` | ADMIN_ELECTORAL | proceso-alta | proceso | **nueva** |
@@ -39,7 +40,7 @@ Contrato: `specs/servicios/electoral-service/openapi.yaml`.
 | GET | `/procesos/{id}/jrv` | ADMIN_ELECTORAL, svc:identity-jrv-service, svc:reconciliation-service, svc:results-service | — | jrv-aplicables | **nueva** |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `papeletas-jrv001.json`, `jrv-aplicables.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `papeletas-jrv001.json`, `jrv-aplicables.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `alianzas-alta`, `alianzas-item`, `alianzas-lista`, `ambitos-alta`, `ambitos-item`, `ambitos-lista`, `candidatos-alta`, `candidatos-item`, `candidatos-lista`, `circunscripciones-alta`, `circunscripciones-item`, `circunscripciones-lista`, `dignidades-alta`, `dignidades-item`, `dignidades-lista`, `estado-cambio`, `inscripcion`, `inscripcion-alta`, `inscripcion-estado-solicitud`, `inscripciones-lista`, `jrv-alta`, `jrv-aplicables`, `jrv-item`, `jrv-lista`, `mesa-accion-solicitud`, `modalidades-alta`, `modalidades-item`, `modalidades-lista`, `organizaciones-alta`, `organizaciones-item`, `organizaciones-lista`, `papeletas-jrv`, `pregunta`, `pregunta-alta`, `preguntas-lista`, `previsualizacion`, `proceso`, `proceso-alta`, `proceso-dignidades`, `proceso-estado-solicitud`, `proceso-participaciones`, `procesos-lista`, `recintos-alta`, `recintos-item`, `recintos-lista`, `reglas-alta`, `reglas-item`, `reglas-lista`, `territorios-alta`, `territorios-item`, `territorios-lista`, `tipos-dignidad-alta`, `tipos-dignidad-item`, `tipos-dignidad-lista`, `tipos-organizacion-alta`, `tipos-organizacion-item`, `tipos-organizacion-lista`, `tipos-proceso-alta`, `tipos-proceso-item`, `tipos-proceso-lista`

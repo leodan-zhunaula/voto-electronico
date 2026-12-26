@@ -23,7 +23,7 @@ Contrato: `specs/servicios/results-service/openapi.yaml`.
 | GET | `/publico/jrv/{jrv_id}/actas/{acta_id}` | pública | — | archivo | **nueva** |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `resultados-parciales.json`, `resultados-consolidados.json`, `evento-recibido.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `resultados-parciales.json`, `resultados-consolidados.json`, `evento-recibido.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `evento-jrv-cerrada-definitiva`, `evento-recibido`, `publico-jrv`, `publico-procesos`, `resultados-publicos`
@@ -45,6 +45,8 @@ Consume JRV_CERRADA_DEFINITIVA.
 
 ## 12. Errores
 409, 422, 503. Formato de ERROR_CONTRACT.
+
+Precedencia (EVENT_CONTRACT): duplicado idéntico `200`, aunque esté reemplazado; `409 VERSION_OBSOLETA` solo para una versión menor nunca aplicada; no cambia totales.
 
 ## 13. Seguridad y privacidad
 API pública sin datos personales.

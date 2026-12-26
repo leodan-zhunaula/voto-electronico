@@ -1,4 +1,27 @@
 # Changelog
+## 1.0.0-draft.4 · 2026-12-26 (correcciones de la revisión del PR #1)
+- Cierre del sufragio: el efectivo es el commit en `ballot`; `identity` declara `SUFRAGIO_CERRADO` después (ADR-011, **pendiente de aprobación**). Los `5xx` no se guardan por `Idempotency-Key`.
+- Eventos: un duplicado idéntico (200) tiene precedencia sobre `VERSION_OBSOLETA` (409).
+- Ejemplo de multiselección: proceso, mesas y configuración CPCCS propios. `publico-jrv`: total corregido.
+- Validador: `marcas_validas` = suma por opción, límites `min`/`max` por proceso y papeleta, también en ejemplos de OpenAPI.
+- `logotipo_url` y `fotografia_url`: relativas a la base de electoral, con patrón `^/archivos/…`.
+- identity: una firma por habilitación; reintento N8 durante el cierre (ADR-011, propuesto); código único, `Retry-After` y regeneración solo si venció; ejemplos de estado de mesa corregidos.
+- `jwt-usuario` (común): el schema exige el ámbito de cada rol (N3) y rechaza claves de más; `AUTH_CONTRACT` separa schema y middleware.
+- Validador: comprueba los ejemplos incrustados en OpenAPI e informa campos de cifras ausentes u opciones repetidas.
+- Urna: regla de lectura durante cierres de otras mesas (`conteo-control` y snapshots).
+- ADR-011 (propuesto): fallos de `conteo-control` y de `ballot`; identity: primera firma solo `EMITIDA` con plazo vigente; límites detrás del proxy.
+- Decisiones de P8: N15 (ADR-011, opción A), N16 (códigos y límites de cabina) y N17 (ámbito sin claves de más). Las menciones anteriores a ADR-011 como pendiente describen el estado previo; faltan las revisiones de P2, P3 e independiente.
+
+## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
+- Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).
+- Sufragio: 422 ante papeletas repetidas, faltantes, ajenas o fuera de `min`/`max`; botones Nulo y Blanco por papeleta.
+- Asambleístas: papeleta aparte `LISTA_CERRADA` de una marca; ejemplos y hashes corregidos. La multiselección se ilustra con CPCCS.
+- `constancia.participo` definido.
+- Decisiones N9 a N14: `GET /archivos/{archivo_id}`, carga de `mesas_config` en `urna-vacia` (503), orden de firmas en identity y `409 VERSION_OBSOLETA`.
+- Revisión o aprobación de la propia acta: 403.
+- `papeletas-jrv`: cada opción añade `numero_lista`, `organizacion`, `logotipo_url` y `candidatos` (RF-21).
+- Eventos: 409 y 422 bloquean el outbox.
+- Habilitaciones declara 503 y cierre de sufragio declara 404.
 ## 1.0.0-draft.2 · 2026-12-23
 Correcciones frente al enunciado oficial:
 - El presidente solicita el cierre definitivo; el revisor corrige y verifica firmas.

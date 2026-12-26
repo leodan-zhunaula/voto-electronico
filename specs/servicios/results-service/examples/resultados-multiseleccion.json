@@ -1,11 +1,11 @@
 {
-  "proceso_id": "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f",
-  "papeleta_id": "pap_asamb",
+  "proceso_id": "7a1d4c52-9e6b-4f0a-8b3c-2d4e6f801a2b",
+  "papeleta_id": "pap_cpccs_mujeres",
   "etiqueta": "SIMULACION - RESULTADOS PARCIALES NO OFICIALES",
   "filtro": {},
   "jrv_publicadas": [
-    "JRV-001",
-    "JRV-002"
+    "JRV-101",
+    "JRV-102"
   ],
   "avance": {
     "jrv_aplicables": 2,
@@ -17,16 +17,22 @@
   "denominador": "MARCAS_VALIDAS",
   "opciones": [
     {
-      "opcion_id": "opc_asam_a",
-      "etiqueta": "Lista A",
-      "votos": 140,
-      "porcentaje": 60.87
+      "opcion_id": "opc_muj_a",
+      "etiqueta": "Candidata A",
+      "votos": 100,
+      "porcentaje": 43.48
     },
     {
-      "opcion_id": "opc_asam_b",
-      "etiqueta": "Lista B",
-      "votos": 90,
-      "porcentaje": 39.13
+      "opcion_id": "opc_muj_b",
+      "etiqueta": "Candidata B",
+      "votos": 80,
+      "porcentaje": 34.78
+    },
+    {
+      "opcion_id": "opc_muj_c",
+      "etiqueta": "Candidata C",
+      "votos": 50,
+      "porcentaje": 21.74
     }
   ],
   "validos": 127,

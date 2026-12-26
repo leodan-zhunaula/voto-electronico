@@ -30,7 +30,11 @@
           "opciones": [
             {
               "opcion_id": "demo_1",
-              "etiqueta": "demo-etiqueta"
+              "etiqueta": "demo-etiqueta",
+              "numero_lista": null,
+              "organizacion": null,
+              "logotipo_url": null,
+              "candidatos": []
             }
           ],
           "dignidad_id": null,

@@ -27,23 +27,24 @@ CONFIGURADA → INSTALADA → ABIERTA → SUFRAGIO_CERRADO (identity) → ESCRUT
 
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
-| CONFIGURADA | instalacion | PRESIDENTE_JRV | miembros presentes, urna vacía | INSTALADA | acta de instalación en acta-service | 409, 503 | misma clave |
+| CONFIGURADA | instalacion | PRESIDENTE_JRV | miembros presentes, urna vacía, `mesas_config` cargada en ballot | INSTALADA | acta de instalación en acta-service | 409, 503 | misma clave |
 | INSTALADA | apertura | PRESIDENTE_JRV | proceso HABILITADO, calendario, urna vacía | ABIERTA | evidencia de apertura | 409, 503 | misma clave |
-| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO | pide snapshots; incidente si hay descuadre | 409, 503 | reintenta snapshots |
+| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO, solo cuando ballot confirma (ADR-011, N15) | cierre en curso, snapshots, reescribe habilitaciones; incidente si hay descuadre | 409, 503 | repite hasta que ballot confirme |
 | SUFRAGIO_CERRADO | snapshots | identity (servicio) | urna cerrada | ESCRUTADA | GET escrutinio disponible | 409, 503 | mismos snapshots |
 | ESCRUTADA | actas, firmas, carga y lectura | miembros JRV | — | CONCILIACION | POST /conciliaciones | — | — |
 | CONCILIACION | diferencia o falta de evidencia | reconciliation | — | EN_REVISION | abre revisión | — | — |
 | EN_REVISION | evidencia admitida | REVISOR | distinto del operador | CONCILIACION | — | 403, 409 | — |
 | CONCILIACION | cierre-definitivo | PRESIDENTE_JRV | condiciones de la sección 9 | CERRADA_DEFINITIVA | outbox | 409 CIERRE_BLOQUEADO | un solo evento |
-| CERRADA_DEFINITIVA | POST /eventos | reconciliation (servicio) | schema válido | PUBLICADA | suma una vez | 409, 422 | 200 duplicado |
+| CERRADA_DEFINITIVA | POST /eventos | reconciliation (servicio) | schema válido | PUBLICADA | suma una vez | 409, 422 | 200 si idéntico, aunque ya esté reemplazado |
 
 ## 4. Habilitación / credencial (P2)
 EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
 
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
-| — | habilitaciones | miembro JRV | mesa ABIERTA, elector elegible | EMITIDA | código de 180 s | 409 | UNIQUE |
-| EMITIDA | cabina/firmas | cabina | código vigente | FIRMADA | expira_en = NULL; hash del mensaje hasta el cierre | 409, 422, 429 | mismo mensaje: misma firma (N8) |
+| — | habilitaciones | miembro JRV | mesa ABIERTA sin cierre en curso, elector elegible | EMITIDA | código de 180 s | 409 | UNIQUE |
+| EMITIDA | cabina/firmas | cabina | código vigente, mesa ABIERTA sin cierre en curso; bloquea la habilitación | FIRMADA | expira_en = NULL; hash del mensaje hasta el cierre | 409, 422, 429 | mismo mensaje: misma firma (N8) |
+| FIRMADA | cabina/firmas (mismo mensaje) | cabina | mesa sin SUFRAGIO_CERRADO, también con cierre en curso (ADR-011, N15) | FIRMADA | no emite otra credencial | 409, 429 | misma firma |
 | EMITIDA | expira | tiempo | sin firma | VENCIDA | — | — | — |
 | VENCIDA | habilitaciones | miembro JRV | sin firma | EMITIDA | nuevo código, misma fila | 409 | — |
 
@@ -52,7 +53,7 @@ EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
 
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
-| — | urna/sufragios | cabina | firma válida, mesa abierta, reglas | ACEPTADO | credencial y votos; sin evento | 403, 409, 422 | 200 si idéntico |
+| — | urna/sufragios | cabina | firma válida, sin `jrv_cerradas`, reglas | ACEPTADO | credencial y votos; sin evento | 403, 409, 422 | 200 si idéntico |
 
 ## 6. Acta (P4)
 GENERADA → CARGADA; cualquiera → ANULADA
@@ -87,6 +88,8 @@ OBSERVADA → PENDIENTE_VERIFICACION → CONCILIADA; revisión PENDIENTE → RES
 | OBSERVADA | resolver: escala | REVISOR ≠ operador | el documento difiere del conteo | OBSERVADA | ESCALADA; mesa bloqueada; nunca se editan votos | 403, 409 | 409 |
 | PENDIENTE_VERIFICACION | verificacion-firmas | REVISOR ≠ operador | todos los requeridos verificados y páginas completas | CONCILIADA | delegado sin firma no bloquea | 403, 409, 422 | misma clave |
 
+Quien cargó el acta, creó la conciliación o la corrigió no puede revisarla ni aprobarla: `403 AMBITO_NO_AUTORIZADO`, aunque tenga el rol REVISOR. `409` queda para conflictos de estado.
+
 ## 9. Cierre definitivo (P6)
 ABIERTO → DEFINITIVO
 
@@ -101,4 +104,4 @@ PENDIENTE o EN_REVISION → PUBLICADA
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
 | PENDIENTE | hay revisión abierta | consulta a P6 | — | EN_REVISION | solo para el avance | 503: marca retraso | — |
-| PENDIENTE, EN_REVISION | POST /eventos | reconciliation | schema válido, version 1 | PUBLICADA | suma una vez | 409, 422 | 200 duplicado |
+| PENDIENTE, EN_REVISION | POST /eventos | reconciliation | schema válido, versión mayor que la aplicada | PUBLICADA | suma una vez o reemplaza | 409, 422 | 200 si idéntico |

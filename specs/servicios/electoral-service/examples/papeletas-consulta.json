@@ -21,11 +21,19 @@
       "opciones": [
         {
           "opcion_id": "opc_p1_si",
-          "etiqueta": "Si"
+          "etiqueta": "Si",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": []
         },
         {
           "opcion_id": "opc_p1_no",
-          "etiqueta": "No"
+          "etiqueta": "No",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": []
         }
       ],
       "dignidad_id": null,
@@ -43,11 +51,19 @@
       "opciones": [
         {
           "opcion_id": "opc_p2_si",
-          "etiqueta": "Si"
+          "etiqueta": "Si",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": []
         },
         {
           "opcion_id": "opc_p2_no",
-          "etiqueta": "No"
+          "etiqueta": "No",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": []
         }
       ],
       "dignidad_id": null,
