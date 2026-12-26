@@ -359,7 +359,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '403':
-          description: Sin permiso
+          description: 'AMBITO_NO_AUTORIZADO: sin rol o ambito, o quien opero el acta (auto-revision)'
           content:
             application/json:
               schema:
@@ -537,7 +537,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '403':
-          description: Sin permiso
+          description: 'AMBITO_NO_AUTORIZADO: sin rol o ambito, o quien opero el acta (auto-revision)'
           content:
             application/json:
               schema:

@@ -83,7 +83,7 @@ Orden: contrato (ya ejecutable) → urna → integración por caso.
 | T-05 | Voto durante el cierre; snapshot recalculado | Entra antes o 409; hash igual | CA-05 |
 | T-06 | Multiselección | `validos` ≠ `marcas_validas` correctos | CA-05 |
 | T-07 | Escrutinio con mesa abierta | 404 | CA-11 |
-| T-08 | `operador_sub == revisor_sub` | 403 | CA-09 |
+| T-08 | Operador del acta (con rol REVISOR) revisa, resuelve o verifica firmas | 403 `AMBITO_NO_AUTORIZADO`, sin cambios | CA-09 |
 | T-09 | Cierre con discrepancia | 409 `CIERRE_BLOQUEADO` | CA-07, CA-09 |
 | T-10 | Evento reenviado y reinicio | Total 140, sin duplicar | CA-10 |
 | T-11 | Cada dependencia caída | 503 y ningún estado de aprobación | RNF-08 |

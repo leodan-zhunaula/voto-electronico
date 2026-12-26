@@ -41,7 +41,8 @@ def test_t07_escrutinio_con_mesa_abierta():
 
 @pendiente
 def test_t08_auto_aprobacion():
-    """operador_sub == revisor_sub -> 409 (probar en dominio: por rol seria 403). CA-09"""
+    """Con rol REVISOR, quien cargo el acta, concilio o corrigio (operador_sub) -> 403 AMBITO_NO_AUTORIZADO
+    al revisar, resolver o verificar firmas, sin cambios de estado. CA-09"""
 
 
 @pendiente
