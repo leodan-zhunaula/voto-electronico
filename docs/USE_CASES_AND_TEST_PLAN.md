@@ -40,7 +40,7 @@ flowchart LR
 - **Actor:** cabina. **Ruta:** `POST /urna/sufragios`. **Depende de:** clave pública (identity) y papeletas (electoral).
 - **Pre:** firma válida, mesa abierta.
 - **Flujo:** pasos 1–5 de `IDEMPOTENCY_CONTRACT.md`, en una transacción.
-- **Reglas (ADR-010 §8):** cada papeleta se clasifica por separado y tiene botones **Nulo** y **Blanco**; la cabina admite una sola marca (N18) y envía `VALIDO` con ella, `BLANCO` sin marca y `NULO` solo con su botón. `ballot` responde 422 ante papeletas repetidas, faltantes o ajenas, `VALIDO` fuera de límites u opciones ajenas; no guarda ni consume la credencial.
+- **Reglas (ADR-010 §8):** cada papeleta se clasifica por separado y tiene botones **Nulo** y **Blanco**; la cabina no deja marcar más de `max` (N18) y envía `VALIDO` con las marcas, `BLANCO` sin ninguna y `NULO` solo con su botón. `ballot` responde 422 ante papeletas repetidas, faltantes o ajenas, `VALIDO` fuera de límites u opciones ajenas; no guarda ni consume la credencial.
 - **Respuestas:** 201 nuevo · 200 reintento idéntico · 400 · 401 — · 403 `FIRMA_INVALIDA` · 404 — · 409 `CREDENCIAL_CANJEADA` o `SUFRAGIO_CERRADO` · 422 · 503.
 - **Post:** todas las papeletas o ninguna. Tras el cierre, un token ya canjeado responde 200 sin comparar.
 - **Trazabilidad:** RF-33 a 35 · CA-03, CA-04.
@@ -90,7 +90,7 @@ Orden: contrato (ya ejecutable) → urna → integración por caso.
 | T-11 | Cada dependencia caída | 503 y ningún estado de aprobación | RNF-08 |
 | T-12 | Papeleta repetida, faltante o ajena a la mesa | 422, sin filas; el reintento corregido da 201 | CA-03 |
 | T-13 | `VALIDO` con 2 marcas (máximo 1) o 4 (máximo 3); opción ajena | 422, sin filas | CA-05 |
-| T-14 | Cabina: pasar sin marcar; marcar una; marcar otra después; botón Nulo | `BLANCO` indicado en el resumen; `VALIDO`; `VALIDO` solo con la última; `NULO` | CA-05 |
+| T-14 | Cabina: pasar sin marcar; tocar una marcada; con máximo 1, tocar otra; con máximo 3, tocar una cuarta; botón Nulo | `BLANCO` indicado en el resumen; se desmarca; queda la última; no se marca; `NULO` | CA-05 |
 | T-15 | Fallo al guardar la tercera papeleta | Ninguna fila ni credencial canjeada | CA-03 |
 | T-16 | Tablas tras el cierre (opción B) | Nada agrupa las marcas de una papeleta; permisos intactos | CA-03 |
 | T-17 | Invariantes por papeleta antes del snapshot | Se cumplen; si no, sin snapshot e incidente | CA-05 |
@@ -101,16 +101,14 @@ Orden: contrato (ya ejecutable) → urna → integración por caso.
 | `pap_alcaldia` | Alcaldía | 1 | 1 |
 | `pap_prefectura` | Prefectura (binomio) | 1 | 1 |
 | `pap_concejalia` | Concejalía (lista cerrada) | 1 | 1 |
-| `pap_cpccs_mujeres` | CPCCS mujeres | 1 | 1 |
-| `pap_cpccs_hombres` | CPCCS hombres | 1 | 1 |
+| `pap_cpccs_mujeres` | CPCCS mujeres | 1 | 3 |
+| `pap_cpccs_hombres` | CPCCS hombres | 1 | 3 |
 | `pap_cpccs_pueblos` | CPCCS pueblos y nacionalidades | 1 | 1 |
 
-Se muestran en ese orden; ejemplo en `papeletas-seccional-cpccs-jrv011.json`. `min` y `max` cuentan para un voto `VALIDO`; las seis admiten blanco y nulo. Presidencia y asambleístas pertenecen a las generales, en papeletas separadas. El número de papeletas es configurable: nada en el código debe asumir seis.
-
-La multiselección (RF-11, RF-22, CA-01) sigue en los contratos de `electoral`, `ballot` y `results`, y se prueba por API; la cabina no la ofrece (N18, [M-13](MEJORAS.md)).
+Se muestran en ese orden; ejemplo en `papeletas-seccional-cpccs-jrv011.json`. `min` y `max` cuentan para un voto `VALIDO`; las seis admiten blanco y nulo. Presidencia y asambleístas pertenecen a las generales, en papeletas separadas. El número de papeletas es configurable: nada en el código debe asumir seis. Los máximos salen de la configuración de cada papeleta.
 
 ## Escenario: elecciones generales (datos ficticios)
-Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`, máx. 1) son papeletas separadas. Es el que usan los ejemplos de los contratos; `resultados-multiseleccion.json` ilustra el CPCCS en un proceso distinto (`7a1d4c52-…`, mesas `JRV-101` y `JRV-102`), con su configuración en `papeletas-cpccs-jrv101.json`; es un caso de contrato, no de cabina.
+Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`, máx. 1) son papeletas separadas. Es el que usan los ejemplos de los contratos; `resultados-multiseleccion.json` ilustra el CPCCS en un proceso distinto (`7a1d4c52-…`, mesas `JRV-101` y `JRV-102`), con su configuración en `papeletas-cpccs-jrv101.json`.
 
 | ID | Prueba | Esperado | CA |
 |---|---|---|---|

@@ -176,10 +176,10 @@
       "papeleta_id": "pap_cpccs_mujeres",
       "titulo": "CPCCS mujeres",
       "circunscripcion_nombre": "Nacional",
-      "modalidad": "UNINOMINAL",
+      "modalidad": "MULTISELECCION",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,
-      "max_selecciones": 1,
+      "max_selecciones": 3,
       "admite_blanco": true,
       "admite_nulo": true,
       "opciones": [
@@ -224,6 +224,20 @@
               "fotografia_url": null
             }
           ]
+        },
+        {
+          "opcion_id": "opc_muj_d",
+          "etiqueta": "Candidatura D",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MUJ D",
+              "fotografia_url": null
+            }
+          ]
         }
       ],
       "dignidad_id": "dig_cpccs_mujeres",
@@ -233,10 +247,10 @@
       "papeleta_id": "pap_cpccs_hombres",
       "titulo": "CPCCS hombres",
       "circunscripcion_nombre": "Nacional",
-      "modalidad": "UNINOMINAL",
+      "modalidad": "MULTISELECCION",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,
-      "max_selecciones": 1,
+      "max_selecciones": 3,
       "admite_blanco": true,
       "admite_nulo": true,
       "opciones": [
@@ -278,6 +292,20 @@
             {
               "cargo": "CONSEJERO_CPCCS",
               "nombres": "Persona Ficticia HOM C",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_hom_d",
+          "etiqueta": "Candidatura D",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERO_CPCCS",
+              "nombres": "Persona Ficticia HOM D",
               "fotografia_url": null
             }
           ]

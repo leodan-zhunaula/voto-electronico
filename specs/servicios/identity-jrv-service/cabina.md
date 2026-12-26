@@ -34,8 +34,11 @@ La cabina no traduce códigos de territorio ni consulta otros servicios para est
 - Diseño neutral: todas las opciones con el mismo tamaño y jerarquía (RNF-07).
 
 ## Comportamiento, por papeleta
-- **Una sola marca (N18):** marcar otra opción reemplaza la anterior. No existe el exceso de marcas ni un aviso para ese caso.
-- **Nulo** o **Blanco** quitan la marca y quedan resaltados. Marcar una opción quita ese estado. El botón **Nulo** es la única forma de anular.
+- **Tocar marca y desmarca:** tocar una opción sin marcar la marca; tocarla marcada la desmarca.
+- **Tope (N18):** el máximo es `max_selecciones` de cada papeleta, que se configura en `electoral`. La cabina nunca deja marcar de más: no existe el exceso ni se anula por eso.
+- **Papeletas de una marca** (`max_selecciones` = 1): tocar otra opción reemplaza la anterior.
+- **Selección múltiple** (`max_selecciones` > 1): al llegar al máximo, las demás no se marcan; para cambiar, primero se desmarca una. La pantalla muestra cuántas van (p. ej., «2 de 3»).
+- **Nulo** o **Blanco** quitan las marcas y quedan resaltados. Marcar una opción quita ese estado. El botón **Nulo** es la única forma de anular.
 - **Siguiente** está siempre habilitado. Sin marca ni botón, la papeleta queda en `BLANCO` automáticamente y el resumen lo indica antes de confirmar.
 - **Atrás** conserva lo elegido.
 - Tras la última, pantalla de resumen con la clasificación de cada papeleta y **Confirmar voto** (RF-33). El boceto no la incluye. Desde ahí se puede volver a cualquier papeleta para cambiarla. Solo al confirmar se envían todas juntas.
@@ -50,7 +53,7 @@ La cabina no traduce códigos de territorio ni consulta otros servicios para est
 - **Vigencia (N19):** 180 s para ingresarlo. Como la cabina firma al ingresar, el plazo termina con la firma y no corre durante la votación. Un código firmado queda reservado para el reintento N8, y uno vencido hasta regenerarse; ambos se liberan al cerrar su mesa.
 - **Regenerar:** solo si venció sin firma; mientras esté vigente, `409`. El código anterior deja de servir.
 - **Si el código vence entre la sesión y la firma:** `/cabina/firmas` responde `409`; no se muestran papeletas y el votante pide otro código.
-- **Credencial en memoria:** la cabina la conserva solo en memoria hasta confirmar. Si el equipo se apaga o se recarga la página, se pierde y no se reemite: se registra un incidente ([M-14](../../../docs/MEJORAS.md)).
+- **Credencial en memoria:** la cabina la conserva solo en memoria hasta confirmar. Si el equipo falla, se apaga o recarga la página, se pierde y no se reemite: el votante ya no puede votar y se registra un incidente (N19).
 - **Cierre:** como votar no tiene límite, el presidente confirma las cabinas vacías (N6) antes de cerrar; un voto sin confirmar al cierre recibe `409 SUFRAGIO_CERRADO`.
 - **Sesión:** `/cabina/sesiones` responde `404` a un código inexistente, vencido o ya firmado.
 - **Límites** (configurables, valores iniciales), con un contador común a `/sesiones` y `/firmas` que solo cuenta fallos: 10 en 60 s por origen y 30 en 60 s en total. Al superarlos, `429 DEMASIADOS_INTENTOS` con `Retry-After`.

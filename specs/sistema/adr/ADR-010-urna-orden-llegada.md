@@ -103,9 +103,9 @@ Las reglas por papeleta (`min_selecciones`, `max_selecciones`, `admite_blanco`, 
 |---|---|
 | Botón **Blanco**, o ninguna opción | `BLANCO`, `selecciones: []` |
 | Botón **Nulo** | `NULO`, `selecciones: []` |
-| Una opción | `VALIDO` con esa marca |
+| Entre `min` y `max` | `VALIDO` con las marcas |
 
-La cabina admite **una sola marca por papeleta** (N18): otra marca reemplaza la anterior, así que solo el botón **Nulo** anula.
+La cabina **no deja marcar más de `max`** (N18), así que solo el botón **Nulo** anula. Con `max` = 1, otra marca reemplaza la anterior; con `max` mayor, hay que desmarcar para cambiar.
 
 Cada papeleta tiene sus botones **Nulo** y **Blanco** y se clasifica sola (pantalla en `specs/servicios/identity-jrv-service/cabina.md`): un nulo o blanco en una no afecta a las demás, que se envían y cuentan por separado. La cabina muestra la clasificación antes de confirmar, también el blanco automático de una papeleta sin marcar.
 

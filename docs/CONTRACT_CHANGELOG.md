@@ -1,7 +1,7 @@
 # Changelog
 ## 1.0.0-draft.5 · 2026-12-26 (reglas de cabina de P8; campos propuestos, pendientes de P1 y P2)
 - `papeletas-jrv` (y con él `cabina-sesion-response` y `previsualizacion`): **obligatorios** `presentacion` {`proceso_nombre`, `recinto_nombre`} y `circunscripcion_nombre` por papeleta. Afecta a P1 (los produce) y a P2, P3, P4 y P6 (los reciben).
-- Cabina: una marca por papeleta y blanco automático al pasar (N18); 180 s para ingresar y votación sin límite (N19). Sin cambios de rutas ni en `ballot`.
+- Cabina: marcas hasta `max_selecciones` sin excederlo y blanco automático al pasar (N18); 180 s para ingresar y votación sin límite (N19). Sin cambios de rutas ni en `ballot`.
 - Ejemplo nuevo de seis papeletas: `papeletas-seccional-cpccs-jrv011.json`.
 
 ## 1.0.0-draft.4 · 2026-12-26 (correcciones de la revisión del PR #1)

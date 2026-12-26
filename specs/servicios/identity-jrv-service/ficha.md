@@ -49,7 +49,7 @@ Al cerrar el sufragio se reescribe `habilitaciones` y nunca se guarda la hora de
 ESTADOS.md secciones 3 y 4.
 
 ## 8. Reglas de negocio
-RF-23, 24, 28 a 30, 36 a 39: asignación única, sin doble habilitación, urna vacía al instalar y abrir, una credencial por habilitación, incidente por descuadre, quien resuelve no registró. Cabina: una marca por papeleta (N18), código de 180 s para ingresar y votación sin límite de tiempo (N19); detalle en `cabina.md`.
+RF-23, 24, 28 a 30, 36 a 39: asignación única, sin doble habilitación, urna vacía al instalar y abrir, una credencial por habilitación, incidente por descuadre, quien resuelve no registró. Cabina: marcas hasta `max_selecciones` sin excederlo (N18), código de 180 s para ingresar y votación sin límite de tiempo (N19); detalle en `cabina.md`.
 
 ## 9. Roles y permisos
 Columna «Quién» de la tabla y `x-roles` / `x-servicios` en OpenAPI. Ámbito según AUTH_CONTRACT.
