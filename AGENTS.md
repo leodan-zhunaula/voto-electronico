@@ -18,6 +18,15 @@ En las dos fases:
 
 Para explicar, investigar o revisar no cambies archivos. Si no sabes en qué fase está el proyecto, es la 1.
 
+## Aportes y aprobación
+- Cualquiera puede sugerir cambios y abrir PR (`feat`, `fix`, documentación, etc.).
+- Persona 8, dueña del repositorio, aprueba y hace el merge.
+- Todo PR pasa las pruebas mínimas (`python tools/validar_contratos.py` y `pytest tests`) y, si cambia código, trae y pasa sus propias pruebas.
+- Un PR solo de documentación no necesita pruebas propias.
+
+## Registro obligatorio para agentes
+Todo trabajo que cambie archivos deja su registro en el mismo PR, en `docs/bitacora/` (formato en su `README.md`): qué cambió, qué se decidió y quién lo decidió, qué se probó y qué queda pendiente. No reemplaza a los ADR, al `CONTRACT_CHANGELOG.md` ni a `odd/tasks/`: los enlaza.
+
 ## Qué leer antes de tocar un servicio
 1. `specs/CONTEXTO.md` y los RF, RNF y CA del servicio en `specs/REQUISITOS.md`
 2. Su carpeta `specs/servicios/<servicio>/`: `README.md`, `ficha.md`, `openapi.yaml`, `schemas/`, `examples/`, `datos.md`
