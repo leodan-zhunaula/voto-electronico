@@ -9,3 +9,4 @@
 | `CONTRACT_REVIEW_WORKFLOW.md`, `CONTRACT_REVIEW_CHECKLIST.md` | Cómo proponer y revisar cambios |
 | `PROPIEDAD_ARCHIVOS.md` | De quién es cada archivo |
 | `ANALISIS_INTEGRACION.md`, `CONTRACT_CHANGELOG.md` | Problemas encontrados y cambios |
+| [`MEJORAS.md`](MEJORAS.md) | Posibles mejoras ante bugs, fallos o decisiones no contempladas |
