@@ -44,4 +44,4 @@ El middleware valida los claims contra el schema **después** de verificar la fi
 - Esquema propuesto: RSABSSA-SHA384-PSS-Deterministic (RFC 9474), RSA 2048, mensaje = token aleatorio de 32 bytes. En el navegador se puede evaluar `@cloudflare/blindrsa-ts`; en Python la firma es la operación RSA privada sobre el mensaje cegado, validando su rango. Persona 3 confirma y prueba con los vectores del RFC.
 
 ## Cabina (sin JWT)
-`codigo_cabina` → `POST /cabina/sesiones` (mesa, clave pública y papeletas) → cegar en el navegador → `POST /cabina/firmas` → descegar → `POST /urna/sufragios`. `ballot-service` no recibe `sub`, identidad ni código de cabina.
+`codigo_cabina` → `POST /cabina/sesiones` (mesa, clave pública y papeletas) → cegar en el navegador → `POST /cabina/firmas` → descegar → votar → `POST /urna/sufragios`. Todo hasta descegar ocurre al ingresar el código; votar no tiene límite de tiempo (N19). `ballot-service` no recibe `sub`, identidad ni código de cabina.

@@ -2,6 +2,23 @@
 
 Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 
+## Recorrido del votante
+1. **En la mesa:** presenta su documento (identificador ficticio), un miembro de la JRV lo valida en el padrón y el votante firma. Esa firma es física: el sistema no la guarda.
+2. **Código:** la mesa genera un código de 6 dígitos con 180 s para ingresarlo en la cabina. Si vence, el votante pide otro.
+3. **Ingreso:** la cabina valida el código y de inmediato, sin que el votante haga nada más, pide la firma ciega (`/cabina/sesiones` y `/cabina/firmas` seguidas). Las papeletas se muestran solo con la firma recibida.
+4. **Votación:** desde ahí **no hay límite de tiempo**: la cabina no muestra cuenta regresiva ni cierra la sesión por inactividad.
+5. **Revisión y confirmación:** se envían todas las papeletas juntas.
+
+## Encabezado
+| Dato | Campo de `configuracion` (respuesta de `/cabina/sesiones`) |
+|---|---|
+| Proceso | `presentacion.proceso_nombre` |
+| Recinto o unidad educativa | `presentacion.recinto_nombre` |
+| Mesa | `jrv_id` |
+| Territorio de cada papeleta | `papeletas[].circunscripcion_nombre` |
+
+La cabina no traduce códigos de territorio ni consulta otros servicios para estos textos. Antes de ingresar el código aún no los tiene: en esa pantalla se muestran solo si el equipo los recibe por configuración de despliegue.
+
 ## Pantalla de una papeleta
 | Zona | Contenido |
 |---|---|
@@ -12,14 +29,16 @@ Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 | Pie | Botones **Atrás** y **Siguiente** |
 
 - Binomio: una opción con dos fotos. Lista cerrada: un solo casillero para toda la lista. CPCCS: un casillero por candidatura.
-- La cantidad de pestañas sale de la configuración; no asumir cuatro.
+- Las papeletas se muestran en el orden en que llegan. En las seccionales con CPCCS son seis: Alcaldía, Prefectura, Concejalía, CPCCS mujeres, CPCCS hombres y CPCCS pueblos y nacionalidades.
+- La cantidad de pestañas sale de la configuración; no asumir un número fijo. Si no caben, «Tus papeletas» es un carrusel con botones y desplazamiento.
 - Diseño neutral: todas las opciones con el mismo tamaño y jerarquía (RNF-07).
 
 ## Comportamiento, por papeleta
-- **Nulo** o **Blanco** quitan las marcas y quedan resaltados. Marcar una opción quita ese estado.
-- **Siguiente** sin marcas ni botón: `BLANCO`. Con más marcas que el máximo: aviso y `NULO` si se continúa.
+- **Una sola marca (N18):** marcar otra opción reemplaza la anterior. No existe el exceso de marcas ni un aviso para ese caso.
+- **Nulo** o **Blanco** quitan la marca y quedan resaltados. Marcar una opción quita ese estado. El botón **Nulo** es la única forma de anular.
+- **Siguiente** está siempre habilitado. Sin marca ni botón, la papeleta queda en `BLANCO` automáticamente y el resumen lo indica antes de confirmar.
 - **Atrás** conserva lo elegido.
-- Tras la última, pantalla de resumen con la clasificación de cada papeleta y **Confirmar voto** (RF-33). El boceto no la incluye. Solo entonces se envían todas juntas.
+- Tras la última, pantalla de resumen con la clasificación de cada papeleta y **Confirmar voto** (RF-33). El boceto no la incluye. Desde ahí se puede volver a cualquier papeleta para cambiarla. Solo al confirmar se envían todas juntas.
 
 ## Privacidad
 - Cargar todas las imágenes al abrir la sesión, nunca al elegir: una petición por opción delataría el voto.
@@ -28,8 +47,11 @@ Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 ## Códigos de cabina y límites (N16, aprobado por P8; revisa P2)
 - Seis dígitos generados con un generador criptográfico. Se guarda `HMAC-SHA256(secreto del servidor, código)`, nunca el código.
 - **Alcance:** único en todas las mesas, porque `/cabina/sesiones` recibe solo el código. Un índice único lo garantiza; si choca, se genera otro (tras 5 intentos, `503`).
-- **Vigencia:** 180 s hasta firmar. Un código firmado queda reservado para el reintento N8, y uno vencido hasta regenerarse; ambos se liberan al cerrar su mesa.
+- **Vigencia (N19):** 180 s para ingresarlo. Como la cabina firma al ingresar, el plazo termina con la firma y no corre durante la votación. Un código firmado queda reservado para el reintento N8, y uno vencido hasta regenerarse; ambos se liberan al cerrar su mesa.
 - **Regenerar:** solo si venció sin firma; mientras esté vigente, `409`. El código anterior deja de servir.
+- **Si el código vence entre la sesión y la firma:** `/cabina/firmas` responde `409`; no se muestran papeletas y el votante pide otro código.
+- **Credencial en memoria:** la cabina la conserva solo en memoria hasta confirmar. Si el equipo se apaga o se recarga la página, se pierde y no se reemite: se registra un incidente ([M-14](../../../docs/MEJORAS.md)).
+- **Cierre:** como votar no tiene límite, el presidente confirma las cabinas vacías (N6) antes de cerrar; un voto sin confirmar al cierre recibe `409 SUFRAGIO_CERRADO`.
 - **Sesión:** `/cabina/sesiones` responde `404` a un código inexistente, vencido o ya firmado.
 - **Límites** (configurables, valores iniciales), con un contador común a `/sesiones` y `/firmas` que solo cuenta fallos: 10 en 60 s por origen y 30 en 60 s en total. Al superarlos, `429 DEMASIADOS_INTENTOS` con `Retry-After`.
 - **Origen detrás del proxy:** `identity` ve la dirección del proxy. Sin más, todas las cabinas serían un solo origen y 10 fallos las bloquearían a todas. El proxy **sobrescribe** `X-Forwarded-For` con la dirección del cliente e `identity` solo la acepta si la conexión viene del proxy; el puerto del servicio no se publica. Se prueba con el despliegue real antes de usarlo.

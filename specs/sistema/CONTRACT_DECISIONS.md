@@ -44,3 +44,6 @@ N1 (arriba) y N2 a N8. Cambios posteriores, por PR y ADR.
 | N15 | Cierre efectivo en `ballot` y reintento N8 con el cierre en curso (ADR-011, opción A) | P2, P3, independiente |
 | N16 | Cabina: código de 6 dígitos; 10 fallos por origen y 30 en total por minuto; `/cabina/*` restringida a la red de las cabinas | P2 |
 | N17 | `jwt-usuario` rechaza claves de `ambito` que el rol no usa | P2 y consumidores |
+| N18 | Cabina: una sola marca por papeleta; solo el botón **Nulo** anula; pasar sin marcar es blanco automático, visible en el resumen | P2, P3 |
+| N19 | El código vale 180 s para ingresar; la votación no tiene límite de tiempo. Propuesto para cumplirlo: firma ciega al ingresar | P2, P3 |
+| N20 | El contrato entrega a la cabina los textos que muestra. Propuestos: `presentacion` y `circunscripcion_nombre` en `papeletas-jrv` | P1, P2 |

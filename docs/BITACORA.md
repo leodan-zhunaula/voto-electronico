@@ -17,6 +17,13 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 
 ---
 
+## 2026-12-26 · Reglas de cabina · rama `claude/project-thread-ipjr3g`
+- Quién: Persona 8 y Claude · Fase: SDD
+- Hecho: una marca por papeleta, seis papeletas, datos del recinto en el contrato y código de 180 s solo para ingresar ([contratos](CONTRACT_CHANGELOG.md)).
+- Decidido (P8): N18 a N20; la firma al ingresar y los nombres de los campos son propuesta.
+- Probado: validador; `pytest tests`, 358 aprobadas y 36 omitidas (PostgreSQL y servicios sin implementar).
+- Pendiente: revisión de P1, P2 y P3; [M-13](MEJORAS.md) y [M-14](MEJORAS.md); ajustar Figma (Siguiente habilitado y seis papeletas).
+
 ## 2026-12-26 · Aportes y bitácora · PR #2
 - Quién: Persona 8 y Claude · Fase: SDD
 - Hecho: reglas de aportes y destino de cada registro en `AGENTS.md`; esta bitácora; sin auditoría antigua ni tablas repetidas.

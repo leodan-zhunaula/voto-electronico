@@ -8,10 +8,15 @@
     "parroquia": "170150",
     "exterior": false
   },
+  "presentacion": {
+    "proceso_nombre": "Elecciones seccionales (ficticias)",
+    "recinto_nombre": "Unidad Educativa Ficticia Monte Azul"
+  },
   "papeletas": [
     {
       "papeleta_id": "pap_prefecto_17",
       "titulo": "Prefectura Pichincha (ficticia)",
+      "circunscripcion_nombre": "Provincia Pichincha",
       "modalidad": "BINOMIO",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,

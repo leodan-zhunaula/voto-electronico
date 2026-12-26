@@ -8,10 +8,15 @@
     "parroquia": "090150",
     "exterior": false
   },
+  "presentacion": {
+    "proceso_nombre": "Elecciones generales (ficticias)",
+    "recinto_nombre": "Unidad Educativa Ficticia Río Claro"
+  },
   "papeletas": [
     {
       "papeleta_id": "pap_pres",
       "titulo": "Presidencia (muestra academica)",
+      "circunscripcion_nombre": "Nacional",
       "modalidad": "UNINOMINAL",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,
@@ -64,6 +69,7 @@
     {
       "papeleta_id": "pap_asamb",
       "titulo": "Asambleistas (muestra academica)",
+      "circunscripcion_nombre": "Provincia Guayas",
       "modalidad": "LISTA_CERRADA",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,

@@ -21,7 +21,7 @@ flowchart LR
 - **Antes:** la instalación carga `mesas_config` en ballot (N10); si falla, 503 y la mesa no abre.
 - **Actor:** miembro de JRV. **Ruta:** `POST /jrv/{jrv_id}/habilitaciones`. **Depende de:** base de identity.
 - **Pre:** mesa `ABIERTA`, elector del padrón de esa mesa.
-- **Flujo:** valida rol y ámbito → verifica elector → inserta `UNIQUE(proceso_id, elector_ref)` → entrega código de 180 s.
+- **Flujo:** el votante presenta su documento → el miembro lo busca y valida → el votante firma en la mesa (en papel; no se guarda en el sistema) → el servicio valida rol, ámbito y elector e inserta `UNIQUE(proceso_id, elector_ref)` → entrega un código con 180 s para ingresarlo. Si vence, se genera otro.
 - **Errores:** 400 cuerpo inválido · 401 · 403 ámbito · 404 elector no encontrado · 409 código vigente, ya firmado o mesa cerrada o cerrando · 422 no elegible · 503 base no disponible.
 - **Post:** una sola fila por elector. Con dos peticiones simultáneas, una gana y la otra recibe 409.
 - **Trazabilidad:** RF-30, RF-31 · CA-02.
@@ -30,6 +30,7 @@ flowchart LR
 - **Actor:** cabina. **Rutas:** `POST /cabina/sesiones`, `POST /cabina/firmas`. **Depende de:** electoral (papeletas).
 - **Pre:** código vigente.
 - **Imágenes:** con la sesión válida la cabina carga logotipos y fotos de `electoral` (N9).
+- **Cuándo:** todo el flujo ocurre al ingresar el código, antes de mostrar papeletas; después no hay límite de tiempo (N19).
 - **Flujo:** sesión (no consume) → cegar token en el navegador → firmar → `expira_en = NULL`, guardar `SHA-256(mensaje_cegado)` → descegar.
 - **Errores:** 400 · 401/403 — (sin JWT) · 404 código inexistente (solo `/sesiones`) · 409 código no vigente, usado con otro mensaje o mesa cerrada · 422 regla · 429 · 503 (`/sesiones`).
 - **Post:** `FIRMADA`. El mismo mensaje devuelve la misma firma (N8). Token perdido → incidente, sin reemisión.
@@ -39,7 +40,7 @@ flowchart LR
 - **Actor:** cabina. **Ruta:** `POST /urna/sufragios`. **Depende de:** clave pública (identity) y papeletas (electoral).
 - **Pre:** firma válida, mesa abierta.
 - **Flujo:** pasos 1–5 de `IDEMPOTENCY_CONTRACT.md`, en una transacción.
-- **Reglas (ADR-010 §8):** cada papeleta se clasifica por separado y tiene botones **Nulo** y **Blanco**; la cabina envía `BLANCO` sin marcas, `VALIDO` dentro de los límites y `NULO` si se excede el máximo. `ballot` responde 422 ante papeletas repetidas, faltantes o ajenas, `VALIDO` fuera de límites u opciones ajenas; no guarda ni consume la credencial.
+- **Reglas (ADR-010 §8):** cada papeleta se clasifica por separado y tiene botones **Nulo** y **Blanco**; la cabina admite una sola marca (N18) y envía `VALIDO` con ella, `BLANCO` sin marca y `NULO` solo con su botón. `ballot` responde 422 ante papeletas repetidas, faltantes o ajenas, `VALIDO` fuera de límites u opciones ajenas; no guarda ni consume la credencial.
 - **Respuestas:** 201 nuevo · 200 reintento idéntico · 400 · 401 — · 403 `FIRMA_INVALIDA` · 404 — · 409 `CREDENCIAL_CANJEADA` o `SUFRAGIO_CERRADO` · 422 · 503.
 - **Post:** todas las papeletas o ninguna. Tras el cierre, un token ya canjeado responde 200 sin comparar.
 - **Trazabilidad:** RF-33 a 35 · CA-03, CA-04.
@@ -89,7 +90,7 @@ Orden: contrato (ya ejecutable) → urna → integración por caso.
 | T-11 | Cada dependencia caída | 503 y ningún estado de aprobación | RNF-08 |
 | T-12 | Papeleta repetida, faltante o ajena a la mesa | 422, sin filas; el reintento corregido da 201 | CA-03 |
 | T-13 | `VALIDO` con 2 marcas (máximo 1) o 4 (máximo 3); opción ajena | 422, sin filas | CA-05 |
-| T-14 | Cabina: 0 marcas, dentro del límite, sobre el máximo | `BLANCO`, `VALIDO`, `NULO` | CA-05 |
+| T-14 | Cabina: pasar sin marcar; marcar una; marcar otra después; botón Nulo | `BLANCO` indicado en el resumen; `VALIDO`; `VALIDO` solo con la última; `NULO` | CA-05 |
 | T-15 | Fallo al guardar la tercera papeleta | Ninguna fila ni credencial canjeada | CA-03 |
 | T-16 | Tablas tras el cierre (opción B) | Nada agrupa las marcas de una papeleta; permisos intactos | CA-03 |
 | T-17 | Invariantes por papeleta antes del snapshot | Se cumplen; si no, sin snapshot e incidente | CA-05 |
@@ -98,14 +99,18 @@ Orden: contrato (ya ejecutable) → urna → integración por caso.
 | `papeleta_id` | Dignidad | Mín. | Máx. |
 |---|---|---|---|
 | `pap_alcaldia` | Alcaldía | 1 | 1 |
-| `pap_cpccs_mujeres` | CPCCS mujeres | 1 | 3 |
-| `pap_cpccs_hombres` | CPCCS hombres | 1 | 3 |
+| `pap_prefectura` | Prefectura (binomio) | 1 | 1 |
+| `pap_concejalia` | Concejalía (lista cerrada) | 1 | 1 |
+| `pap_cpccs_mujeres` | CPCCS mujeres | 1 | 1 |
+| `pap_cpccs_hombres` | CPCCS hombres | 1 | 1 |
 | `pap_cpccs_pueblos` | CPCCS pueblos y nacionalidades | 1 | 1 |
 
-`min` y `max` cuentan para un voto `VALIDO`; las cuatro admiten blanco y nulo. En una elección real se añaden prefectura y concejales o juntas según el territorio. Presidencia y asambleístas pertenecen a las generales, en papeletas separadas. El número de papeletas es configurable: nada en el código debe asumir cuatro.
+Se muestran en ese orden; ejemplo en `papeletas-seccional-cpccs-jrv011.json`. `min` y `max` cuentan para un voto `VALIDO`; las seis admiten blanco y nulo. Presidencia y asambleístas pertenecen a las generales, en papeletas separadas. El número de papeletas es configurable: nada en el código debe asumir seis.
+
+La multiselección (RF-11, RF-22, CA-01) sigue en los contratos de `electoral`, `ballot` y `results`, y se prueba por API; la cabina no la ofrece (N18, [M-13](MEJORAS.md)).
 
 ## Escenario: elecciones generales (datos ficticios)
-Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`, máx. 1) son papeletas separadas. Es el que usan los ejemplos de los contratos; `resultados-multiseleccion.json` ilustra el CPCCS en un proceso distinto (`7a1d4c52-…`, mesas `JRV-101` y `JRV-102`), con su configuración en `papeletas-cpccs-jrv101.json`.
+Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`, máx. 1) son papeletas separadas. Es el que usan los ejemplos de los contratos; `resultados-multiseleccion.json` ilustra el CPCCS en un proceso distinto (`7a1d4c52-…`, mesas `JRV-101` y `JRV-102`), con su configuración en `papeletas-cpccs-jrv101.json`; es un caso de contrato, no de cabina.
 
 | ID | Prueba | Esperado | CA |
 |---|---|---|---|
@@ -125,5 +130,7 @@ Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`,
 | T-31 | Reintento N8 con cierre en curso y tras `SUFRAGIO_CERRADO` | 200 misma firma; después 409 | CA-05 |
 | T-32 | Códigos: colisión entre mesas, regeneración y límite de intentos | Código único; el anterior no sirve; 429 con `Retry-After` | CA-02 |
 | T-33 | Token de un rol con ámbito incompleto, sobrante o ajeno | 401 si no cumple el schema; 403 si es de otra mesa | CA-11 |
+| T-34 | Código ingresado a los 179 s y a los 181 s; confirmar el voto 10 minutos después de ingresar | Entra; 404 y se pide otro código; 201 | CA-02 |
+| T-35 | Encabezado de la cabina | Proceso, recinto, mesa y circunscripción salen de `/cabina/sesiones` | CA-04 |
 
 Las pruebas de la urna contra PostgreSQL están en `tests/integration/test_urna_cierre_pg.py`; necesitan `URNA_TEST_DSN` (servidor desechable) y prueban el SQL, no el servicio.

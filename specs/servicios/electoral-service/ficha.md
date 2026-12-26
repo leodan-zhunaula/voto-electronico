@@ -49,7 +49,7 @@ Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/exampl
 ESTADOS.md secciones 1 y 2.
 
 ## 8. Reglas de negocio
-RF-01 a 22 y 26-27: unicidad, inactivación lógica, solo inscripciones HABILITADA pasan a papeleta, preguntas sin organización obligatoria, papeletas por territorio de la mesa, 409 a todo cambio tras publicar.
+RF-01 a 22 y 26-27: unicidad, inactivación lógica, solo inscripciones HABILITADA pasan a papeleta, preguntas sin organización obligatoria, papeletas por territorio de la mesa, 409 a todo cambio tras publicar. `papeletas-jrv` entrega los textos de la cabina (`presentacion`, `circunscripcion_nombre`) y las papeletas en el orden en que se muestran (N20).
 
 ## 9. Roles y permisos
 Columna «Quién» de la tabla y `x-roles` / `x-servicios` en OpenAPI. Ámbito según AUTH_CONTRACT.
@@ -81,6 +81,7 @@ RF-01..22, 26, 27; CA-01, CA-13..16.
 ## 18. Preguntas pendientes
 - [ ] Diseñar las tablas que faltan (A12) a partir de los schemas.
 - [ ] Reglas de compatibilidad de alianzas y elegibilidad.
+- [ ] P1: revisar los campos de presentación de `papeletas-jrv` (N20).
 - [ ] Segunda vuelta: candidaturas habilitadas por convocatoria.
 
 ## 19. Aprobación de consumidores

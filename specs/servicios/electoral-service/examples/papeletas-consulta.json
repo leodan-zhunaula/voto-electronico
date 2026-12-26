@@ -8,10 +8,15 @@
     "parroquia": "090150",
     "exterior": false
   },
+  "presentacion": {
+    "proceso_nombre": "Consulta popular (ficticia)",
+    "recinto_nombre": "Unidad Educativa Ficticia Río Claro"
+  },
   "papeletas": [
     {
       "papeleta_id": "pap_preg_1",
       "titulo": "Pregunta 1 (ficticia)",
+      "circunscripcion_nombre": "Nacional",
       "modalidad": "CONSULTA",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,
@@ -42,6 +47,7 @@
     {
       "papeleta_id": "pap_preg_2",
       "titulo": "Pregunta 2 (ficticia)",
+      "circunscripcion_nombre": "Nacional",
       "modalidad": "CONSULTA",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,
