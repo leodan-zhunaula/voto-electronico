@@ -33,7 +33,6 @@ paths:
                 clasificacion: VALIDO
                 selecciones:
                 - opc_asam_a
-                - opc_asam_b
       responses:
         '201':
           description: Correcto
@@ -213,7 +212,7 @@ paths:
                   papeleta_id: pap_asamb
                   version: 1
                   reglas_version: R-2026.1
-                  modalidad: MULTISELECCION
+                  modalidad: LISTA_CERRADA
                   dignidad_id: dig_asambleistas
                   pregunta_id: null
                   sufragantes: 80
@@ -221,17 +220,17 @@ paths:
                   opciones:
                   - opcion_id: opc_asam_a
                     etiqueta: Lista A
-                    votos: 80
+                    votos: 42
                   - opcion_id: opc_asam_b
                     etiqueta: Lista B
-                    votos: 50
+                    votos: 30
                   validos: 72
-                  marcas_validas: 130
+                  marcas_validas: 72
                   blancos: 5
                   nulos: 3
                   total: 80
                   generado_en: '2026-12-18T17:05:00-05:00'
-                  hash: sha256:84947fb597844c65b0562468c32416eada3a4b5c8ebdf4f3cb1b737ee1485470
+                  hash: sha256:001e1c0274ae0436e040e69aa3b4debfea0b134edad7f03fe0fb7f9fb914102b
         '200':
           description: 'Repeticion identica: sin nuevos efectos'
           content:
@@ -271,7 +270,7 @@ paths:
                   papeleta_id: pap_asamb
                   version: 1
                   reglas_version: R-2026.1
-                  modalidad: MULTISELECCION
+                  modalidad: LISTA_CERRADA
                   dignidad_id: dig_asambleistas
                   pregunta_id: null
                   sufragantes: 80
@@ -279,17 +278,17 @@ paths:
                   opciones:
                   - opcion_id: opc_asam_a
                     etiqueta: Lista A
-                    votos: 80
+                    votos: 42
                   - opcion_id: opc_asam_b
                     etiqueta: Lista B
-                    votos: 50
+                    votos: 30
                   validos: 72
-                  marcas_validas: 130
+                  marcas_validas: 72
                   blancos: 5
                   nulos: 3
                   total: 80
                   generado_en: '2026-12-18T17:05:00-05:00'
-                  hash: sha256:84947fb597844c65b0562468c32416eada3a4b5c8ebdf4f3cb1b737ee1485470
+                  hash: sha256:001e1c0274ae0436e040e69aa3b4debfea0b134edad7f03fe0fb7f9fb914102b
         '400':
           description: Solicitud mal formada
           content:

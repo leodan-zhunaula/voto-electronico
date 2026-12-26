@@ -78,7 +78,11 @@
               "additionalProperties": false,
               "required": [
                 "opcion_id",
-                "etiqueta"
+                "etiqueta",
+                "numero_lista",
+                "organizacion",
+                "logotipo_url",
+                "candidatos"
               ],
               "properties": {
                 "opcion_id": {
@@ -86,6 +90,66 @@
                 },
                 "etiqueta": {
                   "type": "string"
+                },
+                "numero_lista": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "organizacion": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "logotipo_url": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "candidatos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "cargo",
+                      "nombres",
+                      "fotografia_url"
+                    ],
+                    "properties": {
+                      "cargo": {
+                        "type": "string"
+                      },
+                      "nombres": {
+                        "type": "string"
+                      },
+                      "fotografia_url": {
+                        "anyOf": [
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    }
+                  }
                 }
               }
             },

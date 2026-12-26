@@ -19,7 +19,8 @@
       "type": "string"
     },
     "participo": {
-      "type": "boolean"
+      "type": "boolean",
+      "description": "El elector acudió a sufragar: su habilitación está FIRMADA. No depende del contenido (válido, blanco o nulo) ni consulta la urna."
     },
     "leyenda": {
       "type": "string"

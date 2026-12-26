@@ -45,11 +45,11 @@
     },
     {
       "papeleta_id": "pap_asamb",
-      "modalidad": "MULTISELECCION",
+      "modalidad": "LISTA_CERRADA",
       "snapshot_id": "snp_002_asamb_v1",
       "dignidad_id": "dig_asambleistas",
       "pregunta_id": null,
-      "snapshot_hash": "sha256:8a71afae056248275c9d2891de335833d8b49160ca6a6541cab293c3f16c347c",
+      "snapshot_hash": "sha256:241f99d3f3882f55cb3dbd7bf18903f333d3d36babd71f81e2e0f6562d4ba0ec",
       "acta_id": "ACT-002-ASAMB-V1",
       "archivo_publico_id": "arc_002_asamb_pub",
       "sufragantes": 60,
@@ -57,16 +57,16 @@
         {
           "opcion_id": "opc_asam_a",
           "etiqueta": "Lista A",
-          "votos": 60
+          "votos": 33
         },
         {
           "opcion_id": "opc_asam_b",
           "etiqueta": "Lista B",
-          "votos": 40
+          "votos": 22
         }
       ],
       "validos": 55,
-      "marcas_validas": 100,
+      "marcas_validas": 55,
       "blancos": 3,
       "nulos": 2,
       "total": 60

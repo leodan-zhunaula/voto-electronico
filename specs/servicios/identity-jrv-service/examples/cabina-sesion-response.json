@@ -27,11 +27,41 @@
         "opciones": [
           {
             "opcion_id": "opc_lista_a",
-            "etiqueta": "Lista A"
+            "etiqueta": "Lista A",
+            "numero_lista": "1",
+            "organizacion": "Movimiento Ficticio A",
+            "logotipo_url": null,
+            "candidatos": [
+              {
+                "cargo": "PRESIDENTE",
+                "nombres": "Persona Ficticia A1",
+                "fotografia_url": null
+              },
+              {
+                "cargo": "VICEPRESIDENTE",
+                "nombres": "Persona Ficticia A2",
+                "fotografia_url": null
+              }
+            ]
           },
           {
             "opcion_id": "opc_lista_b",
-            "etiqueta": "Lista B"
+            "etiqueta": "Lista B",
+            "numero_lista": "2",
+            "organizacion": "Movimiento Ficticio B",
+            "logotipo_url": null,
+            "candidatos": [
+              {
+                "cargo": "PRESIDENTE",
+                "nombres": "Persona Ficticia B1",
+                "fotografia_url": null
+              },
+              {
+                "cargo": "VICEPRESIDENTE",
+                "nombres": "Persona Ficticia B2",
+                "fotografia_url": null
+              }
+            ]
           }
         ],
         "dignidad_id": "dig_presidencia",
@@ -40,20 +70,50 @@
       {
         "papeleta_id": "pap_asamb",
         "titulo": "Asambleistas (muestra academica)",
-        "modalidad": "MULTISELECCION",
+        "modalidad": "LISTA_CERRADA",
         "reglas_version": "R-2026.1",
         "min_selecciones": 1,
-        "max_selecciones": 2,
+        "max_selecciones": 1,
         "admite_blanco": true,
         "admite_nulo": true,
         "opciones": [
           {
             "opcion_id": "opc_asam_a",
-            "etiqueta": "Lista A"
+            "etiqueta": "Lista A",
+            "numero_lista": "1",
+            "organizacion": "Movimiento Ficticio A",
+            "logotipo_url": null,
+            "candidatos": [
+              {
+                "cargo": "ASAMBLEISTA",
+                "nombres": "Persona Ficticia A3",
+                "fotografia_url": null
+              },
+              {
+                "cargo": "ASAMBLEISTA",
+                "nombres": "Persona Ficticia A4",
+                "fotografia_url": null
+              }
+            ]
           },
           {
             "opcion_id": "opc_asam_b",
-            "etiqueta": "Lista B"
+            "etiqueta": "Lista B",
+            "numero_lista": "2",
+            "organizacion": "Movimiento Ficticio B",
+            "logotipo_url": null,
+            "candidatos": [
+              {
+                "cargo": "ASAMBLEISTA",
+                "nombres": "Persona Ficticia B3",
+                "fotografia_url": null
+              },
+              {
+                "cargo": "ASAMBLEISTA",
+                "nombres": "Persona Ficticia B4",
+                "fotografia_url": null
+              }
+            ]
           }
         ],
         "dignidad_id": "dig_asambleistas",

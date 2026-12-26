@@ -59,6 +59,20 @@ for f in ("snapshot-jrv001-pres.json", "snapshot-jrv002-pres.json", "snapshot-jr
     if s["hash"] != "sha256:" + hashlib.sha256(canon(s)).hexdigest(): errores.append(f"{f}: hash")
     if s["total"] != s["validos"] + s["blancos"] + s["nulos"]: errores.append(f"{f}: total")
     if s["marcas_validas"] != sum(o["votos"] for o in s["opciones"]): errores.append(f"{f}: marcas")
+
+# Cifras posibles: cada papeleta marca una opcion como maximo una vez y respeta el limite de marcas
+maximos = {p["papeleta_id"]: p["max_selecciones"] for p in ex("papeletas-jrv001.json")["papeletas"]}
+def cifras_posibles(f, d):
+    if isinstance(d, list):
+        for x in d: cifras_posibles(f, x)
+    elif isinstance(d, dict):
+        if "validos" in d and "opciones" in d:
+            v, m = d["validos"], d["marcas_validas"]
+            if any(o["votos"] > v for o in d["opciones"]): errores.append(f"{f}: una opcion supera los validos")
+            if not v <= m <= v * maximos.get(d.get("papeleta_id"), len(d["opciones"])):
+                errores.append(f"{f}: marcas fuera de los limites")
+        for x in d.values(): cifras_posibles(f, x)
+for f in EJEMPLOS: cifras_posibles(f, ex(f))
 for ev, sn in (("evento-jrv001.json", "snapshot-jrv001-pres.json"), ("evento-jrv002.json", "snapshot-jrv002-pres.json")):
     for p, s in zip(ex(ev)["papeletas"], (ex(sn), ex(sn.replace("pres", "asamb")))):
       if any(p[k] != s[k] for k in ("opciones", "validos", "blancos", "nulos", "total")) or p["snapshot_hash"] != s["hash"]:

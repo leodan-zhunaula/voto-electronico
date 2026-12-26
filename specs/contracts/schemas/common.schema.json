@@ -44,7 +44,7 @@
     },
     "modalidad": {
       "type": "string",
-      "description": "UNINOMINAL implica denominador VOTOS_VALIDOS; el resto de valores los define Persona 1."
+      "description": "UNINOMINAL implica denominador VOTOS_VALIDOS; LISTA_CERRADA (una sola lista) usa también VOTOS_VALIDOS; el resto de valores los define Persona 1."
     },
     "territorio": {
       "type": "object",
