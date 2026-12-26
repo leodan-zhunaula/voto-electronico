@@ -1,0 +1,32 @@
+# Bitácora
+
+Única bitácora del proyecto. **No se crean otros `.md` para registrar trabajos.**
+
+Cada PR añade **una** entrada arriba de las anteriores, de **6 líneas como máximo**. Lo puntual: enlaza el detalle, no lo copies. Para retomar basta leer las últimas entradas.
+
+```markdown
+## AAAA-MM-DD · <tema> · <PR o rama>
+- Quién: <persona y agente> · Fase: SDD u ODD
+- Hecho: <qué cambió>
+- Decidido: <decisión y quién, o "propuesta">
+- Probado: <qué, resultado y omitidas>
+- Pendiente: <qué falta>
+```
+
+Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos personales ni nada que relacione a un elector con su voto.
+
+---
+
+## 2026-12-26 · Aportes y bitácora · PR #2
+- Quién: Persona 8 y Claude · Fase: SDD
+- Hecho: reglas de aportes en `AGENTS.md`; esta bitácora.
+- Decidido (P8): PR abiertos a todos, aprueba P8, registro obligatorio en un solo archivo.
+- Probado: validador; `pytest tests`, 356 aprobadas y 36 omitidas.
+- Pendiente: el CI solo ejecuta el validador ([M-01](MEJORAS.md)).
+
+## 2026-12-26 · Urna, cabina e identity · PR #1 (fusionado, `f9960f7`)
+- Quién: Persona 8 y Claude · Fase: SDD
+- Hecho: auditoría, urna y cierre (ADR-010, ADR-011), firma, códigos, ámbito y validador ([contratos](CONTRACT_CHANGELOG.md)).
+- Decidido (P8): N9 a N17 ([registro](../specs/sistema/CONTRACT_DECISIONS.md)).
+- Probado: validador; 356 de contrato; 33 de PostgreSQL y 33 omitidas.
+- Pendiente: revisiones de P2, P3 e independiente (sin registro en GitHub); ADR-010 `DRAFT`, ADR-011 `IN_REVIEW`.

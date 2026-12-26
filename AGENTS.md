@@ -25,7 +25,7 @@ Para explicar, investigar o revisar no cambies archivos. Si no sabes en qué fas
 - Un PR solo de documentación no necesita pruebas propias.
 
 ## Registro obligatorio para agentes
-Todo trabajo que cambie archivos deja su registro en el mismo PR, en `docs/bitacora/` (formato en su `README.md`): qué cambió, qué se decidió y quién lo decidió, qué se probó y qué queda pendiente. No reemplaza a los ADR, al `CONTRACT_CHANGELOG.md` ni a `odd/tasks/`: los enlaza.
+Todo trabajo que cambie archivos añade su entrada en `docs/BITACORA.md`, en el mismo PR y con el formato que está al inicio del archivo (6 líneas como máximo). No crees otros archivos para registrar trabajos. Los ADR, `CONTRACT_CHANGELOG.md` y `odd/tasks/` se enlazan, no se copian.
 
 ## Qué leer antes de tocar un servicio
 1. `specs/CONTEXTO.md` y los RF, RNF y CA del servicio en `specs/REQUISITOS.md`
