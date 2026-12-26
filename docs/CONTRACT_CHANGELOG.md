@@ -3,6 +3,7 @@
 - Cierre del sufragio: el efectivo es el commit en `ballot`; `identity` declara `SUFRAGIO_CERRADO` después (ADR-011, **pendiente de aprobación**). Los `5xx` no se guardan por `Idempotency-Key`.
 - Eventos: un duplicado idéntico (200) tiene precedencia sobre `VERSION_OBSOLETA` (409).
 - Ejemplo de multiselección: proceso, mesas y configuración CPCCS propios. `publico-jrv`: total corregido.
+- Validador: `marcas_validas` = suma por opción, límites `min`/`max` por proceso y papeleta, también en ejemplos de OpenAPI.
 
 ## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
 - Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).
