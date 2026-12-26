@@ -1,6 +1,6 @@
 # ADR-011: Coordinación del cierre del sufragio
 
-- **Estado:** `DRAFT`. Cambia el orden entre `identity` y `ballot` (límite entre servicios): pendiente de aprobación de P8, con revisión de P2, P3 y revisión independiente.
+- **Estado:** `IN_REVIEW`. P8 aprobó la opción A el 2026-12-26 (N15). Faltan la revisión de P2, P3 y la revisión independiente.
 - **Relacionado:** ADR-001, ADR-010, I7, RF-39.
 
 ## Problema
@@ -49,10 +49,7 @@ Repetir no crea otra credencial, y negarlo dejaría sin voto a quien perdió la 
 ## Comprobaciones
 `tests/integration/test_cierre_coordinado_pg.py` corta entre las transacciones con las dos bases de referencia: no aparecen credenciales nuevas ni votos tras el commit de `ballot`. No prueba servicios, red ni firma RSA.
 
-## Decisión de P8 (pendiente)
-| Opción | Reintento N8 con cierre en curso | Consecuencia |
-|---|---|---|
-| **A (propuesta)** | El mismo mensaje recibe la misma firma hasta `SUFRAGIO_CERRADO` | Quien perdió la respuesta puede votar antes del cierre efectivo |
-| B | Todo se niega desde la transacción 1 | Más simple; esa persona queda como descuadre |
+## Decisión de P8: opción A (2026-12-26)
+El mismo mensaje recibe la misma firma también con el cierre en curso, hasta `SUFRAGIO_CERRADO`. Se descartó la opción B (negar todo desde la transacción 1), porque quien perdió la respuesta quedaba como descuadre.
 
-Aprobar este ADR exige además la revisión de P2 y P3 y una revisión independiente.
+El ADR no queda aprobado hasta la revisión de P2, P3 y una revisión independiente.

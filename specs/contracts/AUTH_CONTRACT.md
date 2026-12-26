@@ -17,7 +17,7 @@
 | COORDINADOR_RECINTO | `proceso_id`, `recinto_id` |
 | PRESIDENTE_JRV, SECRETARIO_JRV, VOCAL_JRV, DELEGADO | `proceso_id`, `recinto_id`, `jrv_id` |
 
-No se admiten otras claves de ámbito (restricción añadida al schema; pendiente de que la confirmen los dueños).
+No se admiten otras claves de ámbito (N17, aprobada por P8).
 
 ## Qué valida el schema y qué el middleware
 | Comprobación | Quién | Si falla |

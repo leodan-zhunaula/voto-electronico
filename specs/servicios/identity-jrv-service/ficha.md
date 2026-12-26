@@ -70,7 +70,7 @@ No guardar mensajes ni firmas; `expira_en` NULL al firmar; sin auditoría que un
 Base propia en PostgreSQL; sin FKs externas.
 
 ## 15. Fallos y resiliencia
-Cierre según ADR-011 (**propuesto**). El cierre es efectivo cuando `ballot` confirma.
+Cierre según ADR-011 (decidido por P8; faltan revisiones). El cierre es efectivo cuando `ballot` confirma.
 
 | Situación | Estado en identity | Respuesta | Qué se hace |
 |---|---|---|---|
@@ -88,8 +88,8 @@ RF-23, 24, 28..30, 36..39; UI de cabina (RF-31..35).
 
 ## 18. Preguntas pendientes
 - [ ] Implementar N8 (aprobada) y validarlo con P3.
-- [ ] P8: reintento N8 durante el cierre (ADR-011).
-- [ ] P2 y P8: límites de intentos de cabina y alcance del código (`cabina.md`).
+- [ ] P2 y P3: revisar ADR-011 (N15).
+- [ ] P2: revisar límites y código de cabina (N16) y el ámbito por rol (N17).
 - [ ] Columnas y validaciones del CSV de padrón.
 - [ ] Calendario y reglas de cierre.
 

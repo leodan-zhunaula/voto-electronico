@@ -20,7 +20,7 @@
 | `POST /eventos` | Tiene clave de dominio | `(proceso_id, jrv_id, version)` |
 
 ## Respuesta perdida de la firma (N8, aprobada)
-El enunciado exige recuperar sin invalidar la emisión (sec. 6, RF-37). `identity` guarda `SHA-256(mensaje_cegado)` en la habilitación hasta el cierre del sufragio. Si llega el mismo mensaje, vuelve a firmar y obtiene la misma firma; otro mensaje responde `409`. Dos solicitudes simultáneas sobre una habilitación se serializan con `FOR UPDATE` en su fila: solo una emite la primera firma. El hash es de los bytes del mensaje. Durante el cierre en curso se sigue atendiendo el mismo mensaje (propuesta de ADR-011). El mensaje cegado es aleatorio y no permite enlazar con el token canjeado. Es una excepción a la regla de la v1.6 que prohíbe guardar datos cegados. Si la cabina pierde el token o el factor de cegado, no se emite otra: se registra un incidente.
+El enunciado exige recuperar sin invalidar la emisión (sec. 6, RF-37). `identity` guarda `SHA-256(mensaje_cegado)` en la habilitación hasta el cierre del sufragio. Si llega el mismo mensaje, vuelve a firmar y obtiene la misma firma; otro mensaje responde `409`. Dos solicitudes simultáneas sobre una habilitación se serializan con `FOR UPDATE` en su fila: solo una emite la primera firma. El hash es de los bytes del mensaje. Durante el cierre en curso se sigue atendiendo el mismo mensaje (N15, ADR-011). El mensaje cegado es aleatorio y no permite enlazar con el token canjeado. Es una excepción a la regla de la v1.6 que prohíbe guardar datos cegados. Si la cabina pierde el token o el factor de cegado, no se emite otra: se registra un incidente.
 
 ## Sufragio (D2, D3)
 Sin `Idempotency-Key`. Referencia SQL: `src/backend/db/urna_schema.sql` y `src/backend/db/urna_cierre.sql`.
@@ -34,7 +34,7 @@ En **una** transacción `READ COMMITTED`:
 
 **Lecturas de la urna** (`conteo-control`, cálculo de snapshots): transacción `READ COMMITTED` y, antes de leer, `LOCK TABLE credenciales_canjeadas, papeletas, votos IN ACCESS SHARE MODE`. El cierre de **otra** mesa usa `TRUNCATE`, que no es MVCC: una lectura con una foto anterior ve las tablas vacías, y un snapshot calculado así queda mal y es inmutable.
 
-El cierre efectivo de la mesa es el `COMMIT` que inserta `jrv_cerradas` (ADR-011, propuesto). `identity` no la declara cerrada antes.
+El cierre efectivo de la mesa es el `COMMIT` que inserta `jrv_cerradas` (ADR-011, N15). `identity` no la declara cerrada antes.
 
 Dos envíos simultáneos del mismo token: el segundo choca con la clave primaria, revierte y repite desde el paso 1.
 

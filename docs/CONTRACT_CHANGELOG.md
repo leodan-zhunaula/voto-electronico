@@ -10,6 +10,7 @@
 - Validador: comprueba los ejemplos incrustados en OpenAPI e informa campos de cifras ausentes u opciones repetidas.
 - Urna: regla de lectura durante cierres de otras mesas (`conteo-control` y snapshots).
 - ADR-011 (propuesto): fallos de `conteo-control` y de `ballot`; identity: primera firma solo `EMITIDA` con plazo vigente; límites detrás del proxy.
+- Decisiones de P8: N15 (ADR-011, opción A), N16 (códigos y límites de cabina) y N17 (ámbito sin claves de más). Las menciones anteriores a ADR-011 como pendiente describen el estado previo; faltan las revisiones de P2, P3 e independiente.
 
 ## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
 - Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).

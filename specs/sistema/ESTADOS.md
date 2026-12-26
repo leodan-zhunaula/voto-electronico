@@ -29,7 +29,7 @@ CONFIGURADA → INSTALADA → ABIERTA → SUFRAGIO_CERRADO (identity) → ESCRUT
 |---|---|---|---|---|---|---|---|
 | CONFIGURADA | instalacion | PRESIDENTE_JRV | miembros presentes, urna vacía, `mesas_config` cargada en ballot | INSTALADA | acta de instalación en acta-service | 409, 503 | misma clave |
 | INSTALADA | apertura | PRESIDENTE_JRV | proceso HABILITADO, calendario, urna vacía | ABIERTA | evidencia de apertura | 409, 503 | misma clave |
-| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO, solo cuando ballot confirma (ADR-011, propuesto) | cierre en curso, snapshots, reescribe habilitaciones; incidente si hay descuadre | 409, 503 | repite hasta que ballot confirme |
+| ABIERTA | cierre-sufragio | PRESIDENTE_JRV | sin códigos vigentes; cabinas vacías | SUFRAGIO_CERRADO, solo cuando ballot confirma (ADR-011, N15) | cierre en curso, snapshots, reescribe habilitaciones; incidente si hay descuadre | 409, 503 | repite hasta que ballot confirme |
 | SUFRAGIO_CERRADO | snapshots | identity (servicio) | urna cerrada | ESCRUTADA | GET escrutinio disponible | 409, 503 | mismos snapshots |
 | ESCRUTADA | actas, firmas, carga y lectura | miembros JRV | — | CONCILIACION | POST /conciliaciones | — | — |
 | CONCILIACION | diferencia o falta de evidencia | reconciliation | — | EN_REVISION | abre revisión | — | — |
@@ -44,7 +44,7 @@ EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
 |---|---|---|---|---|---|---|---|
 | — | habilitaciones | miembro JRV | mesa ABIERTA sin cierre en curso, elector elegible | EMITIDA | código de 180 s | 409 | UNIQUE |
 | EMITIDA | cabina/firmas | cabina | código vigente, mesa ABIERTA sin cierre en curso; bloquea la habilitación | FIRMADA | expira_en = NULL; hash del mensaje hasta el cierre | 409, 422, 429 | mismo mensaje: misma firma (N8) |
-| FIRMADA | cabina/firmas (mismo mensaje) | cabina | mesa sin SUFRAGIO_CERRADO, también con cierre en curso (ADR-011, propuesto) | FIRMADA | no emite otra credencial | 409, 429 | misma firma |
+| FIRMADA | cabina/firmas (mismo mensaje) | cabina | mesa sin SUFRAGIO_CERRADO, también con cierre en curso (ADR-011, N15) | FIRMADA | no emite otra credencial | 409, 429 | misma firma |
 | EMITIDA | expira | tiempo | sin firma | VENCIDA | — | — | — |
 | VENCIDA | habilitaciones | miembro JRV | sin firma | EMITIDA | nuevo código, misma fila | 409 | — |
 

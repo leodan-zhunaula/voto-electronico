@@ -1142,7 +1142,7 @@ paths:
   /jrv/{jrv_id}/cierre-sufragio:
     post:
       operationId: post_jrv_jrv_id_cierre_sufragio
-      summary: Cierra cuando ballot confirma (ADR-011, propuesto). Repetir tras un 503.
+      summary: Cierra cuando ballot confirma (ADR-011, N15). Repetir tras un 503.
       x-estado: V1_6
       security:
       - bearerAuth: []

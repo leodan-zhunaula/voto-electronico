@@ -25,7 +25,7 @@ Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 - Cargar todas las imágenes al abrir la sesión, nunca al elegir: una petición por opción delataría el voto.
 - No guardar selecciones en `localStorage` ni en registros. Al terminar, limpiar la pantalla.
 
-## Códigos de cabina y límites (propuesta de P2, sin aprobar)
+## Códigos de cabina y límites (N16, aprobado por P8; revisa P2)
 - Seis dígitos generados con un generador criptográfico. Se guarda `HMAC-SHA256(secreto del servidor, código)`, nunca el código.
 - **Alcance:** único en todas las mesas, porque `/cabina/sesiones` recibe solo el código. Un índice único lo garantiza; si choca, se genera otro (tras 5 intentos, `503`).
 - **Vigencia:** 180 s hasta firmar. Un código firmado queda reservado para el reintento N8, y uno vencido hasta regenerarse; ambos se liberan al cerrar su mesa.
@@ -36,7 +36,7 @@ Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 - **Bloqueo global:** 30 fallos en un minuto, propios o de un atacante, dejan a todas las mesas sin abrir sesión ni firmar hasta que pase la ventana; un código de 180 s puede vencer y hay que regenerarlo. Sostenido, detiene la votación.
 - **Una sola instancia en v1:** con varias, los contadores en memoria multiplican los límites.
 - **Privacidad:** los contadores viven en memoria. No se registran códigos, cuerpos, direcciones ni identidad de `/cabina/*`, ni junto con horas.
-- **Límite conocido:** con 20 códigos vigentes y 30 fallos por minuto sostenidos 10 horas, se esperan 0,36 aciertos al azar. Restringir `/cabina/*` a la red de las cabinas es parte del despliegue. El límite total permite a un atacante bloquear las cabinas.
+- **Límite conocido:** con 20 códigos vigentes y 30 fallos por minuto sostenidos 10 horas, se esperan 0,36 aciertos al azar. El despliegue restringe `/cabina/*` a la red de las cabinas. El límite total permite a un atacante bloquear las cabinas.
 
 ## Imágenes
 - Las URL llegan en la respuesta de `POST /cabina/sesiones`, así que la cabina solo las pide después de validar el código.

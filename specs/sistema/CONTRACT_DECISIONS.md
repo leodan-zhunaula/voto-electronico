@@ -41,3 +41,6 @@ N1 (arriba) y N2 a N8. Cambios posteriores, por PR y ADR.
 | N12 | Una versión antigua de evento no se aplica y se descarta | P6, P7 |
 | N13 | Modalidad `LISTA_CERRADA` y datos de presentación de la papeleta | P1 |
 | N14 | Correlación por un administrador de la urna con la mesa abierta: límite declarado | P3 |
+| N15 | Cierre efectivo en `ballot` y reintento N8 con el cierre en curso (ADR-011, opción A) | P2, P3, independiente |
+| N16 | Cabina: código de 6 dígitos; 10 fallos por origen y 30 en total por minuto; `/cabina/*` restringida a la red de las cabinas | P2 |
+| N17 | `jwt-usuario` rechaza claves de `ambito` que el rol no usa | P2 y consumidores |

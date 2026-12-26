@@ -10,7 +10,7 @@
 | I4 | ballot → identity | GET /jrv/{id}/clave-publica | pública, red interna | la guarda en `mesas_config` junto con las papeletas; sin clave → 503 | solo clave pública | P2, P3 |
 | I5 | cabina → identity | POST /cabina/sesiones, /cabina/firmas | código de cabina | 429 con `Retry-After` (límites en `identity-jrv-service/cabina.md`) | sin X-Request-Id; no registra accesos | P2, P3 |
 | I6 | cabina → ballot | POST /urna/sufragios | firma ciega | reintento idéntico | sin Authorization ni cabeceras de traza | P2, P3 |
-| I7 | identity → ballot | POST /jrv/{id}/snapshots, GET conteo-control | servicio | 503 y reintentar; la mesa sigue ABIERTA con cierre en curso hasta que ballot confirme (ADR-011, propuesto) | solo totales | P2, P3 |
+| I7 | identity → ballot | POST /jrv/{id}/snapshots, GET conteo-control | servicio | 503 y reintentar; la mesa sigue ABIERTA con cierre en curso hasta que ballot confirme (ADR-011, N15) | solo totales | P2, P3 |
 | I8 | acta → electoral | estado del proceso y papeletas; 409 al editar plantillas publicadas | servicio | 503: no generar | — | P1, P4 |
 | I9 | acta → ballot | GET /jrv/{id}/escrutinio/{papeleta_id} | servicio | 404/503: no generar | solo totales | P3, P4 |
 | I10 | panel de actas → ocr | POST /lecturas | usuario | 503: reintento manual | sin datos de electores | P4, P5 |

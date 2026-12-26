@@ -48,7 +48,7 @@ flowchart LR
 - **Actor:** presidente. **Rutas:** `POST /jrv/{jrv_id}/cierre-sufragio` → `POST /jrv/{jrv_id}/snapshots`.
 - **Pre:** sin códigos vigentes, cabinas vacías confirmadas (N6).
 - **Privacidad:** identity reescribe habilitaciones y no guarda la hora de firma (N11).
-- **Flujo (ADR-011, propuesto):** identity marca cierre en curso → ballot bloquea, marca cerrada y reescribe (ADR-010; aquí está el cierre efectivo) → snapshot `sha256:` sobre JSON canónico → identity pasa a `SUFRAGIO_CERRADO`.
+- **Flujo (ADR-011, N15):** identity marca cierre en curso → ballot bloquea, marca cerrada y reescribe (ADR-010; aquí está el cierre efectivo) → snapshot `sha256:` sobre JSON canónico → identity pasa a `SUFRAGIO_CERRADO`.
 - **Errores:** 400 · 401 · 403 · 404 · 409 códigos vigentes o estado · 422 — · 503 ballot caído.
 - **Post:** mesa `SUFRAGIO_CERRADO` solo tras confirmar ballot; con snapshot, `ESCRUTADA`. Ante 503 la mesa sigue `ABIERTA` sin aceptar habilitaciones ni primeras firmas (el reintento N8 sí), y se repite. Credencial firmada sin canje → incidente `DESCUADRE_PARTICIPACION`.
 - **Trazabilidad:** RF-39 a 42 · CA-05, CA-11.
