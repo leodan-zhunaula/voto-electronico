@@ -14,13 +14,13 @@
 | `/auth/*` | No guardar tokens | Límite de intentos |
 | `/cabina/sesiones` | Es de solo lectura | No consume el código |
 | `/cabina/firmas` | No guardar firmas ni mensajes | Una credencial por habilitación; el mismo mensaje devuelve la misma firma (N8) |
-| `/jrv/{id}/habilitaciones` | La respuesta guardada uniría `elector_ref` y hora | `UNIQUE(proceso_id, elector_ref)`; si no se consumió, se regenera el código en la misma fila |
+| `/jrv/{id}/habilitaciones` | La respuesta guardada uniría `elector_ref` y hora | `UNIQUE(proceso_id, elector_ref)`; si venció sin firma, se regenera el código en la misma fila; mientras esté vigente, `409` |
 | `/urna/sufragios` | Anonimato (D2) | `hash_token` + huella |
 | `/jrv/{id}/snapshots` | La urna no tiene tabla de claves | Repetir devuelve los mismos snapshots |
 | `POST /eventos` | Tiene clave de dominio | `(proceso_id, jrv_id, version)` |
 
 ## Respuesta perdida de la firma (N8, aprobada)
-El enunciado exige recuperar sin invalidar la emisión (sec. 6, RF-37). `identity` guarda `SHA-256(mensaje_cegado)` en la habilitación hasta el cierre del sufragio. Si llega el mismo mensaje, vuelve a firmar y obtiene la misma firma; otro mensaje responde `409`. El mensaje cegado es aleatorio y no permite enlazar con el token canjeado. Es una excepción a la regla de la v1.6 que prohíbe guardar datos cegados. Si la cabina pierde el token o el factor de cegado, no se emite otra: se registra un incidente.
+El enunciado exige recuperar sin invalidar la emisión (sec. 6, RF-37). `identity` guarda `SHA-256(mensaje_cegado)` en la habilitación hasta el cierre del sufragio. Si llega el mismo mensaje, vuelve a firmar y obtiene la misma firma; otro mensaje responde `409`. Dos solicitudes simultáneas sobre una habilitación se serializan con `FOR UPDATE` en su fila: solo una emite la primera firma. El hash es de los bytes del mensaje. Durante el cierre en curso se sigue atendiendo el mismo mensaje (propuesta de ADR-011). El mensaje cegado es aleatorio y no permite enlazar con el token canjeado. Es una excepción a la regla de la v1.6 que prohíbe guardar datos cegados. Si la cabina pierde el token o el factor de cegado, no se emite otra: se registra un incidente.
 
 ## Sufragio (D2, D3)
 Sin `Idempotency-Key`. Referencia SQL: `src/backend/db/urna_schema.sql` y `src/backend/db/urna_cierre.sql`.

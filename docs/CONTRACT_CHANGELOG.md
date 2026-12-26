@@ -5,6 +5,7 @@
 - Ejemplo de multiselección: proceso, mesas y configuración CPCCS propios. `publico-jrv`: total corregido.
 - Validador: `marcas_validas` = suma por opción, límites `min`/`max` por proceso y papeleta, también en ejemplos de OpenAPI.
 - `logotipo_url` y `fotografia_url`: relativas a la base de electoral, con patrón `^/archivos/…`.
+- identity: una firma por habilitación; reintento N8 durante el cierre (ADR-011, propuesto); código único, `Retry-After` y regeneración solo si venció; ejemplos de estado de mesa corregidos.
 
 ## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
 - Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).

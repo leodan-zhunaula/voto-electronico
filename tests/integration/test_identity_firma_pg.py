@@ -142,3 +142,11 @@ def test_dos_mesas_cierran_a_la_vez(db):
     assert a_la_vez(db, ("declarar_cierre", P, A), ("declarar_cierre", P, B)) == ("CERRADA", "CERRADA")
     cerrar_otra_vez = en_tx(db, "declarar_cierre", P, A)
     assert cerrar_otra_vez == "CERRADA"
+
+
+def test_cierre_en_curso_no_admite_primera_firma(db):
+    """Defensa: iniciar_cierre ya exige que no queden codigos vigentes."""
+    habilitar(db, "E1", h("a"))
+    with psycopg.connect(db) as c:
+        c.execute("UPDATE jrv_estado SET cierre_en_curso = true WHERE jrv_id = %s", (A,))
+    assert firmar(db, h("a"), h("1")) == "NO_VIGENTE"

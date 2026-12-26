@@ -10,12 +10,23 @@
 **El cierre efectivo es el `COMMIT` en `ballot` que inserta `jrv_cerradas`** (`urna_cierre.sql`). Antes de él un voto válido entra; después, un token nuevo recibe `409 SUFRAGIO_CERRADO`. `identity` solo refleja ese hecho.
 
 `POST /jrv/{jrv_id}/cierre-sufragio`:
-1. **Transacción 1 (identity):** bloquea la fila de `jrv_estado` (`FOR UPDATE`), comprueba mesa `ABIERTA`, cabinas vacías y sin códigos vigentes, marca `cierre_en_curso = true` y confirma. La mesa sigue `ABIERTA`. Desde aquí no hay habilitaciones ni firmas nuevas: ambas leen la fila con `FOR SHARE` en su propia transacción y responden 409.
+1. **Transacción 1 (identity):** bloquea la fila de `jrv_estado` (`FOR UPDATE`), comprueba mesa `ABIERTA`, cabinas vacías y sin códigos vigentes, marca `cierre_en_curso = true` y confirma. La mesa sigue `ABIERTA`. Desde aquí no hay habilitaciones ni **primeras** firmas: ambas leen la fila con `FOR SHARE` en su propia transacción y responden 409. Repetir la transacción 1 con el cierre ya en curso es válido.
 2. **Sin transacción abierta:** llama a `POST /jrv/{jrv_id}/snapshots`.
 3. **ballot:** ejecuta el cierre (commit) y después calcula los snapshots que falten.
 4. **Transacción 2 (identity):** solo con `200` o `201` pasa a `SUFRAGIO_CERRADO`, reescribe habilitaciones (N11) y responde. El descuadre se consulta con `conteo-control`.
 
 `cierre_en_curso` es un dato interno: no añade estados a los de la sección 11 y no se deshace.
+
+## Reintento de firma (N8) durante el cierre
+| Momento | Mismo mensaje ya firmado | Mensaje distinto o sin firmar |
+|---|---|---|
+| Cierre en curso, `ballot` sin confirmar | 200, misma firma | 409 |
+| `ballot` confirmó, falta la transacción 2 | 200, misma firma; `ballot` responde 409 al sufragio nuevo | 409 |
+| `SUFRAGIO_CERRADO` | 409 `SUFRAGIO_CERRADO` | 409 `SUFRAGIO_CERRADO` |
+
+Repetir no crea otra credencial, y negarlo dejaría sin voto a quien perdió la respuesta mientras la urna aún lo admite. N8 no cambia: el hash se conserva hasta `SUFRAGIO_CERRADO`.
+
+**Alternativa para P8:** negar todo desde la transacción 1. Es más simple, pero esa persona queda como descuadre.
 
 ## Recuperación
 | Fallo | Estado | Qué hacer |

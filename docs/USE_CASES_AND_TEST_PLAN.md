@@ -22,7 +22,7 @@ flowchart LR
 - **Actor:** miembro de JRV. **Ruta:** `POST /jrv/{jrv_id}/habilitaciones`. **Depende de:** base de identity.
 - **Pre:** mesa `ABIERTA`, elector del padrón de esa mesa.
 - **Flujo:** valida rol y ámbito → verifica elector → inserta `UNIQUE(proceso_id, elector_ref)` → entrega código de 180 s.
-- **Errores:** 400 cuerpo inválido · 401 · 403 ámbito · 404 elector no encontrado · 409 ya habilitado, firmado o mesa cerrada · 422 no elegible · 503 base no disponible.
+- **Errores:** 400 cuerpo inválido · 401 · 403 ámbito · 404 elector no encontrado · 409 código vigente, ya firmado o mesa cerrada o cerrando · 422 no elegible · 503 base no disponible.
 - **Post:** una sola fila por elector. Con dos peticiones simultáneas, una gana y la otra recibe 409.
 - **Trazabilidad:** RF-30, RF-31 · CA-02.
 
@@ -31,7 +31,7 @@ flowchart LR
 - **Pre:** código vigente.
 - **Imágenes:** con la sesión válida la cabina carga logotipos y fotos de `electoral` (N9).
 - **Flujo:** sesión (no consume) → cegar token en el navegador → firmar → `expira_en = NULL`, guardar `SHA-256(mensaje_cegado)` → descegar.
-- **Errores:** 400 · 401/403 — (sin JWT) · 404 código inexistente (solo `/sesiones`) · 409 código usado con otro mensaje · 422 regla · 429 · 503 (`/sesiones`).
+- **Errores:** 400 · 401/403 — (sin JWT) · 404 código inexistente (solo `/sesiones`) · 409 código no vigente, usado con otro mensaje o mesa cerrada · 422 regla · 429 · 503 (`/sesiones`).
 - **Post:** `FIRMADA`. El mismo mensaje devuelve la misma firma (N8). Token perdido → incidente, sin reemisión.
 - **Trazabilidad:** RF-31, RF-37 · CA-02, CA-03.
 
@@ -50,7 +50,7 @@ flowchart LR
 - **Privacidad:** identity reescribe habilitaciones y no guarda la hora de firma (N11).
 - **Flujo (ADR-011, propuesto):** identity marca cierre en curso → ballot bloquea, marca cerrada y reescribe (ADR-010; aquí está el cierre efectivo) → snapshot `sha256:` sobre JSON canónico → identity pasa a `SUFRAGIO_CERRADO`.
 - **Errores:** 400 · 401 · 403 · 404 · 409 códigos vigentes o estado · 422 — · 503 ballot caído.
-- **Post:** mesa `SUFRAGIO_CERRADO` solo tras confirmar ballot; con snapshot, `ESCRUTADA`. Ante 503 la mesa sigue `ABIERTA` sin aceptar habilitaciones ni firmas, y se repite. Credencial firmada sin canje → incidente `DESCUADRE_PARTICIPACION`.
+- **Post:** mesa `SUFRAGIO_CERRADO` solo tras confirmar ballot; con snapshot, `ESCRUTADA`. Ante 503 la mesa sigue `ABIERTA` sin aceptar habilitaciones ni primeras firmas (el reintento N8 sí), y se repite. Credencial firmada sin canje → incidente `DESCUADRE_PARTICIPACION`.
 - **Trazabilidad:** RF-39 a 42 · CA-05, CA-11.
 
 ## UC-05 Acta, OCR, conciliación y revisión
@@ -118,8 +118,12 @@ Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`,
 | T-24 | Habilitaciones tras el cierre | Sin hora de firma ni orden de firmas visible | CA-03 |
 | T-25 | Llega una versión 1 nunca aplicada después de la 2 | 409 `VERSION_OBSOLETA`, totales intactos, fila `DESCARTADO` | CA-10 |
 | T-26 | identity cae entre el commit de ballot y el suyo | Repetir: 200 en ballot y mesa `SUFRAGIO_CERRADO`; ningún voto nuevo | CA-05 |
-| T-27 | ballot caído al cerrar | 503; mesa `ABIERTA` sin habilitaciones ni firmas; reintento con la misma clave ejecuta | RNF-08 |
+| T-27 | ballot caído al cerrar | 503; mesa `ABIERTA` sin habilitaciones ni primeras firmas; reintento con la misma clave ejecuta | RNF-08 |
 | T-28 | Habilitación o firma a la vez que el cierre | Entra antes o 409 | CA-05 |
 | T-29 | Aplicadas 1 y 2, se reenvía la 1 idéntica (POST y `GET /eventos`) | 200 duplicado, totales de la 2 | CA-10 |
+| T-30 | Dos firmas simultáneas de una habilitación, mismo y distinto mensaje | Una sola emisión; misma firma o 409 | CA-02 |
+| T-31 | Reintento N8 con cierre en curso y tras `SUFRAGIO_CERRADO` | 200 misma firma; después 409 | CA-05 |
+| T-32 | Códigos: colisión entre mesas, regeneración y límite de intentos | Código único; el anterior no sirve; 429 con `Retry-After` | CA-02 |
+| T-33 | Token de un rol con ámbito incompleto, sobrante o ajeno | 401 si no cumple el schema; 403 si es de otra mesa | CA-11 |
 
 Las pruebas de la urna contra PostgreSQL están en `tests/integration/test_urna_cierre_pg.py`; necesitan `URNA_TEST_DSN` (servidor desechable) y prueban el SQL, no el servicio.

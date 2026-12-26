@@ -597,7 +597,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: INSTALADA
         '400':
           description: Solicitud mal formada
           content:
@@ -685,7 +685,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: ABIERTA
         '400':
           description: Solicitud mal formada
           content:
@@ -759,7 +759,7 @@ paths:
               example:
                 proceso_id: 3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f
                 jrv_id: JRV-001
-                estado: CONFIGURADA
+                estado: ABIERTA
         '400':
           description: Solicitud mal formada
           content:
@@ -857,7 +857,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: Conflicto de estado o duplicado
+          description: 'CONFLICTO_ESTADO: codigo vigente, ya firmado o mesa cerrada o cerrando'
           content:
             application/json:
               schema:
@@ -1493,13 +1493,19 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '404':
-          description: No existe
+          description: 'NO_ENCONTRADO: codigo inexistente, vencido o ya firmado'
           content:
             application/json:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '429':
           description: Limite excedido
+          headers:
+            Retry-After:
+              description: Segundos hasta poder reintentar.
+              schema:
+                type: integer
+                minimum: 1
           content:
             application/json:
               schema:
@@ -1547,19 +1553,25 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: Conflicto de estado o duplicado
+          description: 'CONFLICTO_ESTADO: codigo no vigente o ya usado con otro mensaje. SUFRAGIO_CERRADO: mesa cerrada'
           content:
             application/json:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '422':
-          description: Regla de negocio
+          description: 'REGLA_NEGOCIO: mensaje_cegado no es base64 de 256 bytes o esta fuera de rango'
           content:
             application/json:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '429':
           description: Limite excedido
+          headers:
+            Retry-After:
+              description: Segundos hasta poder reintentar.
+              schema:
+                type: integer
+                minimum: 1
           content:
             application/json:
               schema:

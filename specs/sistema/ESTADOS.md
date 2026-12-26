@@ -43,7 +43,8 @@ EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
 | — | habilitaciones | miembro JRV | mesa ABIERTA sin cierre en curso, elector elegible | EMITIDA | código de 180 s | 409 | UNIQUE |
-| EMITIDA | cabina/firmas | cabina | código vigente | FIRMADA | expira_en = NULL; hash del mensaje hasta el cierre | 409, 422, 429 | mismo mensaje: misma firma (N8) |
+| EMITIDA | cabina/firmas | cabina | código vigente, mesa ABIERTA sin cierre en curso; bloquea la habilitación | FIRMADA | expira_en = NULL; hash del mensaje hasta el cierre | 409, 422, 429 | mismo mensaje: misma firma (N8) |
+| FIRMADA | cabina/firmas (mismo mensaje) | cabina | mesa sin SUFRAGIO_CERRADO, también con cierre en curso (ADR-011, propuesto) | FIRMADA | no emite otra credencial | 409, 429 | misma firma |
 | EMITIDA | expira | tiempo | sin firma | VENCIDA | — | — | — |
 | VENCIDA | habilitaciones | miembro JRV | sin firma | EMITIDA | nuevo código, misma fila | 409 | — |
 
