@@ -32,6 +32,9 @@ Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 - **Regenerar:** solo si venció sin firma; mientras esté vigente, `409`. El código anterior deja de servir.
 - **Sesión:** `/cabina/sesiones` responde `404` a un código inexistente, vencido o ya firmado.
 - **Límites** (configurables, valores iniciales), con un contador común a `/sesiones` y `/firmas` que solo cuenta fallos: 10 en 60 s por origen y 30 en 60 s en total. Al superarlos, `429 DEMASIADOS_INTENTOS` con `Retry-After`.
+- **Origen detrás del proxy:** `identity` ve la dirección del proxy. Sin más, todas las cabinas serían un solo origen y 10 fallos las bloquearían a todas. El proxy **sobrescribe** `X-Forwarded-For` con la dirección del cliente e `identity` solo la acepta si la conexión viene del proxy; el puerto del servicio no se publica. Se prueba con el despliegue real antes de usarlo.
+- **Bloqueo global:** 30 fallos en un minuto, propios o de un atacante, dejan a todas las mesas sin abrir sesión ni firmar hasta que pase la ventana; un código de 180 s puede vencer y hay que regenerarlo. Sostenido, detiene la votación.
+- **Una sola instancia en v1:** con varias, los contadores en memoria multiplican los límites.
 - **Privacidad:** los contadores viven en memoria. No se registran códigos, cuerpos, direcciones ni identidad de `/cabina/*`, ni junto con horas.
 - **Límite conocido:** con 20 códigos vigentes y 30 fallos por minuto sostenidos 10 horas, se esperan 0,36 aciertos al azar. Restringir `/cabina/*` a la red de las cabinas es parte del despliegue. El límite total permite a un atacante bloquear las cabinas.
 

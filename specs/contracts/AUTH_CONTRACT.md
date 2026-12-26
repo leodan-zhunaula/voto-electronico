@@ -27,7 +27,8 @@ No se admiten otras claves de ámbito (restricción añadida al schema; pendient
 | Firma, `alg` RS256, `kid` conocido | middleware | 401 |
 | `exp` vigente, `iat` no futuro, `exp - iat` ≤ 1800 s (tolerancia 30 s) | middleware | 401 |
 | `tipo_token` y rol o servicio admitidos por la ruta (`x-roles`, `x-servicios`) | middleware | 403 |
-| `proceso_id`, `recinto_id` y `jrv_id` del recurso coinciden con el `ambito` | middleware y servicio | 403 |
+| Cada clave presente en `ambito` coincide con el recurso | middleware y servicio | 403 |
+| COORDINADOR_RECINTO: la mesa del recurso pertenece a su recinto | servicio | 403 |
 | Recurso sin `jrv_id` en la ruta (p. ej. `/constancias/{elector_ref}`): la mesa del dato coincide | servicio | 403 |
 | AUDITOR con `proceso_id` solo lee ese proceso | servicio | 403 |
 | El REVISOR no operó el acta | servicio | 403 |
