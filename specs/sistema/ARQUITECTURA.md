@@ -41,11 +41,13 @@ erDiagram
 ```mermaid
 erDiagram
   CREDENCIAL_CANJEADA { string hash_token }
+  PAPELETA { uuid id }
   VOTO { uuid id }
+  MESA_CONFIG { string kid }
   SNAPSHOT { string hash }
   JRV_CERRADA { string jrv_id }
 ```
-*ballot: sin relaciones entre credencial y voto*
+*ballot: sin relaciones entre credencial, papeleta y voto*
 
 ```mermaid
 erDiagram

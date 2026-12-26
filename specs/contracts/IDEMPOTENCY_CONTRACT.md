@@ -25,10 +25,10 @@ El enunciado exige recuperar sin invalidar la emisión (sec. 6, RF-37). `identit
 Sin `Idempotency-Key`. Referencia SQL: `src/backend/db/urna_schema.sql` y `src/backend/db/urna_cierre.sql`.
 
 En **una** transacción `READ COMMITTED`:
-1. `LOCK TABLE credenciales_canjeadas, votos IN ROW EXCLUSIVE MODE` (antes de comprobar el cierre; evita que un voto entre después del snapshot).
-2. Verificar la firma con la clave de la mesa y validar las reglas; una entrada por cada papeleta aplicable.
+1. `LOCK TABLE credenciales_canjeadas, papeletas, votos IN ROW EXCLUSIVE MODE` (antes de comprobar el cierre; evita que un voto entre después del snapshot).
+2. Verificar la firma con la clave de la mesa y validar las reglas (ADR-010 §8): exactamente una entrada por cada papeleta de la mesa, sin repetidas ni ajenas, y marcas dentro de `min`/`max`. Si no, `422 REGLA_NEGOCIO` sin guardar nada ni consumir la credencial.
 3. `hash_token = SHA-256(token en bytes)`; `huella = HMAC-SHA256(key=token, msg=JSON canónico de papeletas ordenadas por papeleta_id, con selecciones ordenadas)`.
-4. Mesa abierta: token nuevo → insertar credencial y votos, `201`. Mismo token y huella → `200`. Huella distinta → `409 CREDENCIAL_CANJEADA`.
+4. Mesa abierta: token nuevo → insertar la credencial, una fila en `papeletas` por papeleta y una en `votos` por marca válida, `201`. Mismo token y huella → `200`. Huella distinta → `409 CREDENCIAL_CANJEADA`.
 5. Mesa cerrada: token ya canjeado → `200` sin comparar contenido; token desconocido → `409 SUFRAGIO_CERRADO`.
 
 Dos envíos simultáneos del mismo token: el segundo choca con la clave primaria, revierte y repite desde el paso 1.

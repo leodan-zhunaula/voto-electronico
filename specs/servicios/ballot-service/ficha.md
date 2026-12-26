@@ -6,7 +6,7 @@
 Canje único, urna, escrutinio y snapshot. No conoce electores.
 
 ## 2. Propietario de datos
-db-urna: credenciales canjeadas, votos, mesas cerradas, snapshots. Ver `datos.md` en la carpeta del servicio.
+db-urna: credenciales canjeadas, papeletas, votos, mesas cerradas, configuración de mesa, snapshots. La urna vacía exige cero filas en las tres primeras. Ver `datos.md` en la carpeta del servicio.
 
 ## 3. Consumidores y proveedores
 Consume I3, I4. Provee I6, I7, I9, I12. Ver DEPENDENCY_MATRIX.md.
@@ -23,7 +23,7 @@ Contrato: `specs/servicios/ballot-service/openapi.yaml`.
 | GET | `/jrv/{jrv_id}/conteo-control` | svc:identity-jrv-service | — | conteo-control | v1.6 |
 
 ## 5. Requests y responses
-Ejemplos en `specs/contracts/examples/`: `sufragio-request.json`, `snapshot-jrv001-pres.json`, `conteo-control.json`, `error-urna-credencial-canjeada.json`. Los schemas son propuesta: ajústalos por PR.
+Ejemplos en `examples/` de esta carpeta (los comunes, en `specs/contracts/examples/`): `sufragio-request.json`, `snapshot-jrv001-pres.json`, `conteo-control.json`, `error-urna-credencial-canjeada.json`. Los schemas son propuesta: ajústalos por PR.
 
 ## 6. Schemas
 `conteo-control`, `snapshot`, `snapshot-solicitud`, `snapshots-response`, `sufragio-request`, `sufragio-response`, `urna-vacia`
@@ -32,7 +32,7 @@ Ejemplos en `specs/contracts/examples/`: `sufragio-request.json`, `snapshot-jrv0
 ESTADOS.md sección 5.
 
 ## 8. Reglas de negocio
-IDEMPOTENCY_CONTRACT (pasos 1–5); una entrada por papeleta aplicable; ceros incluidos; cierre con `src/backend/db/urna_cierre.sql`.
+IDEMPOTENCY_CONTRACT (pasos 1–5); una entrada por papeleta aplicable (repetidas, faltantes, ajenas o fuera de `min`/`max`: 422, ADR-010 §8); opción B (`papeletas` y `votos` sin relación); ceros incluidos; cierre con `src/backend/db/urna_cierre.sql`.
 
 ## 9. Roles y permisos
 Columna «Quién» de la tabla y `x-roles` / `x-servicios` en OpenAPI. Ámbito según AUTH_CONTRACT.
