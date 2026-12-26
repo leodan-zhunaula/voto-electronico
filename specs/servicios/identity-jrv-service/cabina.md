@@ -28,4 +28,5 @@ Responsable: Persona 2. Base: boceto de P8 del 2026-12-26. Reglas: ADR-010 §8.
 ## Imágenes
 - Las URL llegan en la respuesta de `POST /cabina/sesiones`, así que la cabina solo las pide después de validar el código.
 - Se descargan de `GET /archivos/{archivo_id}` (`electoral-service`, solo lectura). La ruta es pública: son imágenes sin información sensible y `electoral` no comprueba el código.
+- El JSON trae `/archivos/{archivo_id}`. La cabina antepone la base de `electoral` (`NEXT_PUBLIC_ELECTORAL_BASE`, p. ej. `/svc/electoral/api/v1`) concatenando texto (API_CONTRACT).
 - `archivo_id` no cambia de contenido: la caché del navegador las reutiliza con el siguiente elector. La primera descarga es la única que tarda.

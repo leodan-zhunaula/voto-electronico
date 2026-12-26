@@ -10,6 +10,7 @@ paths:
     get:
       operationId: get_archivos_archivo_id
       summary: Logotipos y fotos publicas de papeletas. Solo lectura; sin Authorization.
+      description: Los campos logotipo_url y fotografia_url traen esta ruta, relativa a servers.url y sin /api/v1.
       x-estado: PROPUESTA_NUEVA
       security: []
       x-roles: []
