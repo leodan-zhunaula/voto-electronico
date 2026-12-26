@@ -10,6 +10,7 @@
     "jrv_id",
     "config_version",
     "territorio",
+    "presentacion",
     "papeletas"
   ],
   "properties": {
@@ -26,6 +27,26 @@
     "territorio": {
       "$ref": "../../../contracts/schemas/common.schema.json#/$defs/territorio"
     },
+    "presentacion": {
+      "type": "object",
+      "description": "Textos que la cabina muestra en la cabecera. Se congelan con config_version.",
+      "additionalProperties": false,
+      "required": [
+        "proceso_nombre",
+        "recinto_nombre"
+      ],
+      "properties": {
+        "proceso_nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recinto_nombre": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nombre del recinto electoral de la mesa (p. ej., la unidad educativa)."
+        }
+      }
+    },
     "papeletas": {
       "type": "array",
       "items": {
@@ -34,6 +55,7 @@
         "required": [
           "papeleta_id",
           "titulo",
+          "circunscripcion_nombre",
           "modalidad",
           "reglas_version",
           "min_selecciones",
@@ -50,6 +72,11 @@
           },
           "titulo": {
             "type": "string"
+          },
+          "circunscripcion_nombre": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Territorio en el que se elige, listo para mostrar (p. ej., Cantón Guayaquil o Nacional)."
           },
           "modalidad": {
             "$ref": "../../../contracts/schemas/common.schema.json#/$defs/modalidad"
@@ -181,7 +208,8 @@
           }
         }
       },
-      "minItems": 1
+      "minItems": 1,
+      "description": "En el orden en que se muestran al elector."
     }
   }
 }

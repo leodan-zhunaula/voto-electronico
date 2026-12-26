@@ -17,10 +17,15 @@
         "parroquia": "090150",
         "exterior": false
       },
+      "presentacion": {
+        "proceso_nombre": "demo-proceso_nombre",
+        "recinto_nombre": "demo-recinto_nombre"
+      },
       "papeletas": [
         {
           "papeleta_id": "demo_1",
           "titulo": "demo-titulo",
+          "circunscripcion_nombre": "demo-circunscripcion_nombre",
           "modalidad": "UNINOMINAL",
           "reglas_version": "demo-reglas_version",
           "min_selecciones": 1,

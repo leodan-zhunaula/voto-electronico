@@ -8,10 +8,15 @@
     "parroquia": "090150",
     "exterior": false
   },
+  "presentacion": {
+    "proceso_nombre": "Elecciones seccionales (ficticias)",
+    "recinto_nombre": "Unidad Educativa Ficticia Río Claro"
+  },
   "papeletas": [
     {
       "papeleta_id": "pap_prefecto_09",
       "titulo": "Prefectura Guayas (ficticia)",
+      "circunscripcion_nombre": "Provincia Guayas",
       "modalidad": "BINOMIO",
       "reglas_version": "R-2026.1",
       "min_selecciones": 1,

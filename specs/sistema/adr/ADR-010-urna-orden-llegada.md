@@ -104,9 +104,10 @@ Las reglas por papeleta (`min_selecciones`, `max_selecciones`, `admite_blanco`, 
 | Botón **Blanco**, o ninguna opción | `BLANCO`, `selecciones: []` |
 | Botón **Nulo** | `NULO`, `selecciones: []` |
 | Entre `min` y `max` | `VALIDO` con las marcas |
-| Más de `max` (p. ej., 2 donde se admite 1) | `NULO`, `selecciones: []` |
 
-Cada papeleta tiene sus botones **Nulo** y **Blanco** y se clasifica sola (pantalla en `specs/servicios/identity-jrv-service/cabina.md`): un nulo o blanco en una no afecta a las demás, que se envían y cuentan por separado. La cabina muestra la clasificación antes de confirmar.
+La cabina **no deja marcar más de `max`** (N18), así que solo el botón **Nulo** anula. Con `max` = 1, otra marca reemplaza la anterior; con `max` mayor, hay que desmarcar para cambiar.
+
+Cada papeleta tiene sus botones **Nulo** y **Blanco** y se clasifica sola (pantalla en `specs/servicios/identity-jrv-service/cabina.md`): un nulo o blanco en una no afecta a las demás, que se envían y cuentan por separado. La cabina muestra la clasificación antes de confirmar, también el blanco automático de una papeleta sin marcar.
 
 **`ballot-service`** (no confía en la cabina y no reclasifica). Responde `422 REGLA_NEGOCIO` si hay:
 - una papeleta repetida, faltante o ajena a la mesa;

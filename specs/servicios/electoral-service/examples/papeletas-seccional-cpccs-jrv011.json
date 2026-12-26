@@ -1,0 +1,375 @@
+{
+  "proceso_id": "00000000-0000-4000-8000-000000000034",
+  "jrv_id": "JRV-011",
+  "config_version": 1,
+  "territorio": {
+    "provincia": "09",
+    "canton": "0901",
+    "parroquia": "090150",
+    "exterior": false
+  },
+  "presentacion": {
+    "proceso_nombre": "Elecciones seccionales y CPCCS (ficticias)",
+    "recinto_nombre": "Unidad Educativa Ficticia Río Claro"
+  },
+  "papeletas": [
+    {
+      "papeleta_id": "pap_alcaldia",
+      "titulo": "Alcaldía",
+      "circunscripcion_nombre": "Cantón Guayaquil",
+      "modalidad": "UNINOMINAL",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_alc_a",
+          "etiqueta": "Lista A",
+          "numero_lista": "1",
+          "organizacion": "Movimiento Ficticio A",
+          "logotipo_url": "/archivos/arc_logo_a",
+          "candidatos": [
+            {
+              "cargo": "ALCALDE",
+              "nombres": "Persona Ficticia ALC A1",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_alc_b",
+          "etiqueta": "Lista B",
+          "numero_lista": "2",
+          "organizacion": "Movimiento Ficticio B",
+          "logotipo_url": "/archivos/arc_logo_b",
+          "candidatos": [
+            {
+              "cargo": "ALCALDE",
+              "nombres": "Persona Ficticia ALC B1",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_alcaldia",
+      "pregunta_id": null
+    },
+    {
+      "papeleta_id": "pap_prefectura",
+      "titulo": "Prefectura",
+      "circunscripcion_nombre": "Provincia Guayas",
+      "modalidad": "BINOMIO",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_pref_a",
+          "etiqueta": "Lista A",
+          "numero_lista": "1",
+          "organizacion": "Movimiento Ficticio A",
+          "logotipo_url": "/archivos/arc_logo_a",
+          "candidatos": [
+            {
+              "cargo": "PREFECTO",
+              "nombres": "Persona Ficticia PREF A1",
+              "fotografia_url": null
+            },
+            {
+              "cargo": "VICEPREFECTO",
+              "nombres": "Persona Ficticia PREF A2",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_pref_b",
+          "etiqueta": "Lista B",
+          "numero_lista": "2",
+          "organizacion": "Movimiento Ficticio B",
+          "logotipo_url": "/archivos/arc_logo_b",
+          "candidatos": [
+            {
+              "cargo": "PREFECTO",
+              "nombres": "Persona Ficticia PREF B1",
+              "fotografia_url": null
+            },
+            {
+              "cargo": "VICEPREFECTO",
+              "nombres": "Persona Ficticia PREF B2",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_prefectura",
+      "pregunta_id": null
+    },
+    {
+      "papeleta_id": "pap_concejalia",
+      "titulo": "Concejalía",
+      "circunscripcion_nombre": "Cantón Guayaquil",
+      "modalidad": "LISTA_CERRADA",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_conc_a",
+          "etiqueta": "Lista A",
+          "numero_lista": "1",
+          "organizacion": "Movimiento Ficticio A",
+          "logotipo_url": "/archivos/arc_logo_a",
+          "candidatos": [
+            {
+              "cargo": "CONCEJAL",
+              "nombres": "Persona Ficticia CONC A1",
+              "fotografia_url": null
+            },
+            {
+              "cargo": "CONCEJAL",
+              "nombres": "Persona Ficticia CONC A2",
+              "fotografia_url": null
+            },
+            {
+              "cargo": "CONCEJAL",
+              "nombres": "Persona Ficticia CONC A3",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_conc_b",
+          "etiqueta": "Lista B",
+          "numero_lista": "2",
+          "organizacion": "Movimiento Ficticio B",
+          "logotipo_url": "/archivos/arc_logo_b",
+          "candidatos": [
+            {
+              "cargo": "CONCEJAL",
+              "nombres": "Persona Ficticia CONC B1",
+              "fotografia_url": null
+            },
+            {
+              "cargo": "CONCEJAL",
+              "nombres": "Persona Ficticia CONC B2",
+              "fotografia_url": null
+            },
+            {
+              "cargo": "CONCEJAL",
+              "nombres": "Persona Ficticia CONC B3",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_concejalia",
+      "pregunta_id": null
+    },
+    {
+      "papeleta_id": "pap_cpccs_mujeres",
+      "titulo": "CPCCS mujeres",
+      "circunscripcion_nombre": "Nacional",
+      "modalidad": "MULTISELECCION",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 3,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_muj_a",
+          "etiqueta": "Candidatura A",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MUJ A",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_muj_b",
+          "etiqueta": "Candidatura B",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MUJ B",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_muj_c",
+          "etiqueta": "Candidatura C",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MUJ C",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_muj_d",
+          "etiqueta": "Candidatura D",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERA_CPCCS",
+              "nombres": "Persona Ficticia MUJ D",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_cpccs_mujeres",
+      "pregunta_id": null
+    },
+    {
+      "papeleta_id": "pap_cpccs_hombres",
+      "titulo": "CPCCS hombres",
+      "circunscripcion_nombre": "Nacional",
+      "modalidad": "MULTISELECCION",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 3,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_hom_a",
+          "etiqueta": "Candidatura A",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERO_CPCCS",
+              "nombres": "Persona Ficticia HOM A",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_hom_b",
+          "etiqueta": "Candidatura B",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERO_CPCCS",
+              "nombres": "Persona Ficticia HOM B",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_hom_c",
+          "etiqueta": "Candidatura C",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERO_CPCCS",
+              "nombres": "Persona Ficticia HOM C",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_hom_d",
+          "etiqueta": "Candidatura D",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERO_CPCCS",
+              "nombres": "Persona Ficticia HOM D",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_cpccs_hombres",
+      "pregunta_id": null
+    },
+    {
+      "papeleta_id": "pap_cpccs_pueblos",
+      "titulo": "CPCCS pueblos y nacionalidades",
+      "circunscripcion_nombre": "Nacional",
+      "modalidad": "UNINOMINAL",
+      "reglas_version": "R-2026.1",
+      "min_selecciones": 1,
+      "max_selecciones": 1,
+      "admite_blanco": true,
+      "admite_nulo": true,
+      "opciones": [
+        {
+          "opcion_id": "opc_pue_a",
+          "etiqueta": "Candidatura A",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERIA_CPCCS",
+              "nombres": "Persona Ficticia PUE A",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_pue_b",
+          "etiqueta": "Candidatura B",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERIA_CPCCS",
+              "nombres": "Persona Ficticia PUE B",
+              "fotografia_url": null
+            }
+          ]
+        },
+        {
+          "opcion_id": "opc_pue_c",
+          "etiqueta": "Candidatura C",
+          "numero_lista": null,
+          "organizacion": null,
+          "logotipo_url": null,
+          "candidatos": [
+            {
+              "cargo": "CONSEJERIA_CPCCS",
+              "nombres": "Persona Ficticia PUE C",
+              "fotografia_url": null
+            }
+          ]
+        }
+      ],
+      "dignidad_id": "dig_cpccs_pueblos",
+      "pregunta_id": null
+    }
+  ]
+}

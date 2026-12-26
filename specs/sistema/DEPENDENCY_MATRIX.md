@@ -5,7 +5,7 @@
 | ID | Consumidor → proveedor | Datos / ruta | Autorización | Errores, reintento y fallback | Privacidad | Aprueban |
 |---|---|---|---|---|---|---|
 | I1 | identity → electoral | GET /procesos/{id}, /procesos/{id}/jrv | servicio | 503: no abrir mesa ni importar | sin padrón hacia electoral | P1, P2 |
-| I2 | identity → electoral (para la cabina) | GET /procesos/{id}/papeletas; se entrega en /cabina/sesiones | servicio | 503: la cabina no abre | solo configuración | P1, P2 |
+| I2 | identity → electoral (para la cabina) | GET /procesos/{id}/papeletas, con proceso, recinto y circunscripción para mostrar (N20); se entrega en /cabina/sesiones | servicio | 503: la cabina no abre | solo configuración | P1, P2 |
 | I3 | ballot → electoral | mismas papeletas; las guarda en `mesas_config` al recibir urna-vacia (I19) | servicio | 503: la mesa no se instala ni abre | sin identidad | P1, P3 |
 | I4 | ballot → identity | GET /jrv/{id}/clave-publica | pública, red interna | la guarda en `mesas_config` junto con las papeletas; sin clave → 503 | solo clave pública | P2, P3 |
 | I5 | cabina → identity | POST /cabina/sesiones, /cabina/firmas | código de cabina | 429 con `Retry-After` (límites en `identity-jrv-service/cabina.md`) | sin X-Request-Id; no registra accesos | P2, P3 |
