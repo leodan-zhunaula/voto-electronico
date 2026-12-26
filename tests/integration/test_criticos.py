@@ -1,0 +1,109 @@
+"""Esqueleto de integracion: se activa cada prueba cuando exista su servicio."""
+import pytest
+
+pendiente = pytest.mark.skip(reason="TODO: servicio no implementado")
+
+
+@pendiente
+def test_t01_doble_habilitacion_simultanea():
+    """Dado un elector elegible; dos POST a la vez -> {201, 409} y una sola fila. CA-02"""
+
+
+@pendiente
+def test_t02_sin_vinculo_ni_hash_en_logs():
+    """Votar, duplicar y revisar BD y logs. CA-03"""
+
+
+@pendiente
+def test_t03_reintento_identico():
+    """201 y despues 200; mismas filas. CA-04"""
+
+
+@pendiente
+def test_t04_mismo_token_otro_payload():
+    """Mesa abierta: 409. Mesa cerrada: 200 sin cambios. CA-04"""
+
+
+@pendiente
+def test_t05_voto_durante_el_cierre():
+    """Entra antes del snapshot o 409; el hash recalculado coincide. CA-05"""
+
+
+@pendiente
+def test_t06_multiseleccion():
+    """validos cuenta papeletas y marcas_validas cuenta marcas. CA-05"""
+
+
+@pendiente
+def test_t07_escrutinio_con_mesa_abierta():
+    """404. CA-11"""
+
+
+@pendiente
+def test_t08_auto_aprobacion():
+    """operador_sub == revisor_sub -> 409 (probar en dominio: por rol seria 403). CA-09"""
+
+
+@pendiente
+def test_t09_cierre_con_discrepancia():
+    """409 CIERRE_BLOQUEADO y outbox vacio. CA-07, CA-09"""
+
+
+@pendiente
+def test_t10_evento_reenviado_tras_reinicio():
+    """201, luego 200 duplicado=true; total 140. CA-10"""
+
+
+@pendiente
+def test_t11_dependencia_caida():
+    """503 y ningun estado de aprobacion. RNF-08"""
+
+
+@pendiente
+def test_t12_papeletas_repetidas_faltantes_o_ajenas():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t13_exceso_de_marcas_u_opcion_ajena():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t14_clasificacion_en_cabina():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t15_sufragio_atomico():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t16_cierre_no_agrupa_marcas():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t17_invariantes_por_papeleta():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t18_anular_una_papeleta_no_afecta_las_demas():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t19_constancia_participo():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t20_botones_nulo_y_blanco():
+    raise NotImplementedError
+
+
+@pendiente
+def test_t21_confirmacion_y_salida_limpia():
+    raise NotImplementedError

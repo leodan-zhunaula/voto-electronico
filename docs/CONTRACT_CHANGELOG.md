@@ -1,4 +1,13 @@
 # Changelog
+## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
+- Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).
+- Sufragio: 422 ante papeletas repetidas, faltantes, ajenas o fuera de `min`/`max`; botones Nulo y Blanco por papeleta.
+- Asambleístas: papeleta aparte `LISTA_CERRADA` de una marca; ejemplos y hashes corregidos. La multiselección se ilustra con CPCCS.
+- `constancia.participo` definido.
+- Revisión o aprobación de la propia acta: 403.
+- `papeletas-jrv`: cada opción añade `numero_lista`, `organizacion`, `logotipo_url` y `candidatos` (RF-21).
+- Eventos: 409 y 422 bloquean el outbox.
+- Habilitaciones declara 503 y cierre de sufragio declara 404.
 ## 1.0.0-draft.2 · 2026-12-23
 Correcciones frente al enunciado oficial:
 - El presidente solicita el cierre definitivo; el revisor corrige y verifica firmas.
