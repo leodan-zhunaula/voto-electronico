@@ -4,19 +4,13 @@ Usa urna_schema.sql y urna_cierre.sql tal cual. El voto sigue los pasos de IDEMP
 es una referencia de prueba, no el servicio. Requiere URNA_TEST_DSN con permiso de crear bases,
 por ejemplo "host=/tmp port=5598 user=postgres dbname=postgres" en un servidor desechable.
 """
-import os
 import pathlib
-import threading
 import time
 import uuid
 
 import pytest
 
-DSN = os.environ.get("URNA_TEST_DSN")
-if not DSN:
-    pytest.skip("sin URNA_TEST_DSN: no se prueba PostgreSQL", allow_module_level=True)
-psycopg = pytest.importorskip("psycopg")
-from psycopg.conninfo import make_conninfo  # noqa: E402
+from pg_comun import ESPERA, Hilo, base_temporal, esperar_bloqueo, psycopg
 
 DB = pathlib.Path(__file__).resolve().parents[2] / "src/backend/db"
 PROCESO, MESA, OTRA = "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f", "JRV-001", "JRV-002"
@@ -24,15 +18,7 @@ PROCESO, MESA, OTRA = "3f8c2a10-5b7e-4d1a-9c2e-1a2b3c4d5e6f", "JRV-001", "JRV-00
 
 @pytest.fixture
 def urna():
-    nombre = f"urna_test_{uuid.uuid4().hex}"
-    with psycopg.connect(DSN, autocommit=True) as admin:
-        admin.execute(f"CREATE DATABASE {nombre}")
-    dsn = make_conninfo(DSN, dbname=nombre)
-    with psycopg.connect(dsn, autocommit=True) as c:
-        c.execute((DB / "urna_schema.sql").read_text())
-    yield dsn
-    with psycopg.connect(DSN, autocommit=True) as admin:
-        admin.execute(f"DROP DATABASE {nombre} WITH (FORCE)")
+    yield from base_temporal(DB / "urna_schema.sql")
 
 
 def sentencias_cierre(mesa):
@@ -79,30 +65,13 @@ def token():
     return uuid.uuid4().hex + uuid.uuid4().hex
 
 
-def en_hilo(funcion, *args):
-    salida = []
-    hilo = threading.Thread(target=lambda: salida.append(funcion(*args)), daemon=True)
-    hilo.start()
-    return hilo, salida
-
-
-def esperar_bloqueo(dsn):
-    with psycopg.connect(dsn, autocommit=True) as c:
-        for _ in range(500):
-            if c.execute("SELECT 1 FROM pg_locks WHERE NOT granted").fetchone():
-                return
-            time.sleep(0.01)
-    pytest.fail("nadie quedo esperando el bloqueo")
-
-
 def test_voto_en_vuelo_entra_antes_del_cierre(urna):
     with psycopg.connect(urna) as votante:
         with votante.transaction():
             assert votar_en(votante, token()) == 201
-            hilo, _ = en_hilo(cerrar, urna)
-            esperar_bloqueo(urna)
-            assert hilo.is_alive()
-    hilo.join(10)
+            hilo = Hilo(cerrar, urna)
+            esperar_bloqueo(urna, hilo)
+    hilo.resultado()
     assert filas(urna) == [1, 1, 1]
 
 
@@ -111,11 +80,9 @@ def test_voto_que_llega_durante_el_cierre_se_rechaza(urna):
         with cierre.transaction():
             for s in sentencias_cierre(MESA):
                 cierre.execute(s)
-            hilo, salida = en_hilo(votar, urna, token())
-            esperar_bloqueo(urna)
-            assert hilo.is_alive()
-    hilo.join(10)
-    assert salida == [409]
+            hilo = Hilo(votar, urna, token())
+            esperar_bloqueo(urna, hilo)
+    assert hilo.resultado() == 409
     assert filas(urna) == [0, 0, 0]
 
 
@@ -147,15 +114,19 @@ def test_rafaga_de_votos_con_cierre(urna):
         for _ in range(10):
             respuestas.append(votar(urna, token()))
 
-    hilos = [threading.Thread(target=votante, daemon=True) for _ in range(20)]
-    for h in hilos:
-        h.start()
+    hilos = [Hilo(votante) for _ in range(20)]
+    limite = time.monotonic() + ESPERA
     while len(respuestas) < 40:
+        fallidos = [h for h in hilos if h.error]
+        if fallidos:
+            raise fallidos[0].error
+        if time.monotonic() > limite or not any(h.vivo() for h in hilos):
+            pytest.fail(f"la rafaga se detuvo con {len(respuestas)} respuestas")
         time.sleep(0.001)
     cerrar(urna)
     aceptados_al_cerrar = filas(urna)
     for h in hilos:
-        h.join(30)
+        h.resultado()
     assert len(respuestas) == 200
     assert set(respuestas) <= {201, 409}
     assert filas(urna) == aceptados_al_cerrar == [respuestas.count(201)] * 3
