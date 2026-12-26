@@ -17,7 +17,7 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 
 ---
 
-## 2026-12-26 · Reglas de cabina · rama `claude/project-thread-ipjr3g`
+## 2026-12-26 · Reglas de cabina · rama `docs/guia-aportes-bitacora`
 - Quién: Persona 8 y Claude · Fase: SDD
 - Hecho: marcas hasta el máximo de cada papeleta, seis papeletas, datos del recinto en el contrato y código de 180 s solo para ingresar ([contratos](CONTRACT_CHANGELOG.md)).
 - Decidido (P8): N18 a N20; los nombres de los campos son propuesta.
