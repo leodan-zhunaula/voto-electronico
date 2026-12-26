@@ -37,6 +37,8 @@ COMMIT;
 - Las transacciones deben ser `READ COMMITTED`: `TRUNCATE` no es seguro para lecturas con snapshot anterior.
 - El snapshot se calcula después, con la mesa ya marcada como cerrada; repetir da el mismo hash.
 
+**Lecturas de la urna** (`conteo-control`, cálculo de snapshots): transacción `READ COMMITTED` y, antes de leer, `LOCK TABLE credenciales_canjeadas, papeletas, votos IN ACCESS SHARE MODE`. El cierre de **otra** mesa usa `TRUNCATE`, que no es MVCC: una lectura con una foto anterior ve las tablas vacías, y un snapshot calculado así queda mal y es inmutable.
+
 ## 4. Opción B: papeletas y marcas sin relación (corrige B1)
 Elegida por P8 el 2026-12-26; el ADR sigue en `DRAFT`.
 

@@ -32,6 +32,8 @@ En **una** transacción `READ COMMITTED`:
 4. Mesa abierta: token nuevo → insertar la credencial, una fila en `papeletas` por papeleta y una en `votos` por marca válida, `201`. Mismo token y huella → `200`. Huella distinta → `409 CREDENCIAL_CANJEADA`.
 5. Mesa cerrada: token ya canjeado → `200` sin comparar contenido; token desconocido → `409 SUFRAGIO_CERRADO`.
 
+**Lecturas de la urna** (`conteo-control`, cálculo de snapshots): transacción `READ COMMITTED` y, antes de leer, `LOCK TABLE credenciales_canjeadas, papeletas, votos IN ACCESS SHARE MODE`. El cierre de **otra** mesa usa `TRUNCATE`, que no es MVCC: una lectura con una foto anterior ve las tablas vacías, y un snapshot calculado así queda mal y es inmutable.
+
 El cierre efectivo de la mesa es el `COMMIT` que inserta `jrv_cerradas` (ADR-011, propuesto). `identity` no la declara cerrada antes.
 
 Dos envíos simultáneos del mismo token: el segundo choca con la clave primaria, revierte y repite desde el paso 1.

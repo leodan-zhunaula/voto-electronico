@@ -130,3 +130,30 @@ def test_rafaga_de_votos_con_cierre(urna):
     assert len(respuestas) == 200
     assert set(respuestas) <= {201, 409}
     assert filas(urna) == aceptados_al_cerrar == [respuestas.count(201)] * 3
+
+
+def contar(c, mesa):
+    return c.execute("SELECT count(*) FROM papeletas WHERE jrv_id=%s", (mesa,)).fetchone()[0]
+
+
+@pytest.mark.parametrize("aislamiento, bloquear, visto", [
+    ("REPEATABLE READ", False, 0),   # lo que NO se debe hacer: TRUNCATE no es MVCC
+    ("READ COMMITTED", True, 1)])
+def test_lectura_de_otra_mesa_durante_un_cierre(urna, aislamiento, bloquear, visto):
+    assert votar(urna, token(), OTRA) == 201
+    with psycopg.connect(urna) as lector:
+        lector.execute(f"SET TRANSACTION ISOLATION LEVEL {aislamiento}")
+        lector.execute("SELECT 1 FROM jrv_cerradas")  # primera sentencia de la transaccion
+        with psycopg.connect(urna) as cierre:
+            with cierre.transaction():
+                for s in sentencias_cierre(MESA):
+                    cierre.execute(s)
+
+                def leer():
+                    if bloquear:
+                        lector.execute("LOCK TABLE credenciales_canjeadas, papeletas, votos IN ACCESS SHARE MODE")
+                    return contar(lector, OTRA)
+
+                hilo = Hilo(leer)
+                esperar_bloqueo(urna, hilo)
+        assert hilo.resultado() == visto

@@ -8,6 +8,7 @@
 - identity: una firma por habilitación; reintento N8 durante el cierre (ADR-011, propuesto); código único, `Retry-After` y regeneración solo si venció; ejemplos de estado de mesa corregidos.
 - `jwt-usuario` (común): el schema exige el ámbito de cada rol (N3) y rechaza claves de más; `AUTH_CONTRACT` separa schema y middleware.
 - Validador: comprueba los ejemplos incrustados en OpenAPI e informa campos de cifras ausentes u opciones repetidas.
+- Urna: regla de lectura durante cierres de otras mesas (`conteo-control` y snapshots).
 
 ## 1.0.0-draft.3 · 2026-12-26 (propuesto, pendiente de revisión de los dueños)
 - Urna: opción B (`papeletas` y `votos` separadas), cierre con `TRUNCATE`, `mesas_config`, snapshots inmutables y ajustes de log (ADR-010).
