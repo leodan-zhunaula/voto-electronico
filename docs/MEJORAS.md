@@ -1,0 +1,27 @@
+# Mejoras
+
+Registro de posibles mejoras ante bugs, posibles fallos o decisiones no contempladas. Cualquier integrante puede anotar una.
+
+**Anotar no autoriza a implementar:** cada mejora necesita el visto bueno de Persona 8. Un problema de seguridad que bloquea un PR se corrige en ese PR, no se deja aquí.
+
+## Cómo anotar
+Añade una fila al final, con el siguiente `M-nn`; los números no se reutilizan.
+- **Tipo:** Bug, Posible fallo, Decisión no contemplada, Mejora o Mejora de proceso.
+- **Prioridad:** 1 (antes) a 3 (después). **Impacto:** lo que mejora. **Riesgo:** lo que puede pasar si no se hace.
+- **Estado:** Abierta, Autorizada, Hecha (con su PR) o Descartada (con el motivo).
+
+## Lista
+| ID | Tipo | Prioridad | Descripción | Impacto | Riesgo | Responsable | Depende de | Estado |
+|---|---|---|---|---|---|---|---|---|
+| M-01 | Posible fallo | 1 | CI con `pytest` y PostgreSQL desechable; dependencias de prueba declaradas | Alto | Alto: una regresión de concurrencia pasa sin aviso | P8 | — | Abierta |
+| M-02 | Posible fallo | 1 | Integración entre servicios reales (T-01 a T-33), con firma RSA ciega | Alto | Alto: hoy solo se prueba SQL de referencia | P2, P3, P8 | Servicios implementados | Abierta |
+| M-03 | Posible fallo | 1 | Límites de cabina probados detrás del proxy real (origen y bloqueo global) | Alto | Alto: cabinas bloqueadas o límite eludido | P2, P8 | `docker-compose.yml`, decisión de límites | Abierta |
+| M-04 | Posible fallo | 1 | Observabilidad sin vínculo: sin series por mesa de firmas ni de votos con la mesa abierta, sin códigos, cuerpos ni direcciones | Alto | Alto: comparar horas de métricas relacionaría elector y voto. Definir antes de implementar `/metrics` | P8, P2, P3 | — | Abierta |
+| M-05 | Posible fallo | 1 | Roles de base de datos de `ballot` e `identity` (quién puede `TRUNCATE`) y ajustes de registro | Alto | Alto: permisos de más | P2, P3 | Despliegue | Abierta |
+| M-06 | Posible fallo | 2 | Fallos de red entre `identity` y `ballot`: tiempos de espera, respuestas perdidas y reinicios | Alto | Medio: mesas detenidas en cierre en curso | P2, P3 | Servicios | Abierta |
+| M-07 | Decisión no contemplada | 2 | Procedimiento para una mesa que queda en cierre en curso sin salida | Medio | Medio: intervención improvisada en la base | P8, P2 | ADR-011 decidido | Abierta |
+| M-08 | Posible fallo | 2 | Límites compartidos entre varias instancias de `identity` | Medio | Medio: los límites se multiplican | P2 | Solo si se despliega más de una | Abierta |
+| M-09 | Decisión no contemplada | 2 | Cómo obtiene cada servicio el recinto de una mesa para el ámbito del coordinador | Medio | Medio: comprobación omitida | P2, P1 | — | Abierta |
+| M-10 | Mejora de proceso | 2 | Usuarios reales en `CODEOWNERS` y revisión obligatoria en `main` | Medio | Medio: merge sin revisión | P8 | Colaboradores agregados | Abierta |
+| M-11 | Mejora | 3 | Longitud de `mensaje_cegado` en el schema | Bajo | Bajo: el servicio ya debe responder 422 | P2 | — | Abierta |
+| M-12 | Bug | 3 | Ejemplos de estado: `reconciliation` devuelve `OBSERVADA` tras resolver o verificar; `electoral`, `BORRADOR` tras publicar | Bajo | Bajo: confunde a quien implementa | P6, P1 | — | Abierta |
