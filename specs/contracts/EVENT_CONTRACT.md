@@ -14,9 +14,20 @@ Campos de v1.6 (`evento_id`, `tipo`, `secuencia`, `proceso_id`, `jrv_id`, `terri
 
 ## Consumo
 - `version = 1` es el cierre ordinario. `version > 1` solo con `resolucion_extraordinaria_ref` (RF-74): **reemplaza** los totales de la mesa, nunca los suma.
-- Una versión menor que la ya aplicada no se suma ni reemplaza: `409 VERSION_OBSOLETA`, también al recuperar con `GET /eventos` (se ignora y avanza la secuencia).
 - Cada papeleta lleva `dignidad_id` o `pregunta_id` y `archivo_publico_id` (RF-70, RF-71).
-- Idempotencia por `(proceso_id, jrv_id, version)`. Nuevo: `201`. Repetido idéntico: `200 {"duplicado":true}`. Misma clave con otro contenido: `409` (guardar `payload_hash`).
-- Se valida contra el schema antes de sumar; todo en una transacción.
+- Se valida contra el schema antes de sumar (422); todo en una transacción. `results` guarda `payload_hash` de cada `(proceso_id, jrv_id, version)` aplicada, también de las ya reemplazadas.
+
+**Precedencia**, en este orden:
+
+| # | Caso | Respuesta | Efecto |
+|---|---|---|---|
+| 1 | Esa versión ya se aplicó, mismo contenido | `200 {"duplicado":true}` | Ninguno, aunque haya una versión posterior |
+| 2 | Esa versión ya se aplicó, otro contenido | `409 CONFLICTO_ESTADO` | Ninguno; alerta |
+| 3 | Versión nunca aplicada y menor que la vigente | `409 VERSION_OBSOLETA` | Ninguno |
+| 4 | Resto | `201` | Aplica o reemplaza |
+
+Ejemplo: aplicadas la 1 y luego la 2, un reenvío idéntico de la 1 recibe `200`, no `409`, y los totales siguen siendo los de la 2. `VERSION_OBSOLETA` es para una 1 que nunca llegó antes que la 2.
+
+**Recuperación** con `GET /eventos`: mismas reglas. Los casos 1, 3 y 4 avanzan `ultima_secuencia`. El caso 2 y un evento inválido (422) generan alerta y detienen el avance.
 
 Sin identidad, padrón ni votos individuales.

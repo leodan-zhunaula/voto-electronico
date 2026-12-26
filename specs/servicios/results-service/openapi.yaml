@@ -91,13 +91,13 @@ paths:
               example:
                 duplicado: false
         '200':
-          description: 'Repeticion identica: sin nuevos efectos'
+          description: 'Version ya aplicada con el mismo contenido, aunque este reemplazada: sin efectos'
           content:
             application/json:
               schema:
                 $ref: ./schemas/evento-recibido.schema.json
               example:
-                duplicado: false
+                duplicado: true
         '400':
           description: Solicitud mal formada
           content:
@@ -117,7 +117,7 @@ paths:
               schema:
                 $ref: ../../contracts/schemas/error.schema.json
         '409':
-          description: 'Misma version con otro contenido, o VERSION_OBSOLETA'
+          description: 'CONFLICTO_ESTADO: misma version, otro contenido. VERSION_OBSOLETA: version menor nunca aplicada'
           content:
             application/json:
               schema:

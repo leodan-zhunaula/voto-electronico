@@ -64,7 +64,7 @@ flowchart LR
 ## UC-06 Cierre definitivo y publicación
 - **Actor:** presidente; servicio reconciliation. **Rutas:** `POST /jrv/{jrv_id}/cierre-definitivo`, `POST /eventos`.
 - **Pre:** todo `CONCILIADA`, documentos y firmas completos, cero incidencias y revisiones.
-- **Versiones:** una anterior a la aplicada no se suma; 409 `VERSION_OBSOLETA` y el outbox la descarta (N12).
+- **Versiones:** un reenvío idéntico de una versión ya aplicada responde 200 aunque esté reemplazada; una versión menor nunca aplicada, 409 `VERSION_OBSOLETA`, y el outbox la descarta (N12).
 - **Flujo:** verificar dependencias → cierre + outbox → entregar → results suma una vez.
 - **Errores:** 400 · 401 · 403 · 404 — · 409 `CIERRE_BLOQUEADO` o contenido distinto · 422 evento inválido · 503 dependencia caída (no se cierra).
 - **Post:** `CERRADA_DEFINITIVA` → `PUBLICADA`. Reenvío idéntico: 200 `duplicado: true`.
@@ -116,9 +116,10 @@ Presidencia (`pap_pres`, máx. 1) y asambleístas (`pap_asamb`, `LISTA_CERRADA`,
 | T-22 | Imágenes: sesión válida e inválida; `archivo_id` inexistente | Con código inválido la cabina no las pide; inexistente 404 | CA-04 |
 | T-23 | `urna-vacia` con electoral o identity caídos, y repetido | 503 sin abrir; una sola fila en `mesas_config` | RNF-08 |
 | T-24 | Habilitaciones tras el cierre | Sin hora de firma ni orden de firmas visible | CA-03 |
-| T-25 | Llega una versión anterior a la aplicada | 409 `VERSION_OBSOLETA`, totales intactos, fila `DESCARTADO` | CA-10 |
+| T-25 | Llega una versión 1 nunca aplicada después de la 2 | 409 `VERSION_OBSOLETA`, totales intactos, fila `DESCARTADO` | CA-10 |
 | T-26 | identity cae entre el commit de ballot y el suyo | Repetir: 200 en ballot y mesa `SUFRAGIO_CERRADO`; ningún voto nuevo | CA-05 |
 | T-27 | ballot caído al cerrar | 503; mesa `ABIERTA` sin habilitaciones ni firmas; reintento con la misma clave ejecuta | RNF-08 |
 | T-28 | Habilitación o firma a la vez que el cierre | Entra antes o 409 | CA-05 |
+| T-29 | Aplicadas 1 y 2, se reenvía la 1 idéntica (POST y `GET /eventos`) | 200 duplicado, totales de la 2 | CA-10 |
 
 Las pruebas de la urna contra PostgreSQL están en `tests/integration/test_urna_cierre_pg.py`; necesitan `URNA_TEST_DSN` (servidor desechable) y prueban el SQL, no el servicio.

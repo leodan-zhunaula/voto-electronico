@@ -142,3 +142,8 @@ def test_t27_ballot_caido_al_cerrar():
 @pendiente
 def test_t28_habilitacion_concurrente_con_cierre():
     """Entra antes o 409. CA-05"""
+
+
+@pendiente
+def test_t29_reenvio_identico_de_version_reemplazada():
+    """v1, v2 y otra vez v1 identica -> 200 duplicado, totales de v2; igual por GET /eventos. CA-10"""

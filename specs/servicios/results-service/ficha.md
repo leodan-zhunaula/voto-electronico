@@ -46,7 +46,7 @@ Consume JRV_CERRADA_DEFINITIVA.
 ## 12. Errores
 409, 422, 503. Formato de ERROR_CONTRACT.
 
-Una versión menor que la aplicada responde `409 VERSION_OBSOLETA` y no cambia los totales.
+Precedencia (EVENT_CONTRACT): duplicado idéntico `200`, aunque esté reemplazado; `409 VERSION_OBSOLETA` solo para una versión menor nunca aplicada; no cambia totales.
 
 ## 13. Seguridad y privacidad
 API pública sin datos personales.

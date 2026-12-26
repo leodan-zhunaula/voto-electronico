@@ -35,7 +35,7 @@ CONFIGURADA → INSTALADA → ABIERTA → SUFRAGIO_CERRADO (identity) → ESCRUT
 | CONCILIACION | diferencia o falta de evidencia | reconciliation | — | EN_REVISION | abre revisión | — | — |
 | EN_REVISION | evidencia admitida | REVISOR | distinto del operador | CONCILIACION | — | 403, 409 | — |
 | CONCILIACION | cierre-definitivo | PRESIDENTE_JRV | condiciones de la sección 9 | CERRADA_DEFINITIVA | outbox | 409 CIERRE_BLOQUEADO | un solo evento |
-| CERRADA_DEFINITIVA | POST /eventos | reconciliation (servicio) | schema válido | PUBLICADA | suma una vez | 409, 422 | 200 duplicado |
+| CERRADA_DEFINITIVA | POST /eventos | reconciliation (servicio) | schema válido | PUBLICADA | suma una vez | 409, 422 | 200 si idéntico, aunque ya esté reemplazado |
 
 ## 4. Habilitación / credencial (P2)
 EMITIDA → FIRMADA, o EMITIDA → VENCIDA → EMITIDA
@@ -103,4 +103,4 @@ PENDIENTE o EN_REVISION → PUBLICADA
 | Entidad / origen | Acción | Actor | Precondiciones | Destino | Efectos / evento | Errores | Repetición |
 |---|---|---|---|---|---|---|---|
 | PENDIENTE | hay revisión abierta | consulta a P6 | — | EN_REVISION | solo para el avance | 503: marca retraso | — |
-| PENDIENTE, EN_REVISION | POST /eventos | reconciliation | schema válido, version 1 | PUBLICADA | suma una vez | 409, 422 | 200 duplicado |
+| PENDIENTE, EN_REVISION | POST /eventos | reconciliation | schema válido, versión mayor que la aplicada | PUBLICADA | suma una vez o reemplaza | 409, 422 | 200 si idéntico |

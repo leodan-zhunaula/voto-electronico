@@ -18,7 +18,7 @@
 - Clave `(proceso_id, jrv_id, version)`.
 - **Nuevo:** `payload_hash` = SHA-256 del JSON canónico (RFC 8785) del cuerpo completo.
 - Inserción y suma en la misma transacción; la restricción `UNIQUE` resuelve dos entregas simultáneas.
-- `version = n+1` reemplaza. Una versión menor que la ya aplicada no se aplica: `409 VERSION_OBSOLETA`.
+- Precedencia: duplicado idéntico de una versión ya aplicada → `200`, aunque esté reemplazada; misma versión con otro contenido → `409 CONFLICTO_ESTADO`; versión nunca aplicada y menor que la vigente → `409 VERSION_OBSOLETA`; resto → se aplica (`version = n+1` reemplaza). Tabla en `EVENT_CONTRACT.md`, igual para `GET /eventos`.
 
 ### Idempotency-Key fuera de la urna
 | Aspecto | Regla |
