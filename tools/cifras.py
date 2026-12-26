@@ -36,7 +36,14 @@ def revisar(nombre, doc, configs):
             continue
         papeleta = ctx.get("papeleta_id")
         donde = f"{nombre}: {papeleta}"
+        faltan = [c for c in ("validos", "blancos", "nulos", "total", "marcas_validas") if c not in o]
+        faltan += ["votos"] * any("votos" not in x for x in o["opciones"])
+        if faltan:
+            errores.append(f"{donde}: faltan {', '.join(faltan)}")
+            continue
         validos, marcas = o["validos"], o["marcas_validas"]
+        if len({x["opcion_id"] for x in o["opciones"]}) != len(o["opciones"]):
+            errores.append(f"{donde}: opcion repetida")
         votos = [x["votos"] for x in o["opciones"]]
         if marcas != sum(votos):
             errores.append(f"{donde}: marcas_validas {marcas} distinto de la suma por opcion {sum(votos)}")

@@ -150,21 +150,21 @@ def test_t29_reenvio_identico_de_version_reemplazada():
     """v1, v2 y otra vez v1 identica -> 200 duplicado, totales de v2; igual por GET /eventos. CA-10"""
 
 
-@pytest.mark.skip(reason="TODO: servicio no implementado")
+@pendiente
 def test_t30_firmas_simultaneas():
     """Una sola emision; mismo mensaje, misma firma. CA-02"""
 
 
-@pytest.mark.skip(reason="TODO: servicio no implementado")
+@pendiente
 def test_t31_reintento_n8_durante_el_cierre():
     """200 misma firma; tras SUFRAGIO_CERRADO, 409. CA-05"""
 
 
-@pytest.mark.skip(reason="TODO: servicio no implementado")
+@pendiente
 def test_t32_codigos_de_cabina():
     """Unicidad, regeneracion y 429 con Retry-After. CA-02"""
 
 
-@pytest.mark.skip(reason="TODO: servicio no implementado")
+@pendiente
 def test_t33_ambito_por_rol():
     """401 si el token no cumple el schema; 403 si es de otra mesa. CA-11"""

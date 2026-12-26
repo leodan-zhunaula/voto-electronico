@@ -51,6 +51,17 @@ def test_cifras_inconsistentes(doc, motivo):
     assert any(motivo in e for e in revisar(doc)), revisar(doc)
 
 
+def test_campo_ausente_se_informa_sin_reventar():
+    doc = cambiado()
+    del doc["marcas_validas"]
+    assert revisar(doc) == ["caso: pap_x: faltan marcas_validas"]
+
+
+def test_opcion_repetida():
+    repetidas = [BUENO["opciones"][0], BUENO["opciones"][0], BUENO["opciones"][2]]
+    assert any("opcion repetida" in e for e in revisar(cambiado(opciones=repetidas)))
+
+
 def test_configuraciones_contradictorias():
     otra = copy.deepcopy(CONFIG)
     otra["papeletas"][0]["max_selecciones"] = 1

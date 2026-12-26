@@ -69,5 +69,146 @@
     "jti": {
       "$ref": "./common.schema.json#/$defs/uuid"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "ADMIN_ELECTORAL"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "maxProperties": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "AUDITOR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "propertyNames": {
+              "enum": [
+                "proceso_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "REVISOR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "required": [
+              "proceso_id"
+            ],
+            "propertyNames": {
+              "enum": [
+                "proceso_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "COORDINADOR_RECINTO"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "required": [
+              "proceso_id",
+              "recinto_id"
+            ],
+            "propertyNames": {
+              "enum": [
+                "proceso_id",
+                "recinto_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "PRESIDENTE_JRV",
+              "SECRETARIO_JRV",
+              "VOCAL_JRV",
+              "DELEGADO"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "required": [
+              "proceso_id",
+              "recinto_id",
+              "jrv_id"
+            ],
+            "propertyNames": {
+              "enum": [
+                "proceso_id",
+                "recinto_id",
+                "jrv_id"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
 }

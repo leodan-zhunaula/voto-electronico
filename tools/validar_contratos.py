@@ -49,6 +49,20 @@ for p in APIS:
                     errores.append(f"{p.parent.name}: {m} {r} {cod} sin esquema")
     errores += [f"{p.parent.name}: prefijo duplicado en {r}" for r in spec["paths"] if r.startswith("/api")]
 
+# Los ejemplos incrustados en OpenAPI cumplen el schema que declaran
+for p in APIS:
+    for r, ops in yaml.safe_load(p.read_text(encoding="utf-8"))["paths"].items():
+        for m, op in ops.items():
+            if not isinstance(op, dict): continue
+            partes = [("request", op.get("requestBody") or {}), *op.get("responses", {}).items()]
+            for cod, parte in partes:
+                j = parte.get("content", {}).get("application/json", {})
+                ref = j.get("schema", {}).get("$ref", "").split("/")[-1]
+                if ref in schemas and "example" in j:
+                    v = Draft202012Validator(schemas[ref], registry=reg, format_checker=FormatChecker())
+                    errores += [f"{p.parent.name}: {m} {r} {cod}: ejemplo {e.json_path} {e.message}"
+                                for e in v.iter_errors(j["example"])]
+
 def canon(s):
     b = {k: v for k, v in s.items() if k not in ("hash", "generado_en")}
     b["opciones"] = sorted(b["opciones"], key=lambda o: o["opcion_id"])
