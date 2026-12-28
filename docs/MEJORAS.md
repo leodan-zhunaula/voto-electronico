@@ -30,3 +30,6 @@ Añade una fila al final, con el siguiente `M-nn`; los números no se reutilizan
 | M-15 | Posible fallo | 1 | El registro de errores de Nginx puede incluir la dirección del cliente en `/cabina/*` y `/urna/*` | Alto | Alto: dirección y hora ayudarían a relacionar elector y voto | P8 | `docker-compose.yml` | Abierta |
 | M-16 | Decisión no contemplada | 2 | Validación común de cuerpos contra los schemas: falta fijar si un incumplimiento es `400` o `422` | Medio | Medio: cada servicio responde distinto | P8 | — | Abierta |
 | M-17 | Posible fallo | 2 | `/docs` carga Swagger UI desde un CDN: sin Internet no se ve en la defensa | Medio | Medio: entregable no visible | P8 | — | Abierta |
+| M-18 | Posible fallo | 1 | Cada servicio debe filtrar listados por ámbito y llamar a `exigir_ambito` en recursos por `{id}` e ids anidados; el paquete común no lo ve | Alto | Alto: un usuario vería otra mesa | P1 a P7 | Servicios implementados | Abierta |
+| M-19 | Decisión no contemplada | 3 | El token de servicio no se invalida si el destino responde 401 (p. ej. tras cambiar la clave) | Bajo | Bajo: fallos hasta 30 min | P8 | — | Abierta |
+| M-20 | Decisión no contemplada | 2 | Cómo obtiene `identity` su propio token de servicio para llamar a `ballot` | Medio | Medio: llamada a sí mismo o emisor local sin definir | P2, P8 | — | Abierta |

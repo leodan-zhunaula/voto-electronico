@@ -1,5 +1,6 @@
 """Permisos por ruta. Lo que no se declara queda cerrado."""
 import functools
+import json
 import logging
 
 from flask import current_app, g, request
@@ -46,24 +47,39 @@ def _claims():
         raise _no_autenticado() from None
 
 
-def _valores(nombre):
-    """Todas las apariciones de un identificador en la ruta, la consulta y el cuerpo."""
-    encontrados = list(request.args.getlist(nombre)) + list(request.form.getlist(nombre))
+def _cuerpo_json():
+    """El cuerpo como objeto JSON, sea cual sea su Content-Type, sin tocar la cache de Flask."""
+    if request.mimetype in ("multipart/form-data", "application/x-www-form-urlencoded"):
+        return {}
+    try:
+        cuerpo = json.loads(request.get_data() or b"null")
+    except RecursionError:
+        raise ErrorApi(400, detalles=[{"campo": "cuerpo", "motivo": "demasiado anidado"}]) from None
+    except ValueError:
+        return {}
+    return cuerpo if isinstance(cuerpo, dict) else {}
+
+
+def _en_url(nombre):
+    encontrados = list(request.args.getlist(nombre))
     if nombre in (request.view_args or {}):
         encontrados.append(request.view_args[nombre])
-    if request.mimetype not in ("multipart/form-data", "application/x-www-form-urlencoded"):
-        # force: un JSON enviado con otro Content-Type no se salta la comprobacion.
-        cuerpo = request.get_json(force=True, silent=True)
-        if isinstance(cuerpo, dict) and nombre in cuerpo:
-            encontrados.append(cuerpo[nombre])
     return encontrados
 
 
-def exigir_ambito(**recurso):
+def _en_cuerpo(nombre, cuerpo):
+    return list(request.form.getlist(nombre)) + ([cuerpo[nombre]] if nombre in cuerpo else [])
+
+
+def exigir_ambito(*, proceso_id=None, recinto_id=None, jrv_id=None):
     """Para datos cargados de la base: exigir_ambito(proceso_id=..., jrv_id=...) -> 403.
 
     Un token de servicio no tiene ambito. Las claves que el ambito no tiene no limitan.
     """
+    recurso = {n: v for n, v in (("proceso_id", proceso_id), ("recinto_id", recinto_id),
+                                 ("jrv_id", jrv_id)) if v is not None}
+    if not recurso:
+        raise ValueError("exigir_ambito necesita al menos un identificador")
     for nombre, valor in recurso.items():
         if nombre in g.ambito and g.ambito[nombre] != str(valor):
             raise ErrorApi(403)
@@ -96,20 +112,24 @@ def requiere(roles=(), servicios=(), proceso_en=None, recinto_de_mesa=None):
                     raise ErrorApi(403)
             g.claims, g.rol, g.ambito, g.actor = claims, rol, ambito, claims["sub"]
 
+            de_mesa = "jrv_id" in (request.view_args or {})
+            if de_mesa and "COORDINADOR_RECINTO" in roles and recinto_de_mesa is None:
+                raise RuntimeError("falta recinto_de_mesa para el coordinador")
+            cuerpo = _cuerpo_json() if ambito else {}
             for nombre, propio in ambito.items():
-                if any(v != propio for v in _valores(nombre)):
+                if any(v != propio for v in _en_url(nombre) + _en_cuerpo(nombre, cuerpo)):
                     raise ErrorApi(403)
             if proceso_en and "proceso_id" in ambito:
                 exigir_ambito(proceso_id=request.view_args[proceso_en])
 
-            if rol and "jrv_id" in (request.view_args or {}) and "proceso_id" in ambito:
+            if rol and de_mesa and "proceso_id" in ambito:
                 # jrv_id solo es unico dentro de un proceso.
-                procesos = _valores("proceso_id")
+                procesos = _en_url("proceso_id")
+                if request.method not in ("GET", "HEAD"):
+                    procesos += _en_cuerpo("proceso_id", cuerpo)
                 if not procesos:
                     raise ErrorApi(400, detalles=[{"campo": "proceso_id", "motivo": "obligatorio"}])
                 if rol == "COORDINADOR_RECINTO":
-                    if recinto_de_mesa is None:
-                        raise RuntimeError("falta recinto_de_mesa para el coordinador")
                     if recinto_de_mesa(procesos[0], request.view_args["jrv_id"]) != ambito["recinto_id"]:
                         raise ErrorApi(403)
             return vista(*args, **kwargs)

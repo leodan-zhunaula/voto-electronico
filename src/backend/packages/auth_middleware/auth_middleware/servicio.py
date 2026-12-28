@@ -6,6 +6,7 @@ import time
 from http_conventions import Cliente, ErrorApi
 
 MARGEN = 60
+ESPERA_TRAS_FALLO = 5
 
 
 class TokenServicio:
@@ -13,7 +14,7 @@ class TokenServicio:
 
     def __init__(self, nombre, secreto, identidad, reloj=time.monotonic):
         self.nombre, self._secreto, self.identidad, self.reloj = nombre, secreto, identidad, reloj
-        self._token, self._vence = None, 0.0
+        self._token, self._vence, self._reintento = None, 0.0, 0.0
         self._candado = threading.Lock()
 
     @classmethod
@@ -22,21 +23,39 @@ class TokenServicio:
         return cls(nombre, os.environ["SERVICE_SECRET"], Cliente(os.environ["IDENTITY_URL"]))
 
     def __call__(self):
-        with self._candado:
-            ahora = self.reloj()
-            if self._token and ahora < self._vence - MARGEN:
-                return self._token
-            try:
-                r = self.identidad.post("/auth/servicio",
-                                        json={"servicio": self.nombre, "secreto": self._secreto})
-                if r.status_code != 200:
-                    raise ErrorApi(503)
-                cuerpo = r.json()
-                token, dura = str(cuerpo["access_token"]), float(cuerpo["expira_en"])
-            except (ErrorApi, KeyError, TypeError, ValueError):
-                # Con identity caido se conserva el token mientras siga vigente.
-                if self._token and ahora < self._vence:
-                    return self._token
-                raise ErrorApi(503) from None
-            self._token, self._vence = token, ahora + dura
+        token, vence, ahora = self._token, self._vence, self.reloj()
+        if token and ahora < vence - MARGEN:
             return token
+        vigente = bool(token) and ahora < vence
+        # Solo un hilo renueva: con un token vigente, los demas no hacen cola.
+        if not self._candado.acquire(blocking=not vigente):
+            return token
+        try:
+            return self._renovar()
+        finally:
+            self._candado.release()
+
+    def _renovar(self):
+        ahora = self.reloj()
+        if self._token and ahora < self._vence - MARGEN:
+            return self._token
+        try:
+            if ahora < self._reintento:
+                raise ErrorApi(503)
+            r = self.identidad.post("/auth/servicio",
+                                    json={"servicio": self.nombre, "secreto": self._secreto})
+            if r.status_code != 200:
+                raise ErrorApi(503)
+            cuerpo = r.json()
+            token, dura = cuerpo["access_token"], float(cuerpo["expira_en"])
+            if not isinstance(token, str) or not token:
+                raise ErrorApi(503)
+        except (ErrorApi, KeyError, TypeError, ValueError):
+            if ahora >= self._reintento:
+                self._reintento = ahora + ESPERA_TRAS_FALLO
+            # Con identity caido se conserva el token mientras siga vigente.
+            if self._token and ahora < self._vence:
+                return self._token
+            raise ErrorApi(503) from None
+        self._token, self._vence = token, ahora + dura
+        return token

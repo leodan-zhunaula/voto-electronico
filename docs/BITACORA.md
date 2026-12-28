@@ -55,7 +55,7 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 
 ## 2026-12-28 · auth_middleware · feat/auth-middleware
 - Quién: Persona 8 y Claude · Fase: SDD (alto riesgo)
-- Hecho: paquete común de JWT, roles, ámbito y token de servicio ([uso](../src/backend/packages/auth_middleware/README.md)).
+- Hecho: paquete común de JWT, roles, ámbito y token de servicio ([uso](../src/backend/packages/auth_middleware/README.md)); 6 fallos corregidos tras revisión.
 - Decidido: nada aprobado; `AUTH_CONTRACT` sigue `IN_REVIEW`; `JWT_KID` queda como propuesta.
-- Probado: validador; `pytest tests` con PostgreSQL, 496 aprobadas y 33 omitidas.
-- Pendiente: revisión independiente, de Persona 2 y de Persona 8; emisión de tokens en identity.
+- Probado: validador; `pytest tests` con PostgreSQL, 533 aprobadas y 33 omitidas; dos agentes (revisión y escalada aislada), sin escalada lograda.
+- Pendiente: revisión de Persona 2 y Persona 8; emisión de tokens en identity; [M-18 a M-20](MEJORAS.md).

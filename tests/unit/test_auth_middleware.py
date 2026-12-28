@@ -1,6 +1,7 @@
 import base64
 import json
 import pathlib
+import threading
 import time
 import uuid
 
@@ -179,11 +180,13 @@ def test_cambiar_el_content_type_no_salta_el_ambito(cliente):
 
 
 def test_cubre_todos_los_roles_y_servicios_de_los_openapi():
+    nombres = {d.name for d in RAIZ.glob("specs/servicios/*-service")}
     for f in RAIZ.glob("specs/servicios/*/openapi.yaml"):
         for operaciones in yaml.safe_load(f.read_text(encoding="utf-8"))["paths"].values():
             for op in operaciones.values():
                 if isinstance(op, dict) and (op.get("x-roles") or op.get("x-servicios")):
                     requiere(op.get("x-roles", []), op.get("x-servicios", []))
+                    assert set(op.get("x-servicios", [])) <= nombres, f
 
 
 @pytest.mark.parametrize("mesa,status", [("JRV-001", 200), ("JRV-002", 403), ("JRV-009", 403)])
@@ -243,9 +246,83 @@ def test_token_de_servicio_se_reutiliza_y_aguanta_una_caida():
     reloj[0] = 1801
     with pytest.raises(ErrorApi):
         token()
-    identidad.caida = False
+    identidad.caida, reloj[0] = False, 1810
     assert token().startswith("t")
     identidad.status, reloj[0] = 401, 10_000
     with pytest.raises(ErrorApi) as e:
         token()
     assert e.value.status == 503 and "s3creto" not in str(e.value.detalles)
+
+
+@pytest.mark.parametrize("cuerpo,status", [("[" * 100000 + "]" * 100000, 400), ("{roto", 200)],
+                         ids=["anidado", "roto"])
+def test_cuerpo_raro_no_da_500(cliente, cuerpo, status):
+    r = pedir(cliente, ESTADO, firmar(), "post", data=cuerpo, content_type="application/json")
+    assert r.status_code == status
+
+
+def test_en_get_el_proceso_va_en_la_url(cliente):
+    r = pedir(cliente, "/api/v1/jrv/JRV-001/estado", firmar(), json={"proceso_id": PROCESO})
+    assert r.status_code == 400
+
+
+def test_exigir_ambito_no_admite_llamadas_mal_escritas():
+    with pytest.raises(TypeError):
+        exigir_ambito(jrv="JRV-001")
+    with pytest.raises(ValueError):
+        exigir_ambito()
+
+
+def test_token_de_servicio_no_hace_cola_con_identity_lento():
+    entro, soltar = threading.Event(), threading.Event()
+
+    class Lenta(Identidad):
+        def post(self, ruta, json):
+            if self.llamadas:
+                entro.set()
+                soltar.wait(5)
+            return super().post(ruta, json)
+
+    reloj = [0.0]
+    token = TokenServicio("acta-service", "s", Lenta(), reloj=lambda: reloj[0])
+    assert token() == "t1"
+    reloj[0] = 1750
+    hilo = threading.Thread(target=token)
+    hilo.start()
+    assert entro.wait(5)
+    assert token() == "t1"  # vuelve sin esperar al hilo que renueva
+    soltar.set()
+    hilo.join(5)
+
+
+def test_token_de_servicio_espera_tras_un_fallo_y_rechaza_vacios():
+    identidad, reloj = Identidad(), [0.0]
+    identidad.status = 500
+    token = TokenServicio("acta-service", "s", identidad, reloj=lambda: reloj[0])
+    for _ in range(3):
+        with pytest.raises(ErrorApi):
+            token()
+    assert len(identidad.llamadas) == 1
+
+    class Nula(Identidad):
+        def post(self, ruta, json):
+            return type("R", (), {"status_code": 200, "json": lambda _: {
+                "access_token": None, "expira_en": 1800}})()
+
+    with pytest.raises(ErrorApi):
+        TokenServicio("acta-service", "s", Nula())()
+
+
+def test_configuracion_desde_el_entorno(tmp_path, monkeypatch):
+    pem = tmp_path / "publica"
+    pem.write_bytes(CLAVE.public_key().public_bytes(
+        serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo))
+    monkeypatch.setenv("JWT_PUBLIC_KEY_FILE", str(pem))
+    monkeypatch.setenv("JWT_KID", "k1")
+    assert Verificador.desde_entorno().claims(firmar())["sub"] == "usr_1"
+    monkeypatch.setenv("IDENTITY_URL", "http://identity:5002")
+    monkeypatch.setenv("SERVICE_SECRET", "s")
+    assert TokenServicio.desde_entorno("acta-service").nombre == "acta-service"
+    monkeypatch.delenv("JWT_KID")
+    with pytest.raises(KeyError):
+        Verificador.desde_entorno()
