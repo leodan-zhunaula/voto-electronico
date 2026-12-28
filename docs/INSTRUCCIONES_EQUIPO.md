@@ -32,6 +32,8 @@ En fase 1 se puede implementar a la vez que se ajusta la especificación ([`AGEN
 | `http_conventions` | App Flask, errores, paginación, idempotencia y llamadas entre servicios | [README](../src/backend/packages/http_conventions/README.md) |
 | `auth_middleware` | JWT, roles, ámbito y token de servicio | [README](../src/backend/packages/auth_middleware/README.md) |
 
+Para arrancar tu servicio, copia la [plantilla](../src/backend/plantilla_servicio/README.md): trae app, `Dockerfile` y tokens de prueba locales.
+
 Ojo: tu servicio debe filtrar sus listados por ámbito y llamar a `exigir_ambito` en los recursos por `{id}`.
 
 ## Se acepta cuando

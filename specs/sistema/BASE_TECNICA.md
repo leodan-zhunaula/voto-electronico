@@ -1,6 +1,6 @@
 # Base técnica común
 
-Decisiones N21 a N25 ([registro](CONTRACT_DECISIONS.md)). Aún no hay Compose ni paquetes: los construye Persona 8 sobre este documento.
+Decisiones N21 a N25 ([registro](CONTRACT_DECISIONS.md)). Aún no hay Compose: lo construye Persona 8 sobre este documento. Los paquetes comunes ya existen y hay una [plantilla de servicio](../../src/backend/plantilla_servicio/README.md).
 
 ## Versiones
 Python 3.13 · Flask 3.1 · PostgreSQL 16 · Node.js 26 LTS · Next.js 16.5 (último parche). Cada dependencia se fija con su versión exacta (RNF-10).
