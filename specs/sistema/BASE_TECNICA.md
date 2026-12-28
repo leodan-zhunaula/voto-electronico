@@ -39,6 +39,15 @@ Los valores salen de `.env`, que no se sube.
 | `JWT_PUBLIC_KEY_FILE`, `JWT_PRIVATE_KEY_FILE` | Propuesta: claves de desarrollo; la privada solo en `identity` |
 
 ## Paquetes comunes
+**Lo transversal lo provee Persona 8 (N30).** Ningún servicio crea su propia versión; si falta algo, se pide por PR o issue.
+
+| Pieza | Qué resuelve |
+|---|---|
+| `http_conventions` | Errores, `X-Request-Id`, `Idempotency-Key`, paginación, `/health`, `/metrics`, registros sin datos sensibles y llamadas entre servicios (tiempos de espera, `503`) |
+| `auth_middleware` | JWT de usuario y de servicio, roles, ámbito y obtención del token de servicio |
+| Infraestructura | Nginx con HTTPS, Compose, bases, ejecutor de migraciones y claves de desarrollo |
+| Frontend | Shell, sesión y cliente de API |
+
 Viven en `src/backend/packages/`, cada uno instalable. El Dockerfile de cada servicio usa `src/backend/` como contexto y los instala con `pip`.
 
 ## Migraciones

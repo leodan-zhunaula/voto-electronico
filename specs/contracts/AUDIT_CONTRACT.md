@@ -1,6 +1,6 @@
 # Auditoría y privacidad
 
-**Estado:** `IN_REVIEW` · Versión 1.0.0-draft · 2026-12-23
+**Estado:** `APPROVED` (Persona 8) · Versión 1.0.0 · 2026-12-28
 
 Registro append-only por servicio: `actor` (sub o `svc:`), `accion`, `entidad`, `entidad_id`, `resultado`, `creado_en`, `request_id`. Cubre administración, configuración, actas, OCR, revisiones, cierres y publicación. Versiones y hashes no se sobrescriben.
 

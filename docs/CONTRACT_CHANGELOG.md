@@ -1,4 +1,7 @@
 # Changelog
+## 1.0.0 · 2026-12-28 (aprobado por Persona 8, N29)
+- `APPROVED`: `API_CONTRACT`, `COMMON_SCHEMAS`, `ERROR_CONTRACT`, `AUDIT_CONTRACT`, `common.schema.json` y `error.schema.json`. Los códigos 413, 415, 429 y 500 quedan firmes. Lo demás sigue como estaba; la etiqueta `contracts-v1.0.0` aún no se crea.
+
 ## 1.0.0-draft.6 · 2026-12-28 (corrección, pendiente de revisión de P2 y P3)
 - `API_CONTRACT`: resuelta la contradicción con `cabina.md` sobre `X-Forwarded-For`. Se sobrescribe solo en `/cabina/*` hacia `identity` (N16); nunca hacia `ballot`.
 - El proxy de las bases por servicio es Nginx (N21). Sin cambios de rutas ni de schemas.

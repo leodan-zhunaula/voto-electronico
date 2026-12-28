@@ -1,7 +1,7 @@
 # Registro de decisiones
 
 ## Decididas por Persona 8 (2026-12-23)
-D1 a D9 y N1 a N8. Los contratos siguen sin aprobar.
+D1 a D9 y N1 a N8. El estado de cada contrato está en [`CONTRACTS_INDEX.md`](../contracts/CONTRACTS_INDEX.md).
 
 | ID | Decisión |
 |---|---|
@@ -61,3 +61,5 @@ Detalle en [`BASE_TECNICA.md`](BASE_TECNICA.md).
 | N26 | Sin métricas en `/cabina/*` ni `/urna/*`; Nginx no publica `/metrics` | P2, P3 |
 | N27 | `identity` guarda el `recinto_id` de cada mesa (de `GET /procesos/{id}/jrv`) para el ámbito del coordinador | P2 |
 | N28 | Q6: la resolución extraordinaria la ejecuta el REVISOR y registra la autoridad como texto | P6 |
+| N29 | `APPROVED`: contratos de API, tipos comunes, errores y auditoría (con `common` y `error`). Los ajustes los propone por PR el dueño de cada servicio | P1 a P7 |
+| N30 | Lo transversal (middlewares, HTTP, HTTPS y demás) lo construye y mantiene P8; ningún servicio crea su propia versión | P1 a P7 |

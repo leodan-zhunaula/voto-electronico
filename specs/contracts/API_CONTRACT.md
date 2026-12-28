@@ -1,6 +1,6 @@
 # Contrato general de API
 
-**Estado:** `IN_REVIEW` · Versión 1.0.0-draft · 2026-12-23
+**Estado:** `APPROVED` (Persona 8) · Versión 1.0.0 · 2026-12-28
 
 ## Reglas
 - REST, OpenAPI 3.1 por servicio, `servers.url: /api/v1`, rutas relativas. Nunca repetir el prefijo en `paths`.
