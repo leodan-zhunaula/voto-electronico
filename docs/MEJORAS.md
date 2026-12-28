@@ -13,7 +13,7 @@ Añade una fila al final, con el siguiente `M-nn`; los números no se reutilizan
 ## Lista
 | ID | Tipo | Prioridad | Descripción | Impacto | Riesgo | Responsable | Depende de | Estado |
 |---|---|---|---|---|---|---|---|---|
-| M-01 | Posible fallo | 1 | CI con `pytest` y PostgreSQL desechable; dependencias de prueba declaradas | Alto | Alto: una regresión de concurrencia pasa sin aviso | P8 | — | Hecha (rama `fix/correcciones-base`, sin fusionar) |
+| M-01 | Posible fallo | 1 | CI con `pytest` y PostgreSQL desechable; dependencias de prueba declaradas | Alto | Alto: una regresión de concurrencia pasa sin aviso | P8 | — | Hecha (PR #4) |
 | M-02 | Posible fallo | 1 | Integración entre servicios reales (T-01 a T-33), con firma RSA ciega | Alto | Alto: hoy solo se prueba SQL de referencia | P2, P3, P8 | Servicios implementados | Abierta |
 | M-03 | Posible fallo | 1 | Límites de cabina probados detrás del proxy real (origen y bloqueo global) | Alto | Alto: cabinas bloqueadas o límite eludido | P2, P8 | `docker-compose.yml` (límites: N16) | Abierta |
 | M-04 | Posible fallo | 1 | Observabilidad sin vínculo: sin series por mesa de firmas ni de votos con la mesa abierta, sin códigos, cuerpos ni direcciones | Alto | Alto: comparar horas de métricas relacionaría elector y voto. Definir antes de implementar `/metrics` | P8, P2, P3 | — | Hecha (diseño, N26; comprobar al implementar) |
@@ -24,7 +24,9 @@ Añade una fila al final, con el siguiente `M-nn`; los números no se reutilizan
 | M-09 | Decisión no contemplada | 2 | Cómo obtiene cada servicio el recinto de una mesa para el ámbito del coordinador | Medio | Medio: comprobación omitida | P2, P1 | — | Hecha (N27; la implementa P2) |
 | M-10 | Mejora de proceso | 2 | Usuarios reales en `CODEOWNERS` y revisión obligatoria en `main` | Medio | Medio: merge sin revisión | P8 | Colaboradores agregados | Abierta |
 | M-11 | Mejora | 3 | Longitud de `mensaje_cegado` en el schema | Bajo | Bajo: el servicio ya debe responder 422 | P2 | — | Abierta |
-| M-12 | Bug | 3 | Ejemplos de estado: `reconciliation` devuelve `OBSERVADA` tras resolver o verificar; `electoral`, `BORRADOR` tras publicar | Bajo | Bajo: confunde a quien implementa | P6, P1 | — | Hecha (rama `fix/correcciones-base`, sin fusionar) |
+| M-12 | Bug | 3 | Ejemplos de estado: `reconciliation` devuelve `OBSERVADA` tras resolver o verificar; `electoral`, `BORRADOR` tras publicar | Bajo | Bajo: confunde a quien implementa | P6, P1 | — | Hecha (PR #4) |
 | M-13 | Decisión no contemplada | 2 | Selección múltiple en la cabina: P8 fijó marcar y desmarcar con tope `max_selecciones` (N18) y pidió revisarla más adelante | Medio | Medio: cambios tardíos en la cabina | P8, P2 | N18 | Abierta |
 | M-14 | Posible fallo | 2 | Con la firma al ingresar (N19), un equipo que se apaga durante la votación pierde la credencial y el votante no puede votar | Medio | Medio: descuadre por cada caso. Alternativa: firmar al confirmar, con un estado nuevo en `identity` | P2, P3, P8 | N19 | Descartada (P8 acepta: el votante no vota y se registra un incidente, N19) |
 | M-15 | Posible fallo | 1 | El registro de errores de Nginx puede incluir la dirección del cliente en `/cabina/*` y `/urna/*` | Alto | Alto: dirección y hora ayudarían a relacionar elector y voto | P8 | `docker-compose.yml` | Abierta |
+| M-16 | Decisión no contemplada | 2 | Validación común de cuerpos contra los schemas: falta fijar si un incumplimiento es `400` o `422` | Medio | Medio: cada servicio responde distinto | P8 | — | Abierta |
+| M-17 | Posible fallo | 2 | `/docs` carga Swagger UI desde un CDN: sin Internet no se ve en la defensa | Medio | Medio: entregable no visible | P8 | — | Abierta |

@@ -2,7 +2,7 @@
 
 1. Rama `contract/<servicio>-<tema>`.
 2. Cambia schema, OpenAPI y ejemplo juntos.
-3. `python tools/validar_contratos.py` sin errores.
+3. `python tools/validar_contratos.py` y `pytest tests` sin errores.
 4. Describe el impacto en el PR y anótalo en `CONTRACT_CHANGELOG.md`.
 
 ## Fases

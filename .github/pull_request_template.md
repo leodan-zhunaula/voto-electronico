@@ -3,7 +3,8 @@
 ## Servicios afectados
 
 ## Lista de control
-- [ ] `python tools/validar_contratos.py` pasa
+- [ ] `python tools/validar_contratos.py` y `pytest tests` pasan
+- [ ] Añadí mi entrada en `docs/BITACORA.md`
 - [ ] Actualicé YAML, schema y ejemplo juntos
 - [ ] Actualicé mi ficha y `docs/CONTRACT_CHANGELOG.md`
 - [ ] No modifico contratos de otro sin avisarle

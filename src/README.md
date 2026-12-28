@@ -7,4 +7,4 @@
 | `backend/db/`, `backend/seeds/` | SQL y datos ficticios |
 | `frontend/` | Next.js |
 
-Se programa con ODD (`odd/`) contra lo definido en `specs/`. `docker-compose.yml` irá en la raíz, como pide el enunciado.
+Se programa contra `specs/`: primero SDD flexible y después ODD ([`AGENTS.md`](../AGENTS.md#dos-fases)). `docker-compose.yml` irá en la raíz, como pide el enunciado.

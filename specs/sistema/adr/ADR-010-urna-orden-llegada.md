@@ -73,7 +73,7 @@ Configuración: `src/backend/db/urna_postgresql.conf` (añade `wal_level = minim
 | `log_statement`, `track_commit_timestamp` | `none`, `off` |
 | Aplicación | No registrar excepciones SQL ni cuerpos de `/urna/sufragios` |
 | Proxy y servidor WSGI | Sin access log en la urna |
-| `/metrics` | Sin contadores por sufragio |
+| `/metrics` | Sin métricas de `/urna/*` ni `/cabina/*` (N26) |
 | `snapshots` | Rol de aplicación sin `UPDATE`/`DELETE` |
 | Archivos temporales | Las tablas `TEMP` dejan copias en disco; el volumen de `db-urna` no se respalda ni se comparte |
 | `db-urna` | Sin `archive_mode`, réplicas ni respaldos con la mesa abierta |

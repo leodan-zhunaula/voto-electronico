@@ -2,11 +2,11 @@
 
 Simulación académica de voto electrónico para Ecuador. **No es un sistema oficial y solo usa datos ficticios.**
 
-**Estado:** base de contratos en borrador, para revisión del equipo. Todavía no hay código de los servicios, `docker-compose.yml` ni `src/backend/db/init.sql`.
+**Estado:** contratos comunes de API, tipos, errores y auditoría aprobados; el resto sigue en revisión ([índice](specs/contracts/CONTRACTS_INDEX.md)). Ya existe el paquete `http_conventions`. Faltan los servicios, `auth_middleware`, `docker-compose.yml` y `src/backend/db/init.sql`.
 
 ## Estructura
 ```
-docs/     Equipo: guía maestra, índice de carpetas, revisión
+docs/     Equipo: guía maestra (GUIA_MAESTRA.md), bitácora, mejoras, revisión
 specs/    Especificación: contratos y arquitectura
   servicios/<servicio>/   Carpeta de cada integrante: README, ficha, API, schemas, ejemplos
   contracts/              Lo común: convenciones, errores, autenticación
@@ -24,7 +24,7 @@ Tu carpeta está en [`docs/EQUIPO.md`](docs/EQUIPO.md).
 
 ## Para empezar
 1. Lee [`specs/CONTEXTO.md`](specs/CONTEXTO.md), el `README.md` de tu carpeta y [`specs/sistema/RESPONSABILIDADES.md`](specs/sistema/RESPONSABILIDADES.md).
-2. Instala el validador (Python 3.11 o superior):
+2. Instala las herramientas (Python 3.13):
 ```bash
 git clone https://github.com/leodan-zhunaula/voto-electronico.git
 cd voto-electronico
@@ -32,6 +32,7 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r tools/requirements-dev.txt
 (cd tools/firma_ciega && npm ci)   # opcional: prueba cabina ↔ Python (Node 24 o superior)
 python tools/validar_contratos.py
+pytest tests                        # las de PostgreSQL necesitan URNA_TEST_DSN
 ```
 
 ## Proponer un cambio (siempre por PR)

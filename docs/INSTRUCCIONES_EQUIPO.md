@@ -1,9 +1,9 @@
 # Instrucciones para cada responsable
 
-Cada persona tiene [su carpeta](EQUIPO.md) y todos leen la Guía Maestra v1.7. Es un borrador: propongan cambios.
+Cada persona tiene [su carpeta](EQUIPO.md) y todos leen la [Guía Maestra](GUIA_MAESTRA.md). Lo de cada servicio es borrador: propongan cambios.
 
 ## Qué leer (en este orden)
-1. `specs/CONTEXTO.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md`.
+1. `specs/CONTEXTO.md`, `specs/sistema/RESPONSABILIDADES.md`, `specs/sistema/CONTRACT_DECISIONS.md` y `BASE_TECNICA.md`.
 2. El `README.md`, la `ficha.md` y el `openapi.yaml` de tu carpeta.
 3. `specs/sistema/DEPENDENCY_MATRIX.md`, `ESTADOS.md` y lo común en `specs/contracts/`.
 4. Tus RF y CA en `specs/REQUISITOS.md`.
@@ -24,11 +24,11 @@ Cada persona tiene [su carpeta](EQUIPO.md) y todos leen la Guía Maestra v1.7. E
 4. Lista de cambios pedidos a otros o a la base: qué, por qué y a quién afecta.
 5. Plan de pruebas de tus RF y CA.
 
-Todavía no se pide código.
+En fase 1 se puede implementar a la vez que se ajusta la especificación ([`AGENTS.md`](../AGENTS.md#dos-fases)). Lo común no se reimplementa: se usan los paquetes de `src/backend/packages/`.
 
 ## Se acepta cuando
 - `python tools/validar_contratos.py` pasa.
-- No cambias límites de dominio ni las decisiones D1–D9 y N1–N8 sin un ADR.
+- No cambias límites de dominio ni las decisiones aprobadas (D1–D9 y N1 en adelante) sin un ADR.
 - Tus consumidores (matriz de dependencias) dieron su visto bueno.
 - No quedan preguntas propias sin respuesta o sin fecha.
 

@@ -2,7 +2,7 @@
 
 | Ruta | Para qué |
 |---|---|
-| `Guia_Maestra_DAWA_v1.7_borrador.docx` | Guía maestra |
+| [`GUIA_MAESTRA.md`](GUIA_MAESTRA.md) | Guía maestra resumida: reparto, cronograma y escenario |
 | [`EQUIPO.md`](EQUIPO.md) | Carpeta de cada integrante |
 | [`../specs/CONTEXTO.md`](../specs/CONTEXTO.md), [`../specs/REQUISITOS.md`](../specs/REQUISITOS.md) | Contexto y requisitos (viven en `specs/` para que los lean los agentes) |
 | `INSTRUCCIONES_EQUIPO.md` | Reglas comunes de revisión y entrega |
