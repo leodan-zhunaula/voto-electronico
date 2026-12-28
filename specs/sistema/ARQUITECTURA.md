@@ -1,5 +1,7 @@
 # Arquitectura y datos
 
+Versiones, puertos, proxy, variables, paquetes, migraciones y datos ficticios: [`BASE_TECNICA.md`](BASE_TECNICA.md).
+
 ```mermaid
 flowchart LR
   FE[Next.js] --> E[electoral] & I[identity-jrv] & B[ballot] & A[acta] & O[ocr IA] & C[reconciliation] & R[results]
@@ -17,7 +19,9 @@ flowchart LR
   B --> UDB
 ```
 
-## Modelos de datos (propuesta; tipos completos en specs/sistema/db-diagrams/ y la guía)
+## Modelos de datos (propuesta resumida)
+
+Faltan columnas, PK y FK por servicio. El SQL de referencia de `identity` y de la urna está en `src/backend/db/`.
 
 ```mermaid
 erDiagram

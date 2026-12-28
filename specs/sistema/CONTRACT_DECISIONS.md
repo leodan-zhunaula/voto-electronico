@@ -1,7 +1,7 @@
 # Registro de decisiones
 
 ## Decididas por Persona 8 (2026-12-23)
-D1 a D9 y N1 a N8. Los contratos siguen sin aprobar.
+D1 a D9 y N1 a N8. El estado de cada contrato está en [`CONTRACTS_INDEX.md`](../contracts/CONTRACTS_INDEX.md).
 
 | ID | Decisión |
 |---|---|
@@ -47,3 +47,19 @@ N1 (arriba) y N2 a N8. Cambios posteriores, por PR y ADR.
 | N18 | Cabina: marcas hasta `max_selecciones`, sin poder excederlo; tocar marca o desmarca; solo el botón **Nulo** anula; pasar sin marcar es blanco automático, visible en el resumen. La selección múltiple queda así por ahora, a revisar | P2, P3 |
 | N19 | El código vale 180 s para ingresar; la votación no tiene límite de tiempo (firma ciega al ingresar). Si el equipo falla, ese votante no vota y se registra un incidente | P2, P3 |
 | N20 | El contrato entrega a la cabina los textos que muestra. Propuestos: `presentacion` y `circunscripcion_nombre` en `papeletas-jrv` | P1, P2 |
+
+## Base técnica aprobada por Persona 8 (2026-12-28)
+Detalle en [`BASE_TECNICA.md`](BASE_TECNICA.md).
+
+| ID | Decisión | Revisan al implementar |
+|---|---|---|
+| N21 | Nginx delante de los servicios como proxy: controla `X-Forwarded-For`, registros y TLS | P2, P3 |
+| N22 | Python 3.13, Flask 3.1, PostgreSQL 16, Node.js 26 LTS, Next.js 16.5 | Todos |
+| N23 | Migraciones en SQL numerado por servicio, sin Alembic | P1 a P7 |
+| N24 | Cada dueño carga los datos ficticios de su base, con identificadores comunes definidos por P8 | P1 a P7 |
+| N25 | `auth_middleware` y `http_conventions` se instalan como paquetes Python locales, sin copiar código | P1 a P7 |
+| N26 | Sin métricas en `/cabina/*` ni `/urna/*`; Nginx no publica `/metrics` | P2, P3 |
+| N27 | `identity` guarda el `recinto_id` de cada mesa (de `GET /procesos/{id}/jrv`) para el ámbito del coordinador | P2 |
+| N28 | Q6: la resolución extraordinaria la ejecuta el REVISOR y registra la autoridad como texto | P6 |
+| N29 | `APPROVED`: contratos de API, tipos comunes, errores y auditoría (con `common` y `error`). Los ajustes los propone por PR el dueño de cada servicio | P1 a P7 |
+| N30 | Lo transversal (middlewares, HTTP, HTTPS y demás) lo construye y mantiene P8; ningún servicio crea su propia versión | P1 a P7 |

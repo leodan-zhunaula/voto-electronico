@@ -9,7 +9,7 @@ Sin lógica de negocio ni tablas de otros.
 
 ## Siguiente, en orden
 - [ ] Recoger los PR de cada responsable y resolver incompatibilidades
-- [ ] Subir la base al repositorio y activar el validador en CI
+- [x] Subir la base al repositorio y activar el validador en CI
 - [ ] docker-compose, db/init.sql (6 bases + db-urna internal) y .env.example
 - [ ] packages/: envelope de error, X-Request-Id, Idempotency-Key, /health, validación JWT y tokens de servicio
 - [ ] Script de claves y JWT de desarrollo (fuera de git)

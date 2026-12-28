@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://dawa.local/contracts/schemas/error.schema.json",
   "title": "error",
-  "x-estado": "IN_REVIEW",
+  "x-estado": "APPROVED",
   "type": "object",
   "additionalProperties": false,
   "required": [

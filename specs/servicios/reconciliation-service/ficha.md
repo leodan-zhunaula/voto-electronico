@@ -67,7 +67,8 @@ CA-06, CA-07, CA-08, CA-09; 409 con cualquier condición pendiente.
 RF-58..65.
 
 ## 18. Preguntas pendientes
-- [ ] Q3, Q6.
+- [ ] Q3.
+- [x] Q6: el REVISOR ejecuta y registra la autoridad como texto (N28).
 - [ ] Clasificación de causas de revisión.
 
 ## 19. Aprobación de consumidores

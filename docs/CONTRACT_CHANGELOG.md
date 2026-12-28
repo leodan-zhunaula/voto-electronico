@@ -1,4 +1,14 @@
 # Changelog
+## 1.0.0 · 2026-12-28 (aprobado por Persona 8, N29)
+- `APPROVED`: `API_CONTRACT`, `COMMON_SCHEMAS`, `ERROR_CONTRACT`, `AUDIT_CONTRACT`, `common.schema.json` y `error.schema.json`. Los códigos 413, 415, 429 y 500 quedan firmes. Lo demás sigue como estaba; la etiqueta `contracts-v1.0.0` aún no se crea.
+
+## 1.0.0-draft.6 · 2026-12-28 (corrección, pendiente de revisión de P2 y P3)
+- `API_CONTRACT`: resuelta la contradicción con `cabina.md` sobre `X-Forwarded-For`. Se sobrescribe solo en `/cabina/*` hacia `identity` (N16); nunca hacia `ballot`.
+- El proxy de las bases por servicio es Nginx (N21). Sin cambios de rutas ni de schemas.
+- `AUTH_CONTRACT`: resultado del prototipo de firma ciega (el esquema sigue propuesto) y HTTPS obligatorio en la cabina.
+- `API_CONTRACT` y `AUDIT_CONTRACT`: sin registros ni métricas en `/cabina/*` y `/urna/*` (N26); `/metrics` en la raíz y solo interno.
+- Ejemplos de estado corregidos: `POST /procesos/{id}/estado` (PREPARADO), `/publicar` (HABILITADO), verificación de firmas (CONCILIADA) y resolución (PENDIENTE_VERIFICACION). Afecta a P1 y P6.
+
 ## 1.0.0-draft.5 · 2026-12-26 (reglas de cabina de P8; campos propuestos, pendientes de P1 y P2)
 - `papeletas-jrv` (y con él `cabina-sesion-response` y `previsualizacion`): **obligatorios** `presentacion` {`proceso_nombre`, `recinto_nombre`} y `circunscripcion_nombre` por papeleta. Afecta a P1 (los produce) y a P2, P3, P4 y P6 (los reciben).
 - Cabina: marcas hasta `max_selecciones` sin excederlo y blanco automático al pasar (N18); 180 s para ingresar y votación sin límite (N19). Sin cambios de rutas ni en `ballot`.

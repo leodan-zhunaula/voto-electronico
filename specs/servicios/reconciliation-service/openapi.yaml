@@ -332,20 +332,17 @@ paths:
                 acta_id: ACT-002-PRES-V1
                 snapshot_id: snp_002_pres_v1
                 lectura_id: lec_002
-                estado: OBSERVADA
-                diferencias:
-                - campo: opciones.opc_lista_a.numero
-                  esperado: 30
-                  leido: 31
-                  causa: BAJA_CONFIANZA
-                - campo: nulos.numero
-                  esperado: 3
-                  leido: null
-                  causa: AUSENTE
+                estado: CONCILIADA
+                diferencias: []
                 revision_id: 00000000-0000-4000-8000-000000000021
                 operador_sub: usr_secretario2
-                verificador_sub: null
-                correcciones: []
+                verificador_sub: usr_revisor1
+                correcciones:
+                - campo: opciones.opc_lista_a.numero
+                  valor_ocr: 31
+                  valor_transcrito: 30
+                  evidencia_ref: arc_002_v1
+                  justificacion: El escaneo muestra 30
         '400':
           description: Solicitud mal formada
           content:
@@ -510,20 +507,17 @@ paths:
                 acta_id: ACT-002-PRES-V1
                 snapshot_id: snp_002_pres_v1
                 lectura_id: lec_002
-                estado: OBSERVADA
-                diferencias:
-                - campo: opciones.opc_lista_a.numero
-                  esperado: 30
-                  leido: 31
-                  causa: BAJA_CONFIANZA
-                - campo: nulos.numero
-                  esperado: 3
-                  leido: null
-                  causa: AUSENTE
+                estado: PENDIENTE_VERIFICACION
+                diferencias: []
                 revision_id: 00000000-0000-4000-8000-000000000021
                 operador_sub: usr_secretario2
                 verificador_sub: null
-                correcciones: []
+                correcciones:
+                - campo: opciones.opc_lista_a.numero
+                  valor_ocr: 31
+                  valor_transcrito: 30
+                  evidencia_ref: arc_002_v1
+                  justificacion: El escaneo muestra 30
         '400':
           description: Solicitud mal formada
           content:

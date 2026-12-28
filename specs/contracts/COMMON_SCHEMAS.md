@@ -1,6 +1,6 @@
 # Tipos comunes
 
-**Estado:** `IN_REVIEW` · Versión 1.0.0-draft · 2026-12-23
+**Estado:** `APPROVED` (Persona 8) · Versión 1.0.0 · 2026-12-28
 
 Definición ejecutable: `schemas/common.schema.json`.
 
