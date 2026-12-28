@@ -1658,7 +1658,7 @@ paths:
     - url: /
     get:
       operationId: metrics
-      summary: Metricas agregadas, sin elecciones individuales (RNF-09). Solo red interna.
+      summary: Metricas agregadas, sin elecciones individuales (RNF-09). Solo red interna. No mide /cabina/* (N26).
       security: []
       responses:
         '200':

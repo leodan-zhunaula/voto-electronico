@@ -4,7 +4,7 @@
 
 | ID | Consumidor → proveedor | Datos / ruta | Autorización | Errores, reintento y fallback | Privacidad | Aprueban |
 |---|---|---|---|---|---|---|
-| I1 | identity → electoral | GET /procesos/{id}, /procesos/{id}/jrv | servicio | 503: no abrir mesa ni importar | sin padrón hacia electoral | P1, P2 |
+| I1 | identity → electoral | GET /procesos/{id}, /procesos/{id}/jrv (guarda `recinto_id` por mesa, N27) | servicio | 503: no abrir mesa ni importar | sin padrón hacia electoral | P1, P2 |
 | I2 | identity → electoral (para la cabina) | GET /procesos/{id}/papeletas, con proceso, recinto y circunscripción para mostrar (N20); se entrega en /cabina/sesiones | servicio | 503: la cabina no abre | solo configuración | P1, P2 |
 | I3 | ballot → electoral | mismas papeletas; las guarda en `mesas_config` al recibir urna-vacia (I19) | servicio | 503: la mesa no se instala ni abre | sin identidad | P1, P3 |
 | I4 | ballot → identity | GET /jrv/{id}/clave-publica | pública, red interna | la guarda en `mesas_config` junto con las papeletas; sin clave → 503 | solo clave pública | P2, P3 |
@@ -25,8 +25,8 @@
 | I19 | identity → ballot | GET /jrv/{id}/urna-vacia | servicio | 503: no instalar ni abrir | un booleano | P2, P3 |
 | I20 | acta → identity | GET /jrv/{id}/miembros | servicio | 503: no generar | solo miembro_ref y rol | P2, P4 |
 | I21 | reconciliation → identity | GET /jrv/{id}/estado, /incidentes, /miembros | servicio | 503: no cerrar | sin electores | P2, P6 |
-| I23 | todo servicio que llama a otro → identity | POST /auth/servicio; el token se reutiliza hasta vencer | secreto de .env | 503: se conserva el token vigente | sin datos de personas | P2, P8 |
 | I22 | results → acta | descarga de la copia pública | servicio | 503: reintento | documento sin datos reales | P4, P7 |
+| I23 | todo servicio que llama a otro → identity | POST /auth/servicio; el token se reutiliza hasta vencer | secreto de .env | 503: se conserva el token vigente | sin datos de personas | P2, P8 |
 | I24 | cabina → electoral | GET /archivos/{archivo_id}, con las URL que entrega /cabina/sesiones | pública, solo lectura | 404/503: la cabina no abre la papeleta | solo imágenes públicas; se cargan todas a la vez | P1, P2 |
 
 ## Revisores

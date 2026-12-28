@@ -25,7 +25,7 @@
 |---|---|---|---|
 | Q3 | ¿Qué copia del acta se concilia? | T1; la pública se carga además para su descarga | P4, P6 |
 | Q5 | Quién comprueba que todas las mesas estén cerradas antes de finalizar un proceso | El administrador; `electoral` no consulta a otros | P1, P6 |
-| Q6 | Qué autoridad firma una resolución extraordinaria (RF-74) | Campo `autoridad` de texto, ejecuta REVISOR | P6, P8 |
+| Q6 | Qué autoridad firma una resolución extraordinaria (RF-74) | **Decidida (N28):** campo `autoridad` de texto, ejecuta REVISOR | P6, P8 |
 
 ## Resueltas con el enunciado
 Cierre definitivo (presidente lo solicita, revisor verifica), criterios CA (sección 15), descuadre de participación (abre un incidente y «cero incidencias abiertas» bloquea el cierre), acreditación y plantillas (rutas nuevas).

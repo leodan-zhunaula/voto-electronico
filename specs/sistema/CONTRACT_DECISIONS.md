@@ -58,3 +58,6 @@ Detalle en [`BASE_TECNICA.md`](BASE_TECNICA.md).
 | N23 | Migraciones en SQL numerado por servicio, sin Alembic | P1 a P7 |
 | N24 | Cada dueño carga los datos ficticios de su base, con identificadores comunes definidos por P8 | P1 a P7 |
 | N25 | `auth_middleware` y `http_conventions` se instalan como paquetes Python locales, sin copiar código | P1 a P7 |
+| N26 | Sin métricas en `/cabina/*` ni `/urna/*`; Nginx no publica `/metrics` | P2, P3 |
+| N27 | `identity` guarda el `recinto_id` de cada mesa (de `GET /procesos/{id}/jrv`) para el ámbito del coordinador | P2 |
+| N28 | Q6: la resolución extraordinaria la ejecuta el REVISOR y registra la autoridad como texto | P6 |

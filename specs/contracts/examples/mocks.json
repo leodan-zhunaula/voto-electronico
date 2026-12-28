@@ -545,7 +545,7 @@
       "metodo": "POST",
       "ruta": "/procesos/{id}/estado",
       "status": 200,
-      "archivo": "servicios/electoral-service/examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso-preparado.json"
     },
     {
       "servicio": "electoral-service",
@@ -615,7 +615,7 @@
       "metodo": "POST",
       "ruta": "/procesos/{id}/publicar",
       "status": 200,
-      "archivo": "servicios/electoral-service/examples/proceso.json"
+      "archivo": "servicios/electoral-service/examples/proceso-habilitado.json"
     },
     {
       "servicio": "electoral-service",
@@ -937,7 +937,7 @@
       "metodo": "POST",
       "ruta": "/conciliaciones/{id}/verificacion-firmas",
       "status": 200,
-      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion.json"
     },
     {
       "servicio": "reconciliation-service",
@@ -951,7 +951,7 @@
       "metodo": "POST",
       "ruta": "/revisiones/{id}/resoluciones",
       "status": 201,
-      "archivo": "servicios/reconciliation-service/examples/conciliacion-jrv002-observada.json"
+      "archivo": "servicios/reconciliation-service/examples/conciliacion-pendiente-verificacion.json"
     },
     {
       "servicio": "reconciliation-service",

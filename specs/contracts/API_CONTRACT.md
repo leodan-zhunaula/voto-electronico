@@ -7,7 +7,7 @@
 - Se conservan las rutas de v1.6. Las rutas nuevas llevan `x-estado: PROPUESTA_NUEVA` y requieren aprobación.
 - `snake_case` en todo JSON; modelos Python y columnas SQL igual, sin serializadores de conversión.
 - Enums en `MAYUSCULAS_CON_GUION`. JSON por defecto; `multipart/form-data` solo para archivos.
-- `GET /health`, `/openapi.json` y `/docs` se sirven en la raíz del servicio, sin prefijo.
+- `GET /health`, `/metrics`, `/openapi.json` y `/docs` se sirven en la raíz del servicio, sin prefijo.
 - Paginación: `?page=1&size=20` → `{items,page,size,total}`. Sin `DELETE` físico en catálogos.
 - Mesa: toda ruta `/jrv/{jrv_id}/...` identifica además el proceso (`?proceso_id=` o `proceso_id` en el cuerpo). Con JWT de usuario debe coincidir con `ambito`.
 
@@ -23,4 +23,4 @@ Varios servicios usan los mismos segmentos (`/jrv/...`, `/eventos`, `/procesos/.
 
 CORS: solo el origen del frontend. En el despliegue el proxy termina TLS (RNF-02); la red de datos no se publica.
 
-`GET /metrics` entrega métricas agregadas en cada servicio (RNF-09).
+`GET /metrics` entrega métricas agregadas en cada servicio (RNF-09), solo en la red interna. No mide `/cabina/*` ni `/urna/*` (N26).
