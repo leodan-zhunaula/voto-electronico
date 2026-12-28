@@ -10,7 +10,7 @@ import pytest
 import yaml
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
-from flask import Blueprint, g, jsonify
+from flask import Blueprint, g, jsonify, request
 
 from auth_middleware import (TokenServicio, Verificador, exigir_ambito, proteger, publico,
                              requiere)
@@ -65,6 +65,11 @@ def cliente():
     def acta(id):
         exigir_ambito(proceso_id=PROCESO, jrv_id=id)
         return ok()
+
+    @api.post("/crudo")
+    @requiere(["PRESIDENTE_JRV", "ADMIN_ELECTORAL"])
+    def crudo():
+        return jsonify(crudo=request.get_data(as_text=True), a=request.form.get("a"))
 
     @api.get("/abierta")
     @publico
@@ -326,3 +331,65 @@ def test_configuracion_desde_el_entorno(tmp_path, monkeypatch):
     monkeypatch.delenv("JWT_KID")
     with pytest.raises(KeyError):
         Verificador.desde_entorno()
+
+
+@pytest.mark.parametrize("tipo", ["multipart/form-data", "application/x-www-form-urlencoded"])
+def test_un_json_disfrazado_de_formulario_no_salta_el_ambito(cliente, tipo):
+    """Sin boundary, Flask no consume el cuerpo y la vista aun podria leerlo como JSON."""
+    r = pedir(cliente, ESTADO, firmar(), "post", data=json.dumps({"jrv_id": "JRV-002"}),
+              content_type=tipo)
+    assert r.status_code == 403
+
+
+@pytest.mark.parametrize("rol,ambito", [("PRESIDENTE_JRV", MESA), ("ADMIN_ELECTORAL", {})])
+def test_el_paquete_no_consume_el_cuerpo_de_un_formulario(cliente, rol, ambito):
+    """La huella de Idempotency-Key usa get_data: no puede quedar vacia segun el rol."""
+    r = pedir(cliente, f"/api/v1/crudo?proceso_id={PROCESO}", firmar(rol=rol, ambito=ambito),
+              "post", data="a=1", content_type="application/x-www-form-urlencoded")
+    assert r.get_json() == {"crudo": "a=1", "a": "1"}
+
+
+def test_un_dato_sin_identificador_no_abre_el_ambito(cliente):
+    with cliente.application.test_request_context():
+        g.ambito = MESA
+        with pytest.raises(ErrorApi):
+            exigir_ambito(proceso_id=PROCESO, jrv_id=None)
+        g.ambito = {"proceso_id": PROCESO}
+        exigir_ambito(proceso_id=PROCESO, jrv_id=None)  # el ambito no tiene jrv_id
+
+
+def test_token_de_servicio_espera_aunque_el_fallo_tarde():
+    """El plazo se cuenta desde que falla, no desde que empezo la llamada."""
+    reloj = [0.0]
+
+    class Agotada(Identidad):
+        def post(self, ruta, json):
+            self.llamadas.append(ruta)
+            reloj[0] += 10  # tiempo agotado
+            raise ErrorApi(503)
+
+    identidad = Agotada()
+    token = TokenServicio("acta-service", "s", identidad, reloj=lambda: reloj[0])
+    for _ in range(3):
+        with pytest.raises(ErrorApi):
+            token()
+    assert len(identidad.llamadas) == 1
+
+
+def test_token_de_servicio_no_mezcla_token_viejo_con_vencimiento_nuevo():
+    """Otro hilo renueva justo despues de que este lee el estado."""
+    class Intercalado(TokenServicio):
+        renovar_al_leer = False
+
+        def __getattribute__(self, nombre):
+            valor = super().__getattribute__(nombre)
+            if nombre in ("_token", "_estado") and super().__getattribute__("renovar_al_leer"):
+                self.renovar_al_leer = False
+                self._renovar()
+            return valor
+
+    reloj = [0.0]
+    token = Intercalado("acta-service", "s", Identidad(), reloj=lambda: reloj[0])
+    assert token() == "t1"
+    reloj[0], token.renovar_al_leer = 5000, True
+    assert token() == "t2"  # nunca el t1 vencido

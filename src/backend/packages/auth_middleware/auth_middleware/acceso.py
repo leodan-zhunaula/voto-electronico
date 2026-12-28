@@ -12,6 +12,7 @@ from .token import TokenInvalido
 ROLES = frozenset({"ADMIN_ELECTORAL", "COORDINADOR_RECINTO", "PRESIDENTE_JRV", "SECRETARIO_JRV",
                    "VOCAL_JRV", "DELEGADO", "REVISOR", "AUDITOR"})
 _MARCA = "_dawa_acceso"
+_OMITIDO = object()
 
 
 def proteger(app, verificador):
@@ -48,9 +49,11 @@ def _claims():
 
 
 def _cuerpo_json():
-    """El cuerpo como objeto JSON, sea cual sea su Content-Type, sin tocar la cache de Flask."""
-    if request.mimetype in ("multipart/form-data", "application/x-www-form-urlencoded"):
-        return {}
+    """El cuerpo como objeto JSON, sea cual sea su Content-Type, sin tocar la cache de Flask.
+
+    Tambien en formularios: get_data() va antes que request.form para que el cuerpo quede
+    guardado y la vista lea lo mismo que se reviso aqui.
+    """
     try:
         cuerpo = json.loads(request.get_data() or b"null")
     except RecursionError:
@@ -71,13 +74,14 @@ def _en_cuerpo(nombre, cuerpo):
     return list(request.form.getlist(nombre)) + ([cuerpo[nombre]] if nombre in cuerpo else [])
 
 
-def exigir_ambito(*, proceso_id=None, recinto_id=None, jrv_id=None):
+def exigir_ambito(*, proceso_id=_OMITIDO, recinto_id=_OMITIDO, jrv_id=_OMITIDO):
     """Para datos cargados de la base: exigir_ambito(proceso_id=..., jrv_id=...) -> 403.
 
-    Un token de servicio no tiene ambito. Las claves que el ambito no tiene no limitan.
+    Un token de servicio no tiene ambito. Las claves que el ambito no tiene no limitan;
+    una que si tiene, pasada como None, se rechaza.
     """
     recurso = {n: v for n, v in (("proceso_id", proceso_id), ("recinto_id", recinto_id),
-                                 ("jrv_id", jrv_id)) if v is not None}
+                                 ("jrv_id", jrv_id)) if v is not _OMITIDO}
     if not recurso:
         raise ValueError("exigir_ambito necesita al menos un identificador")
     for nombre, valor in recurso.items():

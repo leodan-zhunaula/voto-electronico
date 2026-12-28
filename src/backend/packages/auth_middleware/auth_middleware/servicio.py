@@ -14,7 +14,8 @@ class TokenServicio:
 
     def __init__(self, nombre, secreto, identidad, reloj=time.monotonic):
         self.nombre, self._secreto, self.identidad, self.reloj = nombre, secreto, identidad, reloj
-        self._token, self._vence, self._reintento = None, 0.0, 0.0
+        # (token, vence) se cambia de una vez: se lee sin candado.
+        self._estado, self._reintento = (None, 0.0), 0.0
         self._candado = threading.Lock()
 
     @classmethod
@@ -23,7 +24,7 @@ class TokenServicio:
         return cls(nombre, os.environ["SERVICE_SECRET"], Cliente(os.environ["IDENTITY_URL"]))
 
     def __call__(self):
-        token, vence, ahora = self._token, self._vence, self.reloj()
+        (token, vence), ahora = self._estado, self.reloj()
         if token and ahora < vence - MARGEN:
             return token
         vigente = bool(token) and ahora < vence
@@ -36,9 +37,9 @@ class TokenServicio:
             self._candado.release()
 
     def _renovar(self):
-        ahora = self.reloj()
-        if self._token and ahora < self._vence - MARGEN:
-            return self._token
+        (anterior, vence), ahora = self._estado, self.reloj()
+        if anterior and ahora < vence - MARGEN:
+            return anterior
         try:
             if ahora < self._reintento:
                 raise ErrorApi(503)
@@ -51,11 +52,11 @@ class TokenServicio:
             if not isinstance(token, str) or not token:
                 raise ErrorApi(503)
         except (ErrorApi, KeyError, TypeError, ValueError):
-            if ahora >= self._reintento:
-                self._reintento = ahora + ESPERA_TRAS_FALLO
+            if ahora >= self._reintento:  # hubo intento real; el plazo cuenta desde el fallo
+                self._reintento = self.reloj() + ESPERA_TRAS_FALLO
             # Con identity caido se conserva el token mientras siga vigente.
-            if self._token and ahora < self._vence:
-                return self._token
+            if anterior and self.reloj() < vence:
+                return anterior
             raise ErrorApi(503) from None
-        self._token, self._vence = token, ahora + dura
+        self._estado = (token, ahora + dura)
         return token

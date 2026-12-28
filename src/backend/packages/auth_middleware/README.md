@@ -49,7 +49,8 @@ En `GET` el `proceso_id` debe ir en la URL. Para `ADMIN_ELECTORAL`, auditor sin 
 ## Lo que le toca a cada servicio
 
 - **Listados:** filtrar por `g.ambito`. Si no llega `jrv_id`, el paquete no filtra nada.
-- **Recursos por `{id}`:** llamar a `exigir_ambito(proceso_id=…, recinto_id=…, jrv_id=…)` con los datos de tu base.
+- **Coordinador fuera de rutas `{jrv_id}`:** un `jrv_id` en la consulta o el cuerpo no se compara con su recinto.
+- **Recursos por `{id}`:** llamar a `exigir_ambito(proceso_id=…, recinto_id=…, jrv_id=…)` con los datos de tu base. Un `None` en una clave que el usuario tiene en su ámbito responde 403; omite la clave solo si el recurso no la tiene por diseño.
 - **Identificadores anidados en el cuerpo:** no se revisan. No los uses sin `exigir_ambito`.
 - **Coordinador en ruta de mesa:** sin `recinto_de_mesa`, la ruta responde 500 para todos.
 - Los UUID se comparan como texto: envíalos en minúsculas.
@@ -58,7 +59,7 @@ En `GET` el `proceso_id` debe ir en la URL. Para `ADMIN_ELECTORAL`, auditor sin 
 ## Token de servicio
 
 - Se reutiliza hasta 60 s antes de vencer; solo un hilo lo renueva.
-- Si `identity` falla, se usa el vigente y no se reintenta durante 5 s; sin token vigente, 503.
+- Si `identity` falla, se usa el vigente y no se reintenta durante los 5 s siguientes al fallo; sin token vigente, 503.
 - `identity-jrv-service` no necesita pedírselo a sí mismo por HTTP: queda por decidir (M-20).
 
 ## Comprobar tus rutas
