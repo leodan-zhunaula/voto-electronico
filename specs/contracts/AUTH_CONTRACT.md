@@ -41,7 +41,7 @@ El middleware valida los claims contra el schema **después** de verificar la fi
 ## Claves de firma ciega (D4)
 - Un par RSA por `(proceso_id, jrv_id)`, **distinto** del par de JWT. Reutilizarlo permitiría firmar a ciegas un JWT de administrador.
 - `identity-jrv-service` custodia la privada y firma; `ballot-service` obtiene solo la pública (`GET /jrv/{jrv_id}/clave-publica`).
-- Esquema propuesto: RSABSSA-SHA384-PSS-Deterministic (RFC 9474), RSA 2048, mensaje = token aleatorio de 32 bytes. En el navegador se puede evaluar `@cloudflare/blindrsa-ts`; en Python la firma es la operación RSA privada sobre el mensaje cegado, validando su rango. Persona 3 confirma y prueba con los vectores del RFC.
+- Esquema propuesto: RSABSSA-SHA384-PSS-Deterministic (RFC 9474), RSA 2048, mensaje = token aleatorio de 32 bytes. En el navegador se puede evaluar `@cloudflare/blindrsa-ts`; en Python la firma es la operación RSA privada sobre el mensaje cegado, validando su rango. Prototipo en `tools/firma_ciega/`: la librería con Node 26 y la referencia en Python se entienden y la firma coincide con los vectores del RFC. Persona 3 lo confirma y falta probarlo en el navegador de la cabina. La cabina **necesita HTTPS**: fuera de `localhost`, el navegador no ofrece `crypto.subtle` por HTTP.
 
 ## Cabina (sin JWT)
 `codigo_cabina` → `POST /cabina/sesiones` (mesa, clave pública y papeletas) → cegar en el navegador → `POST /cabina/firmas` → descegar → votar → `POST /urna/sufragios`. Todo hasta descegar ocurre al ingresar el código; votar no tiene límite de tiempo (N19). `ballot-service` no recibe `sub`, identidad ni código de cabina.

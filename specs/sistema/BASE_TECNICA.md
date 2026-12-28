@@ -19,7 +19,7 @@ Solo Nginx se publica; los servicios, el frontend y las bases quedan en redes in
 | `results` | 5007 | `/svc/results/api/v1/` |
 | `assistant` | 5008 | `/svc/assistant/api/v1/` |
 
-Cualquier otra ruta va a Next.js. Entre servicios se llama directo, sin pasar por Nginx.
+Cualquier otra ruta va a Next.js. Nginx atiende por **HTTPS** (RNF-02): sin él la cabina no puede cegar el voto. Entre servicios se llama directo, sin pasar por Nginx.
 
 - En `/cabina/*` (identity) y `/urna/*` (ballot) no hay registro de accesos.
 - `X-Forwarded-For` se sobrescribe solo en `/cabina/*` hacia `identity`; hacia `ballot` no se envía.

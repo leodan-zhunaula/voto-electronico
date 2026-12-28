@@ -2,6 +2,7 @@
 ## 1.0.0-draft.6 · 2026-12-28 (corrección, pendiente de revisión de P2 y P3)
 - `API_CONTRACT`: resuelta la contradicción con `cabina.md` sobre `X-Forwarded-For`. Se sobrescribe solo en `/cabina/*` hacia `identity` (N16); nunca hacia `ballot`.
 - El proxy de las bases por servicio es Nginx (N21). Sin cambios de rutas ni de schemas.
+- `AUTH_CONTRACT`: resultado del prototipo de firma ciega (el esquema sigue propuesto) y HTTPS obligatorio en la cabina.
 
 ## 1.0.0-draft.5 · 2026-12-26 (reglas de cabina de P8; campos propuestos, pendientes de P1 y P2)
 - `papeletas-jrv` (y con él `cabina-sesion-response` y `previsualizacion`): **obligatorios** `presentacion` {`proceso_nombre`, `recinto_nombre`} y `circunscripcion_nombre` por papeleta. Afecta a P1 (los produce) y a P2, P3, P4 y P6 (los reciben).

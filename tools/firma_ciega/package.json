@@ -1,0 +1,6 @@
+{
+  "name": "prueba-firma-ciega",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@cloudflare/blindrsa-ts": "0.4.6" }
+}
