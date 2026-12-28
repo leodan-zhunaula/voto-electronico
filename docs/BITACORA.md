@@ -23,11 +23,11 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 - Decidido: propuesta: `size` máximo 100 y reserva de idempotencia abandonada a los 5 min.
 - Documentos: guía maestra resumida en `GUIA_MAESTRA.md` (se borró el `.docx`), columnas en cada `datos.md` y textos al día.
 - Probado: validador; `pytest tests` con PostgreSQL 16, 447 aprobadas y 33 omitidas. Ningún servicio lo usa aún.
-- Pendiente: M-16, M-17 ([mejoras](MEJORAS.md)) y `auth_middleware`.
+- Pendiente: M-16, M-17 ([observaciones](OBSERVACIONES.md)) y `auth_middleware`.
 
 ## 2026-12-28 · Correcciones y base técnica · rama `fix/correcciones-base`
 - Quién: Persona 8 y Claude · Fase: SDD
-- Hecho: CI ejecuta `pytest` con PostgreSQL 16 ([M-01](MEJORAS.md)); `X-Forwarded-For` coherente ([contratos](CONTRACT_CHANGELOG.md)); referencia rota, ficha de P8 y [base técnica](../specs/sistema/BASE_TECNICA.md).
+- Hecho: CI ejecuta `pytest` con PostgreSQL 16 ([M-01](OBSERVACIONES.md)); `X-Forwarded-For` coherente ([contratos](CONTRACT_CHANGELOG.md)); referencia rota, ficha de P8 y [base técnica](../specs/sistema/BASE_TECNICA.md).
 - Decidido (P8): N21 a N30; aprobados API, tipos, errores y auditoría. Revisados los contratos de los 8 servicios: ejemplos de estado, métricas, recinto, Q6 e índice.
 - Probado: validador; `pytest tests` con PostgreSQL 16, 391 aprobadas y 33 omitidas; firma ciega cabina ↔ Python y vectores del RFC 9474 (`tools/firma_ciega`).
 - Pendiente: revisión de privacidad (P2, P3); ver el CI en GitHub; usuarios en `CODEOWNERS`; que P1 y P6 vean sus ejemplos corregidos.
@@ -37,14 +37,14 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 - Hecho: marcas hasta el máximo de cada papeleta, seis papeletas, datos del recinto en el contrato y código de 180 s solo para ingresar ([contratos](CONTRACT_CHANGELOG.md)).
 - Decidido (P8): N18 a N20; los nombres de los campos son propuesta.
 - Probado: validador; `pytest tests`, 358 aprobadas y 36 omitidas (PostgreSQL y servicios sin implementar).
-- Pendiente: revisión de P1, P2 y P3; revisar la selección múltiple ([M-13](MEJORAS.md)); ajustar Figma (Siguiente habilitado, seis papeletas y marcar/desmarcar).
+- Pendiente: revisión de P1, P2 y P3; revisar la selección múltiple ([M-13](OBSERVACIONES.md)); ajustar Figma (Siguiente habilitado, seis papeletas y marcar/desmarcar).
 
 ## 2026-12-26 · Aportes y bitácora · PR #2
 - Quién: Persona 8 y Claude · Fase: SDD
 - Hecho: reglas de aportes y destino de cada registro en `AGENTS.md`; esta bitácora; sin auditoría antigua ni tablas repetidas.
 - Decidido (P8): PR abiertos a todos, aprueba P8, una bitácora y ningún archivo de registro aparte.
 - Probado: validador; `pytest tests`, 356 aprobadas y 36 omitidas.
-- Pendiente: el CI solo ejecuta el validador ([M-01](MEJORAS.md)).
+- Pendiente: el CI solo ejecuta el validador ([M-01](OBSERVACIONES.md)).
 
 ## 2026-12-26 · Urna, cabina e identity · PR #1 (fusionado, `f9960f7`)
 - Quién: Persona 8 y Claude · Fase: SDD
@@ -58,4 +58,4 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 - Hecho: paquete común de JWT, roles, ámbito y token de servicio ([uso](../src/backend/packages/auth_middleware/README.md)); 6 fallos corregidos tras revisión.
 - Decidido: nada aprobado; `AUTH_CONTRACT` sigue `IN_REVIEW`; `JWT_KID` queda como propuesta.
 - Probado: validador; `pytest tests` con PostgreSQL, 533 aprobadas y 33 omitidas; dos agentes (revisión y escalada aislada), sin escalada lograda.
-- Pendiente: revisión de Persona 2 y Persona 8; emisión de tokens en identity; [M-18 a M-20](MEJORAS.md).
+- Pendiente: revisión de Persona 2 y Persona 8; emisión de tokens en identity; [M-18 a M-20](OBSERVACIONES.md).

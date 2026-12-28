@@ -36,7 +36,7 @@ No crees archivos de registro nuevos.
 | Cambios de contrato | `docs/CONTRACT_CHANGELOG.md` |
 | Decisiones aprobadas | `specs/sistema/CONTRACT_DECISIONS.md` |
 | El porqué de una decisión de arquitectura o privacidad | ADR en `specs/sistema/adr/` |
-| Bugs, posibles fallos y decisiones sin contemplar | `docs/MEJORAS.md` |
+| Bugs, posibles fallos y decisiones sin contemplar | `docs/OBSERVACIONES.md` |
 | Plan de un cambio sustancial (fase 2) | `odd/tasks/` |
 
 ## Qué leer antes de tocar un servicio

@@ -23,7 +23,7 @@ Nginx publica además `/svc/<servicio>/docs` y `/openapi.json` (Swagger), pero n
 
 - En `/cabina/*` (identity) y `/urna/*` (ballot) no hay registro de accesos.
 - `X-Forwarded-For` se sobrescribe solo en `/cabina/*` hacia `identity`; hacia `ballot` no se envía.
-- El registro de errores de Nginx puede incluir la dirección del cliente: hay que comprobarlo en esas rutas ([M-15](../../docs/MEJORAS.md)).
+- El registro de errores de Nginx puede incluir la dirección del cliente: hay que comprobarlo en esas rutas ([M-15](../../docs/OBSERVACIONES.md)).
 
 ## Variables de entorno
 Los valores salen de `.env`, que no se sube.

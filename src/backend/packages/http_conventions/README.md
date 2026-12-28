@@ -33,4 +33,4 @@ app.register_blueprint(api, url_prefix="/api/v1")
 Usa Gunicorn **sin** registro de accesos (su valor por defecto). El servidor de desarrollo de Flask registra direcciones y rutas: no lo uses con datos de la simulación.
 
 ## Falta
-Validación de cuerpos contra los schemas ([M-16](../../../../docs/MEJORAS.md)). La autenticación y el token de servicio van en `auth_middleware`.
+Validación de cuerpos contra los schemas ([M-16](../../../../docs/OBSERVACIONES.md)). La autenticación y el token de servicio van en `auth_middleware`.

@@ -1,8 +1,8 @@
-# Mejoras
+# Observaciones
 
-Registro de posibles mejoras ante bugs, posibles fallos o decisiones no contempladas. Cualquier integrante puede anotar una.
+Registro de observaciones sobre bugs, posibles fallos o decisiones no contempladas. Cualquier integrante puede anotar una.
 
-**Anotar no autoriza a implementar:** cada mejora necesita el visto bueno de Persona 8. Un problema de seguridad que bloquea un PR se corrige en ese PR, no se deja aquí.
+**Anotar no autoriza a implementar:** cada observación necesita el visto bueno de Persona 8. Un problema de seguridad que bloquea un PR se corrige en ese PR, no se deja aquí.
 
 ## Cómo anotar
 Añade una fila al final, con el siguiente `M-nn`; los números no se reutilizan.
