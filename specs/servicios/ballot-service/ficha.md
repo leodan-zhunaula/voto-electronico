@@ -63,7 +63,7 @@ RF-31, 33..35, 40..42; RNF-02, 03.
 
 ## 18. Preguntas pendientes
 - [ ] Validar D2, D3 y D4 y la librería de firma ciega.
-- [ ] Publicar vectores de prueba navegador ↔ Python.
+- [ ] Publicar vectores de prueba navegador ↔ Python (hay prototipo de P8 en `tools/firma_ciega`; falta navegador real).
 - [ ] Tamaño mínimo de mesa y unanimidad como límite de anonimato.
 
 ## 19. Aprobación de consumidores

@@ -34,4 +34,4 @@ Cierre definitivo (presidente lo solicita, revisor verifica), criterios CA (secc
 `tools/validar_contratos.py`: schemas, ejemplos, OpenAPI sin `TODO`, hash, totales y trazabilidad RF/RNF/CA. `src/backend/db/urna_cierre.sql` probado en PostgreSQL 16 con inserciones simultáneas.
 
 ## No verificado
-No hay código de servicios; ninguna integración se ha ejecutado. No se probó la firma ciega entre navegador y Python ni se midió el OCR.
+No hay código de servicios; ninguna integración se ha ejecutado. La firma ciega se probó entre la librería de la cabina (en Node) y Python (`tools/firma_ciega`), no en un navegador real. No se ha medido el OCR.

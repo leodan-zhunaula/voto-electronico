@@ -1,6 +1,6 @@
 # Casos de uso críticos y plan de pruebas
 
-**Estado:** `DRAFT` · Basado en `e33ba0b`. «—» = el caso no produce ese código.
+**Estado:** `DRAFT` · Actualizado el 2026-12-28. «—» = el caso no produce ese código.
 
 ## Dependencias
 ```mermaid
@@ -28,7 +28,7 @@ flowchart LR
 
 ## UC-02 Firma ciega y consumo del código
 - **Actor:** cabina. **Rutas:** `POST /cabina/sesiones`, `POST /cabina/firmas`. **Depende de:** electoral (papeletas).
-- **Pre:** código vigente.
+- **Pre:** código vigente y cabina servida por HTTPS (sin él no se puede cegar).
 - **Imágenes:** con la sesión válida la cabina carga logotipos y fotos de `electoral` (N9).
 - **Cuándo:** todo el flujo ocurre al ingresar el código, antes de mostrar papeletas; después no hay límite de tiempo (N19).
 - **Flujo:** sesión (no consume) → cegar token en el navegador → firmar → `expira_en = NULL`, guardar `SHA-256(mensaje_cegado)` → descegar.

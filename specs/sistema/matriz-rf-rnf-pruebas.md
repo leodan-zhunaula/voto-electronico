@@ -91,7 +91,7 @@
 | RNF-06 | dueños de UI | Se prueba en la UI |
 | RNF-07 | P2 | Se prueba en la UI |
 | RNF-08 | todos | IDEMPOTENCY_CONTRACT, DEPENDENCY_MATRIX |
-| RNF-09 | P8, todos | /health y /metrics |
+| RNF-09 | P8, todos | /health y /metrics (`http_conventions`) |
 | RNF-10 | P8 | README, validador; faltan compose y seeds |
 
 ## Criterios de aceptación (sec. 15): pruebas pendientes de ejecutar

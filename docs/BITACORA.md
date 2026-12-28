@@ -21,6 +21,7 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 - Quién: Persona 8 y Claude · Fase: SDD
 - Hecho: paquete común de errores, trazas, registros, métricas, paginación, idempotencia, cliente y Swagger ([uso](../src/backend/packages/http_conventions/README.md)).
 - Decidido: propuesta: `size` máximo 100 y reserva de idempotencia abandonada a los 5 min.
+- Documentos: guía maestra resumida en `GUIA_MAESTRA.md` (se borró el `.docx`), columnas en cada `datos.md` y textos al día.
 - Probado: validador; `pytest tests` con PostgreSQL 16, 447 aprobadas y 33 omitidas. Ningún servicio lo usa aún.
 - Pendiente: M-16, M-17 ([mejoras](MEJORAS.md)) y `auth_middleware`.
 

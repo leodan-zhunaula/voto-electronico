@@ -11,3 +11,13 @@ Sin claves foráneas hacia otros servicios. Diagrama en ../ARQUITECTURA.md.
 - **N8:** `hash_mensaje` es el SHA-256 de los **bytes** del mensaje cegado (no del texto base64).
 - **Orden de bloqueo:** `jrv_estado` y después `habilitaciones`. La reescritura usa `TRUNCATE`, así que toda transacción bloquea la tabla antes de leerla. La mesa de un código se busca en una transacción aparte, antes: hacerlo en la misma puede interbloquear con el cierre.
 - Referencia ejecutable: `src/backend/db/identity_schema.sql`.
+
+## Columnas de partida (guía v1.7)
+Borrador: su dueño lo ajusta. Si difiere de las decisiones, la ficha o los schemas, mandan estos.
+
+```
+usuarios(id UUID PK, username UNIQUE, password_hash, rol, estado)
+padron_electores(id UUID PK, proceso_id UUID, elector_ref, nombre_ficticio, jrv_id, estado_participacion, UNIQUE(proceso_id, elector_ref))
+incidentes(id UUID PK, proceso_id UUID, jrv_id, tipo, detalle, registrado_por_sub, creado_en)
+auditoria_operativa(id UUID PK, actor_sub, accion, entidad, detalle_json, creado_en)  -- nunca habilitaciones ni firmas
+```

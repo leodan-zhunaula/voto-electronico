@@ -1,6 +1,6 @@
 # Contratos compartidos
 
-**Estado:** `DRAFT` · Versión 1.0.0-draft · 2026-12-23
+El estado de cada contrato está en [`CONTRACTS_INDEX.md`](CONTRACTS_INDEX.md).
 
 `specs/contracts/` es la fuente única de verdad de las interfaces HTTP, schemas, eventos y ejemplos.
 
