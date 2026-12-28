@@ -1,5 +1,7 @@
 # Arquitectura y datos
 
+Versiones, puertos, proxy, variables, paquetes, migraciones y datos ficticios: [`BASE_TECNICA.md`](BASE_TECNICA.md).
+
 ```mermaid
 flowchart LR
   FE[Next.js] --> E[electoral] & I[identity-jrv] & B[ballot] & A[acta] & O[ocr IA] & C[reconciliation] & R[results]

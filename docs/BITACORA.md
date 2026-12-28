@@ -17,9 +17,10 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 
 ---
 
-## 2026-12-28 · Correcciones de la base · rama `fix/correcciones-base`
+## 2026-12-28 · Correcciones y base técnica · rama `fix/correcciones-base`
 - Quién: Persona 8 y Claude · Fase: SDD
-- Hecho: CI ejecuta `pytest` con PostgreSQL 16 ([M-01](MEJORAS.md)); `X-Forwarded-For` coherente ([contratos](CONTRACT_CHANGELOG.md)); referencia rota y ficha de P8.
+- Hecho: CI ejecuta `pytest` con PostgreSQL 16 ([M-01](MEJORAS.md)); `X-Forwarded-For` coherente ([contratos](CONTRACT_CHANGELOG.md)); referencia rota, ficha de P8 y [base técnica](../specs/sistema/BASE_TECNICA.md).
+- Decidido (P8): N21 a N25.
 - Probado: validador; `pytest tests` con PostgreSQL 16, 391 aprobadas y 33 omitidas (servicios sin implementar).
 - Pendiente: revisión de privacidad (P2, P3); ver el CI en GitHub; usuarios en `CODEOWNERS`; ejemplos de P1 y P6 (M-12).
 

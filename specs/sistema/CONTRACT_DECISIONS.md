@@ -47,3 +47,14 @@ N1 (arriba) y N2 a N8. Cambios posteriores, por PR y ADR.
 | N18 | Cabina: marcas hasta `max_selecciones`, sin poder excederlo; tocar marca o desmarca; solo el botón **Nulo** anula; pasar sin marcar es blanco automático, visible en el resumen. La selección múltiple queda así por ahora, a revisar | P2, P3 |
 | N19 | El código vale 180 s para ingresar; la votación no tiene límite de tiempo (firma ciega al ingresar). Si el equipo falla, ese votante no vota y se registra un incidente | P2, P3 |
 | N20 | El contrato entrega a la cabina los textos que muestra. Propuestos: `presentacion` y `circunscripcion_nombre` en `papeletas-jrv` | P1, P2 |
+
+## Base técnica aprobada por Persona 8 (2026-12-28)
+Detalle en [`BASE_TECNICA.md`](BASE_TECNICA.md).
+
+| ID | Decisión | Revisan al implementar |
+|---|---|---|
+| N21 | Nginx delante de los servicios como proxy: controla `X-Forwarded-For`, registros y TLS | P2, P3 |
+| N22 | Python 3.13, Flask 3.1, PostgreSQL 16, Node.js 26 LTS, Next.js 16.5 | Todos |
+| N23 | Migraciones en SQL numerado por servicio, sin Alembic | P1 a P7 |
+| N24 | Cada dueño carga los datos ficticios de su base, con identificadores comunes definidos por P8 | P1 a P7 |
+| N25 | `auth_middleware` y `http_conventions` se instalan como paquetes Python locales, sin copiar código | P1 a P7 |
