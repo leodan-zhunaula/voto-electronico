@@ -17,6 +17,13 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 
 ---
 
+## 2026-12-28 · http_conventions · rama `feat/http-conventions`
+- Quién: Persona 8 y Claude · Fase: SDD
+- Hecho: paquete común de errores, trazas, registros, métricas, paginación, idempotencia, cliente y Swagger ([uso](../src/backend/packages/http_conventions/README.md)).
+- Decidido: propuesta: `size` máximo 100 y reserva de idempotencia abandonada a los 5 min.
+- Probado: validador; `pytest tests` con PostgreSQL 16, 447 aprobadas y 33 omitidas. Ningún servicio lo usa aún.
+- Pendiente: M-16, M-17 ([mejoras](MEJORAS.md)) y `auth_middleware`.
+
 ## 2026-12-28 · Correcciones y base técnica · rama `fix/correcciones-base`
 - Quién: Persona 8 y Claude · Fase: SDD
 - Hecho: CI ejecuta `pytest` con PostgreSQL 16 ([M-01](MEJORAS.md)); `X-Forwarded-For` coherente ([contratos](CONTRACT_CHANGELOG.md)); referencia rota, ficha de P8 y [base técnica](../specs/sistema/BASE_TECNICA.md).

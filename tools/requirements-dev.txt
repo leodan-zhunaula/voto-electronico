@@ -1,3 +1,4 @@
 -r requirements.txt
 pytest
 psycopg[binary]
+./src/backend/packages/http_conventions
