@@ -13,7 +13,7 @@ Añade una fila al final, con el siguiente `M-nn`; los números no se reutilizan
 ## Lista
 | ID | Tipo | Prioridad | Descripción | Impacto | Riesgo | Responsable | Depende de | Estado |
 |---|---|---|---|---|---|---|---|---|
-| M-01 | Posible fallo | 1 | CI con `pytest` y PostgreSQL desechable; dependencias de prueba declaradas | Alto | Alto: una regresión de concurrencia pasa sin aviso | P8 | — | Abierta |
+| M-01 | Posible fallo | 1 | CI con `pytest` y PostgreSQL desechable; dependencias de prueba declaradas | Alto | Alto: una regresión de concurrencia pasa sin aviso | P8 | — | Hecha (rama `fix/correcciones-base`, sin fusionar) |
 | M-02 | Posible fallo | 1 | Integración entre servicios reales (T-01 a T-33), con firma RSA ciega | Alto | Alto: hoy solo se prueba SQL de referencia | P2, P3, P8 | Servicios implementados | Abierta |
 | M-03 | Posible fallo | 1 | Límites de cabina probados detrás del proxy real (origen y bloqueo global) | Alto | Alto: cabinas bloqueadas o límite eludido | P2, P8 | `docker-compose.yml` (límites: N16) | Abierta |
 | M-04 | Posible fallo | 1 | Observabilidad sin vínculo: sin series por mesa de firmas ni de votos con la mesa abierta, sin códigos, cuerpos ni direcciones | Alto | Alto: comparar horas de métricas relacionaría elector y voto. Definir antes de implementar `/metrics` | P8, P2, P3 | — | Abierta |

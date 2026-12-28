@@ -29,7 +29,7 @@ Tu carpeta está en [`docs/EQUIPO.md`](docs/EQUIPO.md).
 git clone https://github.com/leodan-zhunaula/voto-electronico.git
 cd voto-electronico
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r tools/requirements.txt
+pip install -r tools/requirements-dev.txt
 python tools/validar_contratos.py
 ```
 

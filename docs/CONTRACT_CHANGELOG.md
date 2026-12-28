@@ -1,4 +1,7 @@
 # Changelog
+## 1.0.0-draft.6 · 2026-12-28 (corrección, pendiente de revisión de P2 y P3)
+- `API_CONTRACT`: resuelta la contradicción con `cabina.md` sobre `X-Forwarded-For`. Se sobrescribe solo en `/cabina/*` hacia `identity` (N16); nunca hacia `ballot`.
+
 ## 1.0.0-draft.5 · 2026-12-26 (reglas de cabina de P8; campos propuestos, pendientes de P1 y P2)
 - `papeletas-jrv` (y con él `cabina-sesion-response` y `previsualizacion`): **obligatorios** `presentacion` {`proceso_nombre`, `recinto_nombre`} y `circunscripcion_nombre` por papeleta. Afecta a P1 (los produce) y a P2, P3, P4 y P6 (los reciben).
 - Cabina: marcas hasta `max_selecciones` sin excederlo y blanco automático al pasar (N18); 180 s para ingresar y votación sin límite (N19). Sin cambios de rutas ni en `ballot`.

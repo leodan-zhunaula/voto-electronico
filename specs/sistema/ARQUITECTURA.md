@@ -17,7 +17,9 @@ flowchart LR
   B --> UDB
 ```
 
-## Modelos de datos (propuesta; tipos completos en specs/sistema/db-diagrams/ y la guía)
+## Modelos de datos (propuesta resumida)
+
+Faltan columnas, PK y FK por servicio. El SQL de referencia de `identity` y de la urna está en `src/backend/db/`.
 
 ```mermaid
 erDiagram
