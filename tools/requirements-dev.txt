@@ -2,3 +2,4 @@
 pytest
 psycopg[binary]
 ./src/backend/packages/http_conventions
+./src/backend/packages/auth_middleware

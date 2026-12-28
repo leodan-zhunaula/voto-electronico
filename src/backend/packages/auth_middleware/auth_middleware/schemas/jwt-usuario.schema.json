@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/contracts/schemas/jwt-usuario.schema.json",
+  "title": "jwt-usuario",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "iss",
+    "aud",
+    "sub",
+    "tipo_token",
+    "rol",
+    "ambito",
+    "iat",
+    "exp",
+    "jti"
+  ],
+  "properties": {
+    "iss": {
+      "const": "identity-jrv-service"
+    },
+    "aud": {
+      "const": "dawa-api"
+    },
+    "sub": {
+      "type": "string"
+    },
+    "tipo_token": {
+      "const": "USUARIO"
+    },
+    "rol": {
+      "type": "string",
+      "enum": [
+        "ADMIN_ELECTORAL",
+        "COORDINADOR_RECINTO",
+        "PRESIDENTE_JRV",
+        "SECRETARIO_JRV",
+        "VOCAL_JRV",
+        "DELEGADO",
+        "REVISOR",
+        "AUDITOR"
+      ]
+    },
+    "ambito": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "proceso_id": {
+          "$ref": "./common.schema.json#/$defs/uuid"
+        },
+        "recinto_id": {
+          "$ref": "./common.schema.json#/$defs/recinto_id"
+        },
+        "jrv_id": {
+          "$ref": "./common.schema.json#/$defs/jrv_id"
+        }
+      }
+    },
+    "iat": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "jti": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "ADMIN_ELECTORAL"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "maxProperties": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "AUDITOR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "propertyNames": {
+              "enum": [
+                "proceso_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "REVISOR"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "required": [
+              "proceso_id"
+            ],
+            "propertyNames": {
+              "enum": [
+                "proceso_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "COORDINADOR_RECINTO"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "required": [
+              "proceso_id",
+              "recinto_id"
+            ],
+            "propertyNames": {
+              "enum": [
+                "proceso_id",
+                "recinto_id"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "rol"
+        ],
+        "properties": {
+          "rol": {
+            "enum": [
+              "PRESIDENTE_JRV",
+              "SECRETARIO_JRV",
+              "VOCAL_JRV",
+              "DELEGADO"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ambito": {
+            "required": [
+              "proceso_id",
+              "recinto_id",
+              "jrv_id"
+            ],
+            "propertyNames": {
+              "enum": [
+                "proceso_id",
+                "recinto_id",
+                "jrv_id"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

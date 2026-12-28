@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/contracts/schemas/jwt-servicio.schema.json",
+  "title": "jwt-servicio",
+  "x-estado": "IN_REVIEW",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "iss",
+    "aud",
+    "sub",
+    "tipo_token",
+    "iat",
+    "exp",
+    "jti"
+  ],
+  "properties": {
+    "iss": {
+      "const": "identity-jrv-service"
+    },
+    "aud": {
+      "const": "dawa-api"
+    },
+    "sub": {
+      "type": "string",
+      "pattern": "^svc:[a-z-]+$"
+    },
+    "tipo_token": {
+      "const": "SERVICIO"
+    },
+    "iat": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "exp": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "jti": {
+      "$ref": "./common.schema.json#/$defs/uuid"
+    }
+  }
+}

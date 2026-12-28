@@ -36,6 +36,7 @@ Los valores salen de `.env`, que no se sube.
 | `NEXT_PUBLIC_USE_MOCKS` | `true` para trabajar con `mocks.json` |
 | `SEED_PASSWORD` | Clave de los usuarios ficticios, solo desarrollo |
 | `SERVICE_SECRET` | Propuesta: secreto del servicio para `POST /auth/servicio` |
+| `JWT_KID` | Propuesta: `kid` de la clave pública en uso |
 | `JWT_PUBLIC_KEY_FILE`, `JWT_PRIVATE_KEY_FILE` | Propuesta: claves de desarrollo; la privada solo en `identity` |
 
 ## Paquetes comunes

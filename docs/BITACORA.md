@@ -52,3 +52,10 @@ Si dos PR chocan aquí, se conservan las dos entradas. Sin claves, datos persona
 - Decidido (P8): N9 a N17 ([registro](../specs/sistema/CONTRACT_DECISIONS.md)).
 - Probado: validador; 356 de contrato; 33 de PostgreSQL y 33 omitidas.
 - Pendiente: revisiones de P2, P3 e independiente (sin registro en GitHub); ADR-010 `DRAFT`, ADR-011 `IN_REVIEW`.
+
+## 2026-12-28 · auth_middleware · feat/auth-middleware
+- Quién: Persona 8 y Claude · Fase: SDD (alto riesgo)
+- Hecho: paquete común de JWT, roles, ámbito y token de servicio ([uso](../src/backend/packages/auth_middleware/README.md)).
+- Decidido: nada aprobado; `AUTH_CONTRACT` sigue `IN_REVIEW`; `JWT_KID` queda como propuesta.
+- Probado: validador; `pytest tests` con PostgreSQL, 496 aprobadas y 33 omitidas.
+- Pendiente: revisión independiente, de Persona 2 y de Persona 8; emisión de tokens en identity.

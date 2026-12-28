@@ -1,0 +1,251 @@
+import base64
+import json
+import pathlib
+import time
+import uuid
+
+import jwt
+import pytest
+import yaml
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import rsa
+from flask import Blueprint, g, jsonify
+
+from auth_middleware import (TokenServicio, Verificador, exigir_ambito, proteger, publico,
+                             requiere)
+from http_conventions import ErrorApi, crear_app
+
+RAIZ = pathlib.Path(__file__).resolve().parents[2]
+PROCESO, OTRO = str(uuid.uuid4()), str(uuid.uuid4())
+MESA = {"proceso_id": PROCESO, "recinto_id": "REC-001", "jrv_id": "JRV-001"}
+CLAVE = rsa.generate_private_key(public_exponent=65537, key_size=2048)  # efimera
+AJENA = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+
+def firmar(cambios=None, quitar=(), clave=CLAVE, kid="k1", alg="RS256", rol="PRESIDENTE_JRV",
+           ambito=MESA):
+    ahora = int(time.time())
+    claims = {"iss": "identity-jrv-service", "aud": "dawa-api", "sub": "usr_1",
+              "tipo_token": "USUARIO", "rol": rol, "ambito": ambito, "iat": ahora,
+              "exp": ahora + 1800, "jti": str(uuid.uuid4())} | (cambios or {})
+    for c in quitar:
+        claims.pop(c)
+    return jwt.encode(claims, clave, algorithm=alg, headers={"kid": kid})
+
+
+def de_servicio(nombre="acta-service", **cambios):
+    return firmar({"sub": f"svc:{nombre}", "tipo_token": "SERVICIO"} | cambios,
+                  quitar=("rol", "ambito"))
+
+
+@pytest.fixture(scope="module")
+def cliente():
+    app = crear_app("prueba")
+    proteger(app, Verificador({"k1": CLAVE.public_key()}))
+    api = Blueprint("api", __name__)
+    recintos = {(PROCESO, "JRV-001"): "REC-001", (PROCESO, "JRV-002"): "REC-002"}
+
+    def ok():
+        return jsonify(actor=g.get("actor"))
+
+    @api.route("/jrv/<jrv_id>/estado", methods=["GET", "POST"])
+    @requiere(["PRESIDENTE_JRV", "COORDINADOR_RECINTO", "ADMIN_ELECTORAL"], ["acta-service"],
+              recinto_de_mesa=lambda p, j: recintos.get((p, j)))
+    def estado(jrv_id):
+        return ok()
+
+    @api.get("/procesos/<id>")
+    @requiere(["REVISOR"], proceso_en="id")
+    def proceso(id):
+        return ok()
+
+    @api.get("/actas/<id>")
+    @requiere(["PRESIDENTE_JRV"])
+    def acta(id):
+        exigir_ambito(proceso_id=PROCESO, jrv_id=id)
+        return ok()
+
+    @api.get("/abierta")
+    @publico
+    def abierta():
+        return ok()
+
+    @api.get("/olvidada")
+    def olvidada():
+        return ok()
+
+    app.register_blueprint(api, url_prefix="/api/v1")
+    return app.test_client()
+
+
+def pedir(cliente, ruta, token, metodo="get", **kw):
+    return getattr(cliente, metodo)(ruta, headers={"Authorization": f"Bearer {token}"}, **kw)
+
+
+ESTADO = f"/api/v1/jrv/JRV-001/estado?proceso_id={PROCESO}"
+
+
+def test_token_valido(cliente):
+    r = pedir(cliente, ESTADO, firmar())
+    assert r.status_code == 200 and r.get_json() == {"actor": "usr_1"}
+
+
+def _sin_firma():
+    cabecera, cuerpo, _ = firmar().split(".")
+    nula = base64.urlsafe_b64encode(json.dumps({"alg": "none", "kid": "k1"}).encode()).decode()
+    return f"{nula.rstrip('=')}.{cuerpo}."
+
+
+def _hs256_con_la_publica():
+    """Confusion de algoritmo: HMAC usando la clave publica como secreto."""
+    import hashlib
+    import hmac
+    pem = CLAVE.public_key().public_bytes(serialization.Encoding.PEM,
+                                          serialization.PublicFormat.SubjectPublicKeyInfo)
+    b = lambda d: base64.urlsafe_b64encode(d).rstrip(b"=")
+    cuerpo = firmar().split(".")[1].encode()
+    base = b(json.dumps({"alg": "HS256", "kid": "k1"}).encode()) + b"." + cuerpo
+    return (base + b"." + b(hmac.new(pem, base, hashlib.sha256).digest())).decode()
+
+
+AHORA = int(time.time())
+MALOS = {
+    "basura": lambda: "abc", "sin_firma": _sin_firma, "hs256": _hs256_con_la_publica,
+    "otra_clave": lambda: firmar(clave=AJENA), "kid_desconocido": lambda: firmar(kid="k2"),
+    "rs512": lambda: firmar(alg="RS512"),
+    "vencido": lambda: firmar({"iat": AHORA - 1900, "exp": AHORA - 100}),
+    "futuro": lambda: firmar({"iat": AHORA + 100, "exp": AHORA + 1900}),
+    "vida_larga": lambda: firmar({"exp": AHORA + 86400}),
+    "exp_texto": lambda: firmar({"exp": "mañana"}),
+    "otro_iss": lambda: firmar({"iss": "otro"}), "otra_aud": lambda: firmar({"aud": "otra"}),
+    "claim_extra": lambda: firmar({"admin": True}),
+    "sin_exp": lambda: firmar(quitar=("exp",)), "sin_jti": lambda: firmar(quitar=("jti",)),
+    "tipo_raro": lambda: firmar({"tipo_token": ["USUARIO"]}),
+    "ambito_incompleto": lambda: firmar(ambito={"proceso_id": PROCESO}),
+    "ambito_de_mas": lambda: firmar(rol="ADMIN_ELECTORAL"),
+    "servicio_con_rol": lambda: firmar({"sub": "svc:acta-service", "tipo_token": "SERVICIO"}),
+}
+
+
+@pytest.mark.parametrize("caso", MALOS)
+def test_token_rechazado(cliente, caso):
+    r = pedir(cliente, ESTADO, MALOS[caso]())
+    assert r.status_code == 401 and r.headers["WWW-Authenticate"] == "Bearer"
+    assert r.get_json()["error"]["codigo"] == "NO_AUTENTICADO"
+
+
+@pytest.mark.parametrize("cabecera", [None, "", "Bearer", "Basic abc", "Bearer a b"])
+def test_cabecera_ausente_o_mala(cliente, cabecera):
+    h = {} if cabecera is None else {"Authorization": cabecera}
+    assert cliente.get(ESTADO, headers=h).status_code == 401
+
+
+def test_tolerancia_de_30_segundos(cliente):
+    casi = firmar({"iat": AHORA - 1800, "exp": int(time.time()) - 10})
+    assert pedir(cliente, ESTADO, casi).status_code == 200
+
+
+@pytest.mark.parametrize("token,status", [
+    (lambda: firmar(rol="SECRETARIO_JRV"), 403),
+    (lambda: de_servicio(), 200),
+    (lambda: de_servicio("ocr-service"), 403),
+    (lambda: firmar(rol="ADMIN_ELECTORAL", ambito={}), 200),
+], ids=["rol", "servicio", "otro_servicio", "admin"])
+def test_quien_entra(cliente, token, status):
+    assert pedir(cliente, ESTADO, token()).status_code == status
+
+
+@pytest.mark.parametrize("ruta,status", [
+    (f"/api/v1/jrv/JRV-002/estado?proceso_id={PROCESO}", 403),
+    (f"/api/v1/jrv/JRV-001/estado?proceso_id={OTRO}", 403),
+    (f"{ESTADO}&proceso_id={OTRO}", 403),
+    (f"{ESTADO}&jrv_id=JRV-002", 403),
+    ("/api/v1/jrv/JRV-001/estado", 400),
+])
+def test_ambito_en_la_peticion(cliente, ruta, status):
+    assert pedir(cliente, ruta, firmar()).status_code == status
+
+
+@pytest.mark.parametrize("kw", [{"json": {"proceso_id": OTRO}}, {"data": {"proceso_id": OTRO}},
+                                {"json": {"jrv_id": "JRV-002"}}], ids=["json", "form", "jrv"])
+def test_ambito_en_el_cuerpo(cliente, kw):
+    assert pedir(cliente, ESTADO, firmar(), "post", **kw).status_code == 403
+
+
+def test_cambiar_el_content_type_no_salta_el_ambito(cliente):
+    r = pedir(cliente, ESTADO, firmar(), "post", data=json.dumps({"proceso_id": OTRO}),
+              content_type="text/plain")
+    assert r.status_code == 403
+
+
+def test_cubre_todos_los_roles_y_servicios_de_los_openapi():
+    for f in RAIZ.glob("specs/servicios/*/openapi.yaml"):
+        for operaciones in yaml.safe_load(f.read_text(encoding="utf-8"))["paths"].values():
+            for op in operaciones.values():
+                if isinstance(op, dict) and (op.get("x-roles") or op.get("x-servicios")):
+                    requiere(op.get("x-roles", []), op.get("x-servicios", []))
+
+
+@pytest.mark.parametrize("mesa,status", [("JRV-001", 200), ("JRV-002", 403), ("JRV-009", 403)])
+def test_coordinador_solo_su_recinto(cliente, mesa, status):
+    token = firmar(rol="COORDINADOR_RECINTO",
+                   ambito={"proceso_id": PROCESO, "recinto_id": "REC-001"})
+    assert pedir(cliente, f"/api/v1/jrv/{mesa}/estado?proceso_id={PROCESO}",
+                 token).status_code == status
+
+
+def test_proceso_en_la_ruta_y_en_el_dato(cliente):
+    revisor = firmar(rol="REVISOR", ambito={"proceso_id": PROCESO})
+    assert pedir(cliente, f"/api/v1/procesos/{PROCESO}", revisor).status_code == 200
+    assert pedir(cliente, f"/api/v1/procesos/{OTRO}", revisor).status_code == 403
+    assert pedir(cliente, "/api/v1/actas/JRV-001", firmar()).status_code == 200
+    assert pedir(cliente, "/api/v1/actas/JRV-002", firmar()).status_code == 403
+
+
+def test_lo_no_declarado_queda_cerrado(cliente):
+    assert cliente.get("/api/v1/abierta").status_code == 200
+    assert pedir(cliente, "/api/v1/olvidada", firmar()).status_code == 500
+    assert cliente.get("/health").status_code == 200
+
+
+@pytest.mark.parametrize("kw", [{}, {"roles": ["ADMIN"]}])
+def test_declaracion_invalida(kw):
+    with pytest.raises(ValueError):
+        requiere(**kw)
+
+
+def test_los_schemas_del_paquete_son_los_del_contrato():
+    propios = RAIZ / "src/backend/packages/auth_middleware/auth_middleware/schemas"
+    for f in propios.glob("*.json"):
+        assert f.read_bytes() == (RAIZ / "specs/contracts/schemas" / f.name).read_bytes(), f.name
+
+
+class Identidad:
+    def __init__(self):
+        self.llamadas, self.status, self.caida = [], 200, False
+
+    def post(self, ruta, json):
+        self.llamadas.append((ruta, json))
+        if self.caida:
+            raise ErrorApi(503)
+        cuerpo = {"access_token": f"t{len(self.llamadas)}", "expira_en": 1800}
+        return type("R", (), {"status_code": self.status, "json": lambda _: cuerpo})()
+
+
+def test_token_de_servicio_se_reutiliza_y_aguanta_una_caida():
+    identidad, reloj = Identidad(), [0.0]
+    token = TokenServicio("acta-service", "s3creto", identidad, reloj=lambda: reloj[0])
+    assert token() == token() == "t1" and len(identidad.llamadas) == 1
+    assert identidad.llamadas[0] == ("/auth/servicio",
+                                     {"servicio": "acta-service", "secreto": "s3creto"})
+    reloj[0], identidad.caida = 1750, True
+    assert token() == "t1"  # por renovar, identity caido y aun vigente
+    reloj[0] = 1801
+    with pytest.raises(ErrorApi):
+        token()
+    identidad.caida = False
+    assert token().startswith("t")
+    identidad.status, reloj[0] = 401, 10_000
+    with pytest.raises(ErrorApi) as e:
+        token()
+    assert e.value.status == 503 and "s3creto" not in str(e.value.detalles)

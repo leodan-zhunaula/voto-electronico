@@ -12,7 +12,7 @@ Sin lógica de negocio ni tablas de otros.
 - [x] Subir la base al repositorio y activar el validador en CI
 - [ ] docker-compose, db/init.sql (6 bases + db-urna internal) y .env.example
 - [x] packages/http_conventions: envelope de error, X-Request-Id, Idempotency-Key, /health, /metrics y cliente entre servicios
-- [ ] packages/auth_middleware: validación JWT y tokens de servicio
+- [x] packages/auth_middleware: validación JWT y tokens de servicio
 - [ ] Script de claves y JWT de desarrollo (fuera de git)
 - [ ] Shell Next.js con mocks.json
 - [ ] Prueba de humo E2E y CA-03

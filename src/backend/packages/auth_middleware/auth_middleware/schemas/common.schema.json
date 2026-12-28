@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dawa.local/contracts/schemas/common.schema.json",
+  "title": "common",
+  "x-estado": "APPROVED",
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "id_opaco": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9_-]+$",
+      "description": "Identificador opaco y unico global; el consumidor no lo interpreta."
+    },
+    "jrv_id": {
+      "type": "string",
+      "pattern": "^JRV-[0-9]{3,}$",
+      "description": "Codigo de negocio. Unico solo dentro de un proceso: la clave es (proceso_id, jrv_id)."
+    },
+    "recinto_id": {
+      "type": "string",
+      "pattern": "^REC-[0-9]{3,}$"
+    },
+    "fecha_hora": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "hash_sha256": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "clasificacion": {
+      "type": "string",
+      "enum": [
+        "VALIDO",
+        "BLANCO",
+        "NULO"
+      ]
+    },
+    "modalidad": {
+      "type": "string",
+      "description": "UNINOMINAL implica denominador VOTOS_VALIDOS; LISTA_CERRADA (una sola lista) usa también VOTOS_VALIDOS; el resto de valores los define Persona 1."
+    },
+    "territorio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provincia",
+        "canton",
+        "parroquia",
+        "exterior"
+      ],
+      "properties": {
+        "provincia": {
+          "type": "string"
+        },
+        "canton": {
+          "type": "string"
+        },
+        "parroquia": {
+          "type": "string"
+        },
+        "exterior": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
