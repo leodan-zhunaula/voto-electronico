@@ -1,6 +1,6 @@
 # Base técnica común
 
-Decisiones N21 a N25 ([registro](CONTRACT_DECISIONS.md)). Aún no hay Compose ni paquetes: los construye Persona 8 sobre este documento.
+Decisiones N21 a N25 ([registro](CONTRACT_DECISIONS.md)). Aún no hay Compose: lo construye Persona 8 sobre este documento. Los paquetes comunes ya existen y hay una [plantilla de servicio](../../src/backend/plantilla_servicio/README.md).
 
 ## Versiones
 Python 3.13 · Flask 3.1 · PostgreSQL 16 · Node.js 26 LTS · Next.js 16.5 (último parche). Cada dependencia se fija con su versión exacta (RNF-10).
@@ -23,7 +23,7 @@ Nginx publica además `/svc/<servicio>/docs` y `/openapi.json` (Swagger), pero n
 
 - En `/cabina/*` (identity) y `/urna/*` (ballot) no hay registro de accesos.
 - `X-Forwarded-For` se sobrescribe solo en `/cabina/*` hacia `identity`; hacia `ballot` no se envía.
-- El registro de errores de Nginx puede incluir la dirección del cliente: hay que comprobarlo en esas rutas ([M-15](../../docs/MEJORAS.md)).
+- El registro de errores de Nginx puede incluir la dirección del cliente: hay que comprobarlo en esas rutas ([M-15](../../docs/OBSERVACIONES.md)).
 
 ## Variables de entorno
 Los valores salen de `.env`, que no se sube.
@@ -36,6 +36,7 @@ Los valores salen de `.env`, que no se sube.
 | `NEXT_PUBLIC_USE_MOCKS` | `true` para trabajar con `mocks.json` |
 | `SEED_PASSWORD` | Clave de los usuarios ficticios, solo desarrollo |
 | `SERVICE_SECRET` | Propuesta: secreto del servicio para `POST /auth/servicio` |
+| `JWT_KID` | Propuesta: `kid` de la clave pública en uso |
 | `JWT_PUBLIC_KEY_FILE`, `JWT_PRIVATE_KEY_FILE` | Propuesta: claves de desarrollo; la privada solo en `identity` |
 
 ## Paquetes comunes

@@ -1,0 +1,11 @@
+# Contexto de los Dockerfile de los servicios.
+**/.env
+**/*.env
+**/secrets
+**/*.pem
+**/*.key
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/build
+**/*.egg-info

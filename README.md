@@ -6,7 +6,7 @@ Simulación académica de voto electrónico para Ecuador. **No es un sistema ofi
 
 ## Estructura
 ```
-docs/     Equipo: guía maestra (GUIA_MAESTRA.md), bitácora, mejoras, revisión
+docs/     Equipo: guía maestra (GUIA_MAESTRA.md), bitácora, observaciones, revisión
 specs/    Especificación: contratos y arquitectura
   servicios/<servicio>/   Carpeta de cada integrante: README, ficha, API, schemas, ejemplos
   contracts/              Lo común: convenciones, errores, autenticación

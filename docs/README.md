@@ -10,4 +10,4 @@
 | `PROPIEDAD_ARCHIVOS.md` | De quién es cada archivo |
 | `ANALISIS_INTEGRACION.md`, `CONTRACT_CHANGELOG.md` | Problemas encontrados y cambios |
 | [`BITACORA.md`](BITACORA.md) | Única bitácora: qué se hizo, decidió y falta |
-| [`MEJORAS.md`](MEJORAS.md) | Posibles mejoras ante bugs, fallos o decisiones no contempladas |
+| [`OBSERVACIONES.md`](OBSERVACIONES.md) | Observaciones: bugs, fallos o decisiones no contempladas |

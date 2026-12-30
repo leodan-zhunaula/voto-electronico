@@ -1,0 +1,5 @@
+# Las rutas son relativas a src/backend/: instala desde ahí.
+#   pip install -r plantilla_servicio/requirements.txt
+./packages/http_conventions
+./packages/auth_middleware
+gunicorn==27.0.1
